@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>六年级上册语文 · 全册主动回忆复习本</title>
+<style>
+:root {
+  --bg: #FAF8F3;
+  --surface: #FFFFFF;
+  --surface-soft: #F4F1EA;
+  --ink: #24292F;
+  --ink-muted: #57606A;
+  --primary: #2B6E5C;
+  --primary-soft: #E6F4F0;
+  --primary-dark: #1E5244;
+  --amber: #B45309;
+  --amber-bg: #FFFBEB;
+  --amber-border: #F59E0B;
+  --red: #B91C1C;
+  --red-bg: #FEF2F2;
+  --green: #15803D;
+  --green-bg: #F0FDF4;
+  --border: #E5E0D5;
+  --shadow: 0 2px 10px rgba(36, 41, 47, 0.05);
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 248, 243, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 16px 0;
+}
+.brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.brand-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-badge {
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--primary);
+  color: #fff;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.unit-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.unit-select {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.lesson-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+.lesson-tabs::-webkit-scrollbar { display: none; }
+.lesson-tab {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.lesson-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.lesson-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 16px 64px;
+}
+.toolbar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.toolbar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.progress-info {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.progress-info strong {
+  color: var(--ink);
+}
+.progress-bar-track {
+  width: 100%;
+  height: 7px;
+  background: var(--surface-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0 12px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+  color: #fff;
+}
+.btn-active-filter {
+  background: var(--red-bg);
+  border-color: #FCA5A5;
+  color: var(--red);
+}
+.btn-sm {
+  font-size: 12.5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.btn-hint {
+  background: var(--amber-bg);
+  border-color: #FCD34D;
+  color: var(--amber);
+}
+.btn-hint:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.btn-ans {
+  background: var(--primary-soft);
+  border-color: #99D5C5;
+  color: var(--primary-dark);
+}
+.btn-ans:hover {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+.section-wrap {
+  margin-bottom: 24px;
+}
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--border);
+}
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin: 0;
+}
+.section-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 10px;
+}
+.vocab-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+  box-shadow: var(--shadow);
+}
+.vocab-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+.vocab-card.revealed {
+  border-color: #99D5C5;
+  background: #F7FCFA;
+}
+.vocab-py {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+.vocab-badge {
+  display: inline-block;
+  font-size: 11px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  border: 1px solid #FDE68A;
+  padding: 0 5px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+.vocab-word {
+  font-size: 20px;
+  font-weight: 700;
+  min-height: 30px;
+  line-height: 30px;
+}
+.vocab-word.hidden-word {
+  color: #94A3B8;
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 2px dashed #CBD5E1;
+  display: inline-block;
+  min-width: 68px;
+}
+.item-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease;
+}
+.item-card.status-mastered {
+  border-left: 4px solid var(--green);
+}
+.item-card.status-review {
+  border-left: 4px solid var(--red);
+  background: #FFFCFC;
+}
+.item-content {
+  font-size: 16px;
+  line-height: 1.95;
+}
+.item-label {
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-right: 4px;
+}
+.blank-btn {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  padding: 1px 10px;
+  margin: 2px 3px;
+  border-radius: 6px;
+  border: 1.5px dashed #94A3B8;
+  background: #F1F5F9;
+  color: transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+  vertical-align: baseline;
+  position: relative;
+  max-width: 100%;
+  white-space: normal;
+  word-break: break-word;
+  text-align: center;
+}
+.blank-btn:not(.revealed) {
+  min-width: 68px;
+}
+.blank-btn::after {
+  content: "点击揭晓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748B;
+  pointer-events: none;
+}
+.blank-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.blank-btn.revealed {
+  border-style: solid;
+  border-color: #99D5C5;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+.blank-btn.revealed::after {
+  content: none;
+}
+.quote-banner {
+  background: var(--surface-soft);
+  border-left: 4px solid var(--primary);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.poem-full {
+  background: var(--amber-bg);
+  border: 1px solid #FDE68A;
+  border-radius: 8px;
+  padding: 12px 16px;
+  text-align: center;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #78350F;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+.couplet-title {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--red);
+  text-align: center;
+  margin: 12px 0 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  letter-spacing: 0.06em;
+}
+.qa-question {
+  font-weight: 700;
+  font-size: 16.5px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.source-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  padding: 1px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+}
+.hint-panel {
+  background: var(--amber-bg);
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-top: 8px;
+  font-size: 14.5px;
+  display: none;
+}
+.hint-panel.open { display: block; }
+.answer-panel {
+  background: var(--green-bg);
+  border: 1px solid #BBF7D0;
+  color: var(--ink);
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-top: 8px;
+  display: none;
+}
+.answer-panel.open { display: block; }
+mark.key-point {
+  background: #FEF3C7;
+  color: #92400E;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.item-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #F0ECE3;
+}
+.status-group {
+  display: flex;
+  gap: 6px;
+}
+.status-btn {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.status-btn.active-mastered {
+  background: var(--green-bg);
+  border-color: #86EFAC;
+  color: var(--green);
+}
+.status-btn.active-review {
+  background: var(--red-bg);
+  border-color: #FCA5A5;
+  color: var(--red);
+}
+.empty-state {
+  text-align: center;
+  padding: 36px 16px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+}
+.unit-coming-soon {
+  text-align: center;
+  padding: 48px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.source-footer {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 28px;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 8px;
+}
+.cloze-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.8;
+  background: var(--surface);
+}
+.cloze-table th, .cloze-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.cloze-table th {
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cloze-table td .blank-btn {
+  font-size: 14px;
+  padding: 1px 7px;
+  min-width: 56px;
+}
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  .item-card { padding: 13px 14px; }
+  .vocab-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .vocab-card { min-width: 0; padding: 8px 4px; }
+  .vocab-word.hidden-word { min-width: 0; font-size: 12px; }
+  .brand-title { font-size: 16px; }
+  .cloze-table { font-size: 13.5px; }
+  .cloze-table th, .cloze-table td { padding: 6px 7px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand-title">
+        <span>六年级上册语文 · 主动回忆复习本</span>
+        <span class="brand-badge">离线版</span>
+      </div>
+      <div class="unit-select-wrap">
+        <select id="unitSelect" class="unit-select" aria-label="选择单元"></select>
+      </div>
+    </div>
+    <nav id="lessonTabs" class="lesson-tabs" aria-label="课文切换"></nav>
+  </div>
+</header>
+
+<main id="app" class="container"></main>
+
+<script>
+const APP_DATA = {"book": "六年级上册语文", "all_units": [{"id": "unit1", "num": 1, "title": "第一单元", "available": true, "lessons": ["第1课《草原》", "第2课《丁香结》", "第3课《古诗三首》", "语文园地一"]}, {"id": "unit2", "num": 2, "title": "第二单元", "available": true, "lessons": ["第4课《七律·长征》", "第5课《狼牙山五壮士》", "第6课《开国大典》", "第7课《我的战友邱少云》", "口语交际——演讲", "语文园地二"]}, {"id": "unit3", "num": 3, "title": "第三单元", "available": true, "lessons": ["第8课《竹节人》", "第9课《宇宙生命之谜》", "第10课《故宫博物院》※", "语文园地三"]}, {"id": "unit4", "num": 4, "title": "第四单元", "available": true, "lessons": ["第11课《桥》", "第12课《穷人》", "第13课《金色的鱼钩》※", "口语交际——请你支持我", "语文园地四", "快乐读书吧《童年》"]}, {"id": "unit5", "num": 5, "title": "第五单元", "available": true, "lessons": ["第14课《灯光》", "第15课《盼》"]}, {"id": "unit6", "num": 6, "title": "第六单元", "available": true, "lessons": ["第16课《只有一个地球》", "第17课《青山不老》※", "第18课《三黑和土地》※", "第19课《古诗三首》", "口语交际——意见不同怎么办", "语文园地六"]}, {"id": "unit7", "num": 7, "title": "第七单元", "available": true, "lessons": ["第20课《文言文二则》", "第21课《表里的生物》", "第22课《他们那时候多有趣啊》※", "语文园地七"]}, {"id": "unit8", "num": 8, "title": "第八单元", "available": true, "lessons": ["第23课《少年闰土》", "第24课《好的故事》", "第25课《我的伯父鲁迅先生》※", "第26课《有的人》※", "语文园地八"]}], "units": [{"id": "unit1", "num": 1, "title": "第一单元", "subtitle": "触摸自然 · 情景交融与从所读内容想开去", "source_note": "整理自《六上语文全册知识点梳理》第 2–5 页（已修正原资料个别错漏字）", "lessons": [{"id": "u1-l1", "code": "第1课", "title": "《草原》", "sections": [{"type": "vocab", "title": "一、词语", "subtitle": "看拼音写词语，注意易错字形与读音", "items": [{"word": "柔美", "pinyin": "róu měi"}, {"word": "勾勒", "pinyin": "gōu lè"}, {"word": "境界", "pinyin": "jìng jiè"}, {"word": "惊叹", "pinyin": "jīng tàn"}, {"word": "低吟", "pinyin": "dī yín"}, {"word": "奇丽", "pinyin": "qí lì"}, {"word": "骏马", "pinyin": "jùn mǎ"}, {"word": "回味", "pinyin": "huí wèi"}, {"word": "洒脱", "pinyin": "sǎ tuō"}, {"word": "衣裳", "pinyin": "yī shang", "note": "轻声"}, {"word": "疾驰", "pinyin": "jí chí"}, {"word": "静寂", "pinyin": "jìng jì"}, {"word": "礼貌", "pinyin": "lǐ mào"}, {"word": "拘束", "pinyin": "jū shù"}, {"word": "回敬", "pinyin": "huí jìng"}]}, {"type": "cloze_list", "title": "二、常考知识点", "subtitle": "精准回忆作者常识、写作顺序与核心主题", "items": [{"id": "u1-l1-k1", "label": "1.", "segments": ["《草原》作者", {"blank": "老舍"}, "，原名", {"blank": "舒庆春"}, "，字", {"blank": "舍予"}, "，被誉为“", {"blank": "人民艺术家"}, "”，代表作有长篇小说《", {"blank": "骆驼祥子"}, "》《", {"blank": "四世同堂"}, "》，话剧《", {"blank": "龙须沟"}, "》《", {"blank": "茶馆"}, "》。"]}, {"id": "u1-l1-k2", "label": "2.", "segments": ["课文按照", {"blank": "事情发展"}, "顺序，记叙了初入草原的", {"blank": "所见、所闻、所感"}, "，运用了", {"blank": "情景交融"}, "的方法，描写了", {"blank": "草原风光图"}, "、", {"blank": "喜迎远客图"}, "、", {"blank": "主客联欢图"}, "、", {"blank": "依依惜别图"}, "等场面，表现了草原的", {"blank": "景色美"}, "、", {"blank": "人情美"}, "和", {"blank": "习俗美"}, "。赞美了", {"blank": "草原的美丽风光"}, "，表现了", {"blank": "蒙汉两族人民团结互助的深情厚谊"}, "。"]}, {"id": "u1-l1-k3", "label": "3.", "segments": ["第一段写作顺序：", {"blank": "由上到下"}, "（", {"blank": "由高到低"}, "）。"]}]}, {"type": "sentence_appreciation", "title": "三、常考句子", "subtitle": "先读原句，再按答题框架写出修辞、特点与情感", "items": [{"id": "u1-l1-s1", "label": "1.", "quote": "在天底下，一碧千里，而并不茫茫。", "hint": "思考提示：先指出这句话在段落中的作用，再拆分“碧”“千里”的含义，最后辨析“翠色欲流”与“一碧千里”分别突出绿的什么特点。", "blocks": [{"kind": "cloze", "segments": ["这句话是这一自然段的", {"blank": "中心句"}, "。“碧”形容", {"blank": "草很绿"}, "，“千里”指", {"blank": "草原的范围辽阔无边"}, "。这句话写出了草原", {"blank": "辽阔"}, "、", {"blank": "碧绿"}, "的特点。"]}, {"kind": "cloze", "prefix": "拓展辨析：", "segments": ["文中“到处翠色欲流，轻轻流入云际”中，“翠色欲流”生动地描绘出草原的绿色仿佛要流淌出来，突出了绿的", {"blank": "浓郁程度"}, "；“一碧千里”意思是一眼望去全部都是绿色，形容很大的范围内都是碧绿的颜色，体现了绿的", {"blank": "范围之广"}, "。"]}]}, {"id": "u1-l1-s2", "label": "2.", "quote": "羊群一会儿上了小丘，一会儿又下来，走在哪里都像给无边的绿毯绣上了白色的大花。", "hint": "思考提示：按“修辞手法 + 把什么比作什么（2组）+ 表达的情感”来组织语言。", "blocks": [{"kind": "cloze", "segments": ["这句话运用了", {"blank": "比喻"}, "的修辞手法，把", {"blank": "草原"}, "比作", {"blank": "无边的绿毯"}, "，把", {"blank": "羊群"}, "比作", {"blank": "白色的大花"}, "，表达了作者对美丽景色的", {"blank": "赞美和喜爱"}, "之情。"]}]}, {"id": "u1-l1-s3", "label": "3.", "quote": "在这境界里，连骏马和大牛都有时候静立不动，好像回味着草原的无限乐趣。", "hint": "思考提示：①结合上文概括草原的景物画面；②从“回味”一词判断修辞，分析这种写法对增强草原风光表现力的作用。", "blocks": [{"kind": "qa", "label": "① “这种境界”指的是什么？", "answer_parts": ["这种境界指的是草原上", {"key": "天空明朗"}, "、", {"key": "空气清鲜"}, "，大地", {"key": "一碧千里"}, "、小丘", {"key": "线条柔美"}, "、", {"key": "羊群点缀其间"}, "，充满生机与美感的画面。"], "lines": 2}, {"kind": "cloze", "prefix": "② 赏析：", "segments": ["运用了", {"blank": "拟人"}, "的修辞手法。在作者眼中，草原的风光如诗如画，有着无限乐趣，因此连静立的牛马都似乎陶醉了。这种修辞方法构成了", {"blank": "情景交融"}, "的艺术境界，增强了草原风光的", {"blank": "感染力"}, "。"]}]}]}, {"type": "qa_list", "title": "四、课后题", "subtitle": "先看思考提示理清答题角度，试着口述或手写，再核对踩分点", "items": [{"id": "u1-l1-q1", "label": "1.", "question": "体会在景物中融入感受的写法。", "source_tag": "课后题二", "hint": "思考提示：从“直接写景 + 表达感受”的结合方式，以及对文章内容、读者共鸣和情感表达的作用来答。", "answer_parts": ["作者将", {"key": "直接描写草原景色"}, "与", {"key": "表达自身感受"}, "相结合，使", {"key": "情与景相互交融"}, "，达到", {"key": "情因景生，景因情美"}, "，", {"key": "引发读者共鸣"}, "，", {"key": "使文章内容更丰富"}, "，", {"key": "情感表达更强烈"}, "。"], "lines": 3}, {"id": "u1-l1-q2", "label": "2.", "question": "你从哪些地方体会到了“蒙汉情深”？", "source_tag": "课后题三", "hint": "思考提示：回忆“主客联欢”中主客互动的2个具体场景（从“礼节互动”和“歌舞互动”两方面回忆）。", "answer_parts": ["① ", {"key": "干部、七十岁老翁向我们敬酒"}, "，我们回敬，主人再举杯，我们再回敬。\n② ", {"key": "鄂温克族姑娘们来给客人们唱民歌"}, "，我们同行的歌手也赶紧唱起来。"], "lines": 3}]}, {"type": "writing_practice", "title": "五、课后小练笔", "items": [{"id": "u1-l1-w1", "prompt": "生活中你也有过与人相聚、惜别的经历吧？回忆当时的情景，写下来，注意融入自己的感受。", "hint": "写作提示：① 选一个具体场景（如车站送别、机场重逢）；② 写出当时看到的画面或听到的声音；③ 通过动作、神态自然融入不舍或喜悦的心情。", "sample": "让我想起了那天在火车站送别爸爸的情景，广播里一次次告知火车已经进站，还有五分钟即将停止检票，但我拉着爸爸的手就是舍不得松开，想到爸爸这次出差要一个多月以后才能回来，我的鼻子酸酸的，眼泪在眼眶里直打转。", "lines": 4}]}]}, {"id": "u1-l2", "code": "第2课", "title": "《丁香结》", "sections": [{"type": "vocab", "title": "一、词语", "subtitle": "看拼音写词语，重点留意标有“易错音”“多音字”的词语", "items": [{"word": "宅院", "pinyin": "zhái yuàn"}, {"word": "潇洒", "pinyin": "xiāo sǎ"}, {"word": "幽雅", "pinyin": "yōu yǎ"}, {"word": "伏案", "pinyin": "fú àn"}, {"word": "轻灵", "pinyin": "qīng líng"}, {"word": "浑浊", "pinyin": "hún zhuó"}, {"word": "笨拙", "pinyin": "bèn zhuō", "note": "易错音"}, {"word": "参差", "pinyin": "cēn cī", "note": "多音字"}, {"word": "遮掩", "pinyin": "zhē yǎn"}, {"word": "文思", "pinyin": "wén sī"}, {"word": "如同", "pinyin": "rú tóng"}, {"word": "何以", "pinyin": "hé yǐ"}, {"word": "恰如", "pinyin": "qià rú"}, {"word": "恍然", "pinyin": "huǎng rán"}, {"word": "顺心", "pinyin": "shùn xīn"}]}, {"type": "cloze_list", "title": "二、常考知识点", "subtitle": "掌握作者、描写角度、写作手法及“丁香结”的由来", "items": [{"id": "u1-l2-k1", "label": "1.", "segments": ["本文作者", {"blank": "宗璞"}, "，从丁香的", {"blank": "颜色"}, "、", {"blank": "样子"}, "、", {"blank": "气味"}, "三个方面来描写丁香，借丁香表达自己", {"blank": "乐观豁达"}, "的人生态度（写作手法：", {"blank": "借物抒情"}, "）。"]}, {"id": "u1-l2-k2", "label": "2.", "hint": "思考提示：从“形状”和“寓意”两方面回答，共2点。", "segments": ["作者把丁香花喻为“丁香结”的原因有：\n① 形状上：丁香的花苞", {"blank": "圆圆的，鼓鼓的"}, "，恰如", {"blank": "衣襟上的盘花扣"}, "；\n② 寓意上：丁香象征着生活中", {"blank": "化解不开的烦恼、愁怨"}, "。"]}]}, {"type": "sentence_appreciation", "title": "三、常考句子", "subtitle": "抓动词和喻体，按框架精准赏析", "items": [{"id": "u1-l2-s1", "label": "1.", "quote": "有的宅院里探出半树银妆，星星般的小花缀满枝头，从墙上窥着行人，惹得人走过了还要回头望。", "hint": "思考提示：本句同时运用了两种修辞，分别找出表现人的动作的动词和喻体，再概括丁香花的特点。", "blocks": [{"kind": "cloze", "segments": ["这句话运用了", {"blank": "拟人"}, "、", {"blank": "比喻"}, "的修辞手法，用“", {"blank": "探"}, "”“", {"blank": "窥"}, "”二字赋予丁香花以人的情态，使丁香花更显", {"blank": "俏皮活泼"}, "、", {"blank": "生机勃勃"}, "；将小花比作", {"blank": "星星"}, "，形象地写出了丁香花", {"blank": "小巧、繁密、耀眼"}, "的特点。"]}]}]}, {"type": "qa_list", "title": "四、课后题", "subtitle": "先按提示梳理要点，再核对参考答案中的核心踩分词", "items": [{"id": "u1-l2-q1", "label": "1.", "question": "说说课文写了哪些场景中的丁香，它们分别给你留下了怎样的印象？", "source_tag": "课后题一", "hint": "思考提示：按课文顺序回忆4个不同地点/天气场景中的丁香，再一一对应4个印象关键词。", "answer_parts": ["课文写了", {"key": "城里街旁"}, "的丁香、", {"key": "城外校园里"}, "的丁香、", {"key": "斗室外"}, "的丁香、", {"key": "细雨中"}, "的丁香。\n它们分别给我留下了“", {"key": "俏皮活泼"}, "”“", {"key": "潇洒朦胧"}, "”“", {"key": "洁白繁盛"}, "”“", {"key": "妩媚"}, "”的印象。"], "lines": 3}, {"id": "u1-l2-q2", "label": "2.（1）", "quote": "每到春来，伏案时抬头便看见檐前积雪。雪色映进窗来，香气直透毫端。", "question": "这里的“积雪”指什么？你从哪里看出来的？还能联想到哪句古诗？", "source_tag": "课后题二", "hint": "思考提示：共3小问——①“积雪”指代什么；②从文中哪2个词看出来的；③联想写“雪与暗香”的王安石诗句。", "answer_parts": ["“积雪”指", {"key": "檐前的丁香花"}, "，我从“", {"key": "春来"}, "”“", {"key": "香气"}, "”这些词中看出来的。\n联想到的诗句：", {"key": "遥知不是雪，为有暗香来"}, "。"], "lines": 3}, {"id": "u1-l2-q3", "label": "2.（2）", "quote": "在细雨迷蒙中，着了水滴的丁香格外妩媚。花墙边两株紫色的，如同印象派的画，线条模糊了，直向窗前的莹白渗过来。让人觉得，丁香确实该和微雨连在一起。", "question": "雨中的丁香具有怎样的特点？作者为什么说“丁香确实该和微雨连在一起”？", "source_tag": "课后题二", "hint": "思考提示：分两问作答——第一问紧扣选段中的关键词概括雨中丁香给人的视觉感受；第二问联系丁香与微雨结合的美感及古诗词意境作答。", "answer_parts": ["第一问：雨中的丁香", {"key": "朦胧、妩媚"}, "，", {"key": "线条模糊"}, "，给人一种", {"key": "梦幻、迷离"}, "的感觉，就如同", {"key": "印象派的画作"}, "。\n第二问：丁香与微雨相结合，营造出了一种", {"key": "独特而富有韵味的美"}, "，与古诗词中“", {"key": "芭蕉不展丁香结"}, "”“", {"key": "丁香空结雨中愁"}, "”的意境相契合，让作者赞同古人将丁香和微雨联系在一起的写法。"], "lines": 4}, {"id": "u1-l2-q4", "label": "3.", "question": "丁香结引发了作者对人生怎样的思考？结合实际，谈谈你的理解。", "source_tag": "课后题三", "hint": "思考提示：先概括作者面对人生难题时应持的态度、做法与看待方式（共3个要点），再结合自己一次真实挫折谈体会。", "answer_parts": ["人生难免遇到困难，不妨用", {"key": "乐观豁达的心态"}, "面对，", {"key": "积极解决问题"}, "，并把它看作", {"key": "一种人生的滋味"}, "。\n示例：记得一次体育比赛，虽然我在赛前训练得很刻苦，但在比赛中还是没有拿到好的名次。可是某种意义上失败也是一种收获，也是生活的一部分。"], "lines": 4}, {"id": "u1-l2-q5", "label": "4.", "question": "“阅读链接”部分在表达上和课文有什么不同？", "source_tag": "课后题四", "hint": "思考提示：重点从“人称”和“描写视角”思考（《花之歌》以谁的口吻来写？描绘了什么？塑造了怎样的形象？）。", "answer_parts": ["《花之歌》作者", {"key": "以花自喻"}, "，运用", {"key": "第一人称"}, "，", {"key": "从花的视角"}, "描绘了四季变更、花开花落的景象，表达了花的日常生活和品质追求，塑造了花", {"key": "向往光明、与万物和谐相处"}, "的鲜明形象。"], "lines": 3}]}]}, {"id": "u1-l3", "code": "第3课", "title": "《古诗三首》", "sections": [{"type": "vocab", "title": "一、词语", "subtitle": "看拼音写词语", "items": [{"word": "品德", "pinyin": "pǐn dé"}, {"word": "日暮", "pinyin": "rì mù"}, {"word": "空旷", "pinyin": "kōng kuàng"}, {"word": "喜鹊", "pinyin": "xǐ què"}, {"word": "鸣蝉", "pinyin": "míng chán"}, {"word": "稻田", "pinyin": "dào tián"}]}, {"type": "poetry_study", "title": "二、常考知识点", "subtitle": "保留原诗句，分项回忆作者、诗意、诗眼、修辞与感官角度", "poems": [{"id": "u1-l3-p1", "title": "1. 《宿建德江》", "meta_segments": ["《宿建德江》（情感基调：", {"blank": "孤寂愁苦"}, "）是", {"blank": "唐"}, "代诗人", {"blank": "孟浩然"}, "所作，描写傍晚时分诗人在江边小洲看到的景色，抒发了诗人的", {"blank": "羁旅之思"}, "和", {"blank": "对家乡的无限思念"}, "。"], "couplets": [{"quote": "移舟泊烟渚，日暮客愁新。", "items": [{"id": "u1-l3-p1-1", "kind": "qa", "label": "(1) 诗意：", "hint": "思考提示：抓住“泊”“烟渚”“日暮”“客愁新”几个关键词，连贯说出全句意思。", "answer_parts": ["把船", {"key": "停泊在烟雾弥漫的沙洲边上"}, "，正是", {"key": "黄昏时分"}, "，", {"key": "新愁"}, "不禁涌上心头。"], "lines": 2}, {"id": "u1-l3-p1-2", "kind": "cloze", "label": "(2) 赏析：", "segments": ["这两句", {"blank": "直抒胸臆"}, "，“客”是", {"blank": "诗人自指"}, "，“", {"blank": "愁"}, "”字则是这首诗的“", {"blank": "诗眼"}, "”，是诗人的", {"blank": "羁旅愁思"}, "。像这样表达愁绪的诗句有：", {"blank": "月落乌啼霜满天，江枫渔火对愁眠"}, "。"]}]}, {"quote": "野旷天低树，江清月近人。", "items": [{"id": "u1-l3-p1-3", "kind": "qa", "label": "(1) 诗意：", "hint": "思考提示：解释“野旷”“天低树”和“江清”“月近人”的视觉画面。", "answer_parts": ["远处旷野中的", {"key": "天空显得比近处的树还要低"}, "，清清的江水倒映的", {"key": "明月仿佛和舟中的人十分亲近"}, "。"], "lines": 2}, {"id": "u1-l3-p1-4", "kind": "cloze", "label": "(2) 赏析：", "segments": ["这两句", {"blank": "借景抒情"}, "，衬托了诗人孤身一人夜宿建德江的", {"blank": "孤寂心情"}, "。"]}]}]}, {"id": "u1-l3-p2", "title": "2. 《六月二十七日望湖楼醉书》", "meta_segments": ["《六月二十七日望湖楼醉书》是", {"blank": "北宋"}, "诗人", {"blank": "苏轼"}, "所写。诗人所写每一句都是一幅画：", {"blank": "黑云汇聚图"}, "、", {"blank": "西湖骤雨图"}, "、", {"blank": "狂风散云图"}, "、", {"blank": "雨后西湖图"}, "。"], "couplets": [{"quote": "黑云翻墨未遮山，白雨跳珠乱入船。", "items": [{"id": "u1-l3-p2-1", "kind": "qa", "label": "(1) 诗意：", "hint": "思考提示：抓住“翻墨”“跳珠”两个比喻，结合“未遮山”“乱入船”写出暴雨骤至的画面。", "answer_parts": ["黑云像", {"key": "打翻了的墨水"}, "，还没来得及把山遮住，白亮亮的雨点便像", {"key": "洒落的珠子"}, "一样纷纷乱跳进船舱。"], "lines": 2}, {"id": "u1-l3-p2-2", "kind": "cloze", "label": "(2) 赏析：", "segments": ["这两句写云、雨。把乌云比作", {"blank": "打翻的墨汁"}, "，把白色的雨珠比作", {"blank": "跳动的珍珠"}, "，两个形象的", {"blank": "比喻"}, "，有声有色，形象生动，反映出了", {"blank": "暴雨之大，雨点之急"}, "，既写出了天气骤然变化时的", {"blank": "紧张气氛"}, "，又烘托了诗人舟中赏雨的", {"blank": "喜悦心情"}, "。"]}]}, {"quote": "卷地风来忽吹散，望湖楼下水如天。", "items": [{"id": "u1-l3-p2-3", "kind": "qa", "label": "(1) 诗意：", "hint": "思考提示：写出狂风吹散乌云和雨后湖面水天相接的景象。", "answer_parts": ["突然，", {"key": "狂风席卷大地"}, "，湖面上顿时", {"key": "雨散云飞"}, "。凭栏而望，只见湖面", {"key": "水天映照，碧波如镜"}, "。"], "lines": 2}, {"id": "u1-l3-p2-4", "kind": "cloze", "label": "(2) 赏析：", "segments": ["“", {"blank": "忽"}, "”字显示了风的巨大威力，体现了夏天", {"blank": "天气变化快、暴雨骤来骤去"}, "的特点。"]}]}]}, {"id": "u1-l3-p3", "title": "3. 《西江月·夜行黄沙道中》", "meta_segments": ["“", {"blank": "西江月"}, "”是", {"blank": "词牌名"}, "，作者是", {"blank": "辛弃疾"}, "。这首词抒发了作者对", {"blank": "丰收之年"}, "的喜悦以及对", {"blank": "田园生活"}, "的热爱。"], "couplets": [{"quote": "明月别枝惊鹊，清风半夜鸣蝉。稻花香里说丰年，听取蛙声一片。", "items": [{"id": "u1-l3-p3-1", "kind": "qa", "label": "(1) 词意：", "hint": "思考提示：依次翻译“明月惊鹊”“清风鸣蝉”“稻花香里说丰年”“听取蛙声一片”。", "answer_parts": [{"key": "明月升上树梢"}, "，惊飞枝头的喜鹊。清凉的晚风中传来了远处的蝉叫声。在", {"key": "稻花的香气里"}, "，人们谈论着", {"key": "丰收的年景"}, "，耳边传来一阵阵青蛙的叫声。"], "lines": 2}, {"id": "u1-l3-p3-2", "kind": "cloze", "label": "(2) 写法：", "segments": ["前两句运用了", {"blank": "以动衬静"}, "的写法，写出了当时环境的", {"blank": "宁静"}, "。"]}, {"id": "u1-l3-p3-3", "kind": "cloze", "label": "(3) 感官角度：", "segments": ["“明月别枝惊鹊”主要是从", {"blank": "视觉"}, "角度来写的；“清风半夜鸣蝉”主要是从", {"blank": "听觉"}, "角度来写的；“稻花香里说丰年”主要是从", {"blank": "嗅觉"}, "角度来写的。"]}, {"id": "u1-l3-p3-4", "kind": "cloze", "label": "(4) 划分朗读节奏：", "segments": ["给“七八个星天外，两三点雨山前。”划分朗读节奏：", {"blank": "七八个星/天外，两三点雨/山前。"}]}]}]}]}, {"type": "qa_list", "title": "三、课后题", "items": [{"id": "u1-l3-q1", "label": "1.", "question": "《宿建德江》《西江月·夜行黄沙道中》都写了月夜的景色，表达的情感却不一样，结合诗句说一说。", "source_tag": "课后题二", "hint": "思考提示：先点明两首诗词在写景上的共同点，再结合具体诗句分别对比两位诗人/词人截然不同的心境。", "answer_parts": ["《宿建德江》和《西江月·夜行黄沙道中》都写了", {"key": "月夜的景色"}, "，但表达的情感完全不同：前者表现了诗人一人在外地游历时内心的", {"key": "孤苦之情"}, "，而后者表达的是词人的", {"key": "喜悦欢快之情"}, "。"], "lines": 3}]}]}, {"id": "u1-yd1", "code": "语文园地一", "title": "语文园地一", "sections": [{"type": "cloze_list", "title": "一、梳理与交流", "subtitle": "阅读文章时，我们怎样从所读的内容想开去？", "items": [{"id": "u1-yd1-k1", "label": "（1）", "segments": [{"blank": "还原画面"}, "，身临其境读文本：首先抓住文本里的", {"blank": "描写对象和特征"}, "，把文字转化为可感知的具体画面。比如读到《草原》里“一碧千里，而并不茫茫”，可以结合“小丘线条柔美、羊群像绿毯上的白花”等细节，在脑海中勾勒出草原辽阔鲜活的景象，先读懂作者笔下的真实场景。"]}, {"id": "u1-yd1-k2", "label": "（2）", "segments": [{"blank": "关联生活"}, "，共情作者的感受：把文本内容和", {"blank": "自己的生活经历"}, "联系起来，和作者产生", {"blank": "情感共鸣"}, "。比如读到《草原》里主客敬酒、惜别的场景，可以联想到自己和亲友相聚、送别的经历，就能更深刻地体会“蒙汉情深”的厚重情感。"]}, {"id": "u1-yd1-k3", "label": "（3）", "segments": ["从文本内容出发做更多", {"blank": "关联联想"}, "：\n① 可以关联", {"blank": "阅读经验"}, "：比如读了《丁香结》里借物抒情的写法，可以联想到梅、兰、竹、菊等其他有象征意义的植物，思考它们对应的精神品质；\n② 可以关联", {"blank": "写作方法"}, "：比如发现《草原》用了情景交融的写法，可以思考自己的写景作文可以怎样借鉴，让景色描写不止有画面，还有情感温度；\n③ 可以关联", {"blank": "主题思考"}, "：比如读了“丁香结是解不完的，人生的问题也是解不完的”，可以联系生活里遇到的困难，体会作者传达的豁达人生态度。"]}]}, {"type": "cloze_list", "title": "二、词句段运用", "subtitle": "必背修辞答题公式 + 路牌与姓名拼写规则", "items": [{"id": "u1-yd1-c1", "label": "（1）", "prefix": "排比的好处（必背公式）：", "segments": [{"blank": "增强了语气"}, "，强调了事物……的", {"blank": "特点"}, "，表达了作者……的", {"blank": "情感"}, "。"]}, {"id": "u1-yd1-c2", "label": "例句分析：", "segments": ["• 第一个写出了", {"blank": "花的功用"}, "，", {"blank": "条理明晰"}, "、", {"blank": "节奏和谐"}, "、", {"blank": "形象生动"}, "。\n• 第二个将漓江水“", {"blank": "静、清、绿"}, "”的特点描写得细致入微、层次清楚、生动传神，充分表达了作者对漓江水的", {"blank": "喜爱和赞美"}, "之情。\n• 第三个作者运用", {"blank": "排比"}, "的修辞方法，把“", {"blank": "花开、鸟飞、虫鸣"}, "”写得有声有色，表达了作者对祖父的园子的", {"blank": "喜爱"}, "和对童年生活的", {"blank": "怀念"}, "之情。"]}, {"id": "u1-yd1-c3", "label": "（2）", "prefix": "认识路牌与地名拼写规则（小妙招：关注空格位置）：", "segments": ["1. ", {"blank": "蓝"}, "色的是街道上的路牌，", {"blank": "绿"}, "色的是高速公路上的路牌。\n2. 地名拼写：① 专名（特指某一个地方），全部", {"blank": "大写连写"}, "，如“北京” → ", {"blank": "BEIJING"}, "；② 通用的名称，如“山、河、湖、路”前要", {"blank": "空格"}, "，如“复兴路” → ", {"blank": "FUXING LU"}, "。"]}, {"id": "u1-yd1-c4", "label": "姓名拼写：", "segments": ["姓（复姓）和名", {"blank": "分开"}, "，姓在前名在后，姓和名的", {"blank": "第一个字母大写"}, "，其余全部", {"blank": "小写连写"}, "，标声调。\n例如：孟浩然 → ", {"blank": "Mèng Hàorán"}, "；诸葛亮 → ", {"blank": "Zhūgě Liàng"}, "。"]}]}, {"type": "poetry_study", "title": "三、日积月累", "subtitle": "熟读古诗，掌握诗人背景与诗歌赏析要点", "poems": [{"id": "u1-yd1-p1", "title": "《江畔独步寻花》", "poem_lines": ["黄师塔前江水东，春光懒困倚微风。", "桃花一簇开无主，可爱深红爱浅红？"], "meta_segments": ["《江畔独步寻花》是", {"blank": "唐"}, "代诗人", {"blank": "杜甫"}, "创作的", {"blank": "七言绝句"}, "组诗。彼时诗人刚结束", {"blank": "安史之乱"}, "的颠沛流离，生活暂时安定，春日独自在江畔散步赏花时有感而作，是他少有的", {"blank": "闲适"}, "风格诗作。"], "couplets": [{"quote": "", "items": [{"id": "u1-yd1-p1-1", "kind": "qa", "label": "诗歌赏析：", "hint": "思考提示：按“开篇（点明什么）→ 第二句（氛围）→ 后两句（神态与双重情感）”三层作答。", "answer_parts": ["这首诗开篇先点明", {"key": "赏花的地点"}, "；第二句将诗人自身的感受融入春光，尽显春日", {"key": "闲适惬意"}, "的氛围。后两句把诗人面对深浅桃花时的", {"key": "踌躇与喜爱"}, "表现得鲜活生动，写出了诗人", {"key": "饱经离乱后暂得安稳的欣悦"}, "，以及对", {"key": "春日美景的由衷喜爱"}, "。"], "lines": 3}]}]}]}]}]}, {"id": "unit2", "num": 2, "title": "第二单元", "subtitle": "重温革命岁月 · 点面结合写场面与体会英雄气概", "source_note": "整理自《六上语文全册知识点梳理》第 6–12 页（已修正原资料个别错漏字）", "lessons": [{"id": "u2-l4", "code": "第4课", "title": "《七律·长征》", "sections": [{"type": "vocab", "title": "一、词语汇总", "subtitle": "看拼音写词语，注意字形规范", "items": [{"word": "七律", "pinyin": "qī lǜ"}, {"word": "乌蒙", "pinyin": "wū méng"}, {"word": "泥丸", "pinyin": "ní wán"}, {"word": "山崖", "pinyin": "shān yá"}, {"word": "渡河", "pinyin": "dù hé"}, {"word": "铁索", "pinyin": "tiě suǒ"}]}, {"type": "cloze_list", "title": "二、本诗常考知识点", "subtitle": "精准回忆长征背景、结构手法与五幅长征画卷", "items": [{"id": "u2-l4-k1", "label": "1.", "segments": ["长征起止时间为", {"blank": "1934年10月—1936年10月"}, "，也称", {"blank": "二万五千里长征"}, "。"]}, {"id": "u2-l4-k2", "label": "2.", "segments": ["长征途中经历的三次重大战役是", {"blank": "四渡赤水"}, "、", {"blank": "巧渡金沙江"}, "、", {"blank": "飞夺泸定桥"}, "。"]}, {"id": "u2-l4-k3", "label": "3.", "segments": ["本文作者是", {"blank": "毛泽东"}, "，全诗按照", {"blank": "总分总"}, "的结构进行。首联是“", {"blank": "面"}, "”的描写，剩下三联是“", {"blank": "点"}, "”的描写。", {"blank": "点面结合"}, "，以点带面，形象描绘了红军两万五千里长征的艰难历程，赞颂了中国工农红军的", {"blank": "革命英雄主义"}, "和", {"blank": "革命乐观主义"}, "精神。"]}, {"id": "u2-l4-k4", "label": "4.", "segments": ["全诗向我们展示了五幅红军长征的壮丽画卷：", {"blank": "腾越五岭山"}, "，", {"blank": "疾跨乌蒙山"}, "，", {"blank": "巧渡金沙江"}, "，", {"blank": "飞夺泸定桥"}, "，", {"blank": "喜踏岷山雪"}, "。"]}]}, {"type": "poetry_study", "title": "三、课后题：说说诗句的意思和表达的情感", "subtitle": "先熟读全诗，再逐联回忆诗意、修辞手法与思想感情", "poems": [{"id": "u2-l4-p1", "title": "《七律·长征》【现代】毛泽东", "poem_lines": ["红军不怕远征难，万水千山只等闲。", "五岭逶迤腾细浪，乌蒙磅礴走泥丸。", "金沙水拍云崖暖，大渡桥横铁索寒。", "更喜岷山千里雪，三军过后尽开颜。"], "meta_segments": ["首联总领全诗，诗眼是“", {"blank": "不怕"}, "”；“万水千山”概括了", {"blank": "长征途中的种种艰辛"}, "；“只等闲”显示了战士们", {"blank": "以苦为乐的革命乐观主义精神"}, "。"], "couplets": [{"quote": "首联：红军不怕远征难，万水千山只等闲。", "items": [{"id": "u2-l4-p1-c1", "kind": "qa", "label": "意思：", "hint": "用现代汉语解释“远征难”“万水千山”“只等闲”。", "answer_parts": ["红军", {"key": "不怕万里长征路上的一切艰难困苦"}, "，把", {"key": "千山万水都看得极为平常"}, "。"], "lines": 2}]}, {"quote": "颔联：五岭逶迤腾细浪，乌蒙磅礴走泥丸。", "items": [{"id": "u2-l4-p1-c2-a", "kind": "qa", "label": "意思：", "hint": "点出五岭“绵延不断”、乌蒙山“气势雄伟”，在红军眼里各像什么。", "answer_parts": ["绵延不断的五岭，在红军看来只不过是", {"key": "微波细浪在起伏"}, "；而气势雄伟的乌蒙山，在红军眼里也不过是", {"key": "脚下滚动的小小泥丸"}, "。"], "lines": 2}, {"id": "u2-l4-p1-c2-b", "kind": "cloze", "label": "赏析：", "segments": ["采用", {"blank": "比喻、夸张"}, "手法，把五岭缩小成“", {"blank": "细浪"}, "”，把乌蒙山缩小成“", {"blank": "泥丸"}, "”，以自然山形的宏大反衬红军战士的英勇，凸显出红军", {"blank": "藐视一切困难的气魄"}, "。“", {"blank": "腾"}, "”“", {"blank": "走"}, "”两个动词给静态的山赋予了", {"blank": "动感"}, "，生动展现了红军翻山越岭", {"blank": "如履平地"}, "的行军姿态。"]}, {"id": "u2-l4-p1-c2-c", "kind": "qa", "label": "表达的情感：", "hint": "结合“大无畏精神”与“乐观主义豪情”作答。", "answer_parts": ["充分表达了对红军战士", {"key": "不畏艰险、敢于征服一切险阻的大无畏精神"}, "，以及", {"key": "以苦为乐的革命乐观主义豪情"}, "的赞颂。"], "lines": 2}]}, {"quote": "颈联：金沙水拍云崖暖，大渡桥横铁索寒。", "items": [{"id": "u2-l4-p1-c3-a", "kind": "qa", "label": "意思：", "hint": "分别写出金沙江和大渡河铁索桥的景象与感受。", "answer_parts": ["金沙江浊浪滔天，拍击着高耸入云的悬崖峭壁，给人以", {"key": "暖意"}, "；大渡河险桥横架，根根铁索凌空高悬，", {"key": "寒意阵阵"}, "。"], "lines": 2}, {"id": "u2-l4-p1-c3-b", "kind": "cloze", "label": "赏析：", "segments": ["采用", {"blank": "对比"}, "手法，“暖”字既写出江水拍打崖壁的雾气温热感，更烘托出红军渡江后", {"blank": "全军振奋、喜悦沸腾的心情"}, "；“寒”字既写出铁索的冰冷触感，也凸显出这场战斗的", {"blank": "惊险悲壮、九死一生"}, "，反衬出红军战士", {"blank": "英勇无畏的革命精神"}, "。"]}, {"id": "u2-l4-p1-c3-c", "kind": "qa", "label": "表达的情感：", "hint": "概括红军面对天险时的英雄气概。", "answer_parts": ["表达了对红军战士", {"key": "不惧万难、敢于征服一切险阻的英雄气概"}, "的赞美。"], "lines": 2}]}, {"quote": "尾联：更喜岷山千里雪，三军过后尽开颜。", "items": [{"id": "u2-l4-p1-c4-a", "kind": "qa", "label": "意思与赏析：", "hint": "先翻译诗句，再说明尾联在结构和情感上的作用。", "answer_parts": ["意思：更加令人喜悦的是", {"key": "翻越千里积雪的岷山"}, "，红军个个", {"key": "笑逐颜开"}, "。\n赏析：", {"key": "总结全诗"}, "，表达了红军在翻越岷山后的", {"key": "喜悦心情"}, "、对", {"key": "长征胜利的乐观态度"}, "和", {"key": "不畏艰难的革命精神"}, "。"], "lines": 3}]}]}]}]}, {"id": "u2-l5", "code": "第5课", "title": "《狼牙山五壮士》", "sections": [{"type": "vocab", "title": "一、词语", "subtitle": "看拼音写词语，重点留意标有“多音字”的词语读音", "items": [{"word": "奋战", "pinyin": "fèn zhàn"}, {"word": "险要", "pinyin": "xiǎn yào"}, {"word": "沉着", "pinyin": "chén zhuó", "note": "多音字"}, {"word": "全神贯注", "pinyin": "quán shén guàn zhù"}, {"word": "崎岖", "pinyin": "qí qū"}, {"word": "横七竖八", "pinyin": "héng qī shù bā"}, {"word": "悬崖", "pinyin": "xuán yá"}, {"word": "斩钉截铁", "pinyin": "zhǎn dīng jié tiě"}, {"word": "热血沸腾", "pinyin": "rè xuè fèi téng"}, {"word": "居高临下", "pinyin": "jū gāo lín xià"}, {"word": "粉身碎骨", "pinyin": "fěn shēn suì gǔ"}, {"word": "眺望", "pinyin": "tiào wàng"}, {"word": "昂首", "pinyin": "áng shǒu"}, {"word": "豪迈", "pinyin": "háo mài"}, {"word": "气壮山河", "pinyin": "qì zhuàng shān hé"}]}, {"type": "cloze_list", "title": "二、常考知识点与课文脉络", "subtitle": "掌握词义、课文主旨、人物品质与五个部分小标题", "items": [{"id": "u2-l5-k1", "label": "1.", "prefix": "词语解释：", "segments": ["全神贯注：“贯”指", {"blank": "连贯，穿通"}, "；“注”指", {"blank": "集中"}, "；意思是", {"blank": "全副精神高度集中"}, "。斩钉截铁：形容", {"blank": "说话办事坚决果断，毫不犹豫"}, "。"]}, {"id": "u2-l5-k2", "label": "2.", "segments": ["本文记叙了", {"blank": "抗日战争"}, "时期，八路军晋察冀军区七连六班的五位战士，为了掩护群众和部队的转移，诱敌上山，英勇杀敌，胜利完成任务后英勇跳崖的故事，表现了五位壮士", {"blank": "面对强敌毫不畏惧、英勇顽强、宁死不屈的革命主义精神"}, "和", {"blank": "忠于党、忠于人民"}, "的精神。"]}, {"id": "u2-l5-k3", "label": "3.", "prefix": "五壮士人物品质：", "segments": ["马宝玉：", {"blank": "沉稳果敢"}, "；葛振林：", {"blank": "英勇无畏"}, "；宋学义：", {"blank": "经验丰富"}, "；胡德林和胡福才：", {"blank": "严肃认真、一丝不苟"}, "。"]}, {"id": "u2-l5-k4", "label": "4.", "prefix": "课后题一（按事情发展顺序分为五个部分）：", "segments": [{"blank": "接受任务"}, "——", {"blank": "痛击敌人"}, "——", {"blank": "引上绝路"}, "——", {"blank": "顶峰歼敌"}, "——", {"blank": "英勇跳崖"}, "。"]}]}, {"type": "sentence_appreciation", "title": "三、课后题二：体会五位壮士的英雄气概", "subtitle": "抓关键词、人物描写与修辞手法分析英雄气概", "items": [{"id": "u2-l5-s1", "label": "（1）", "quote": "为了不让敌人发现群众和连队主力，班长马宝玉斩钉截铁地说了一声：“走！”带头向棋盘陀走去。战士们热血沸腾，紧跟在班长后面。", "hint": "思考提示：依次分析“斩钉截铁”、一个“走”字和“热血沸腾”各自表现的人物态度与精神。", "blocks": [{"kind": "cloze", "segments": ["“斩钉截铁”比喻说话、办事果断坚决、明快利落，有力地突出了班长的", {"blank": "态度之坚定、决定之果断"}, "，同时也表现了他", {"blank": "崇高的自我牺牲精神"}, "。一个“走”字，铿锵有力，掷地有声，更加突出了班长的态度十分坚定。“热血沸腾”指", {"blank": "情绪高涨"}, "，说明战士们的想法和班长一致，表现了战士们", {"blank": "不畏牺牲"}, "的精神。"]}]}, {"id": "u2-l5-s2", "label": "（2）", "quote": "他刚要拧开盖子，马宝玉抢前一步，夺过手榴弹插在腰间，猛地举起一块大石头，大声喊道：“同志们！用石头砸！”", "hint": "思考提示：先指出描写方法，再分层次分析“抢前一步、夺过”与“猛地举起、砸”体现的品质和战斗场面。", "blocks": [{"kind": "cloze", "segments": ["“抢前一步”“夺过”等", {"blank": "动作描写"}, "展示出马宝玉的", {"blank": "当机立断、身手敏捷、有勇有谋"}, "。“猛地举起”“砸”写出他的", {"blank": "果敢坚毅"}, "和对敌人的", {"blank": "强烈仇恨"}, "，生动塑造了他的形象，凸显了五位壮士在绝境中依然", {"blank": "坚持抗敌、毫不退缩"}, "的决心。"]}]}, {"id": "u2-l5-s3", "label": "（3）", "quote": "班长马宝玉激动地说：“同志们，我们的任务胜利完成了！”说罢，他把那支从敌人手里夺来的枪砸碎了，然后走到悬崖边上，像每次发起冲锋一样，第一个纵身跳下深谷。战士们也昂首挺胸，相继从悬崖往下跳。", "hint": "思考提示：结合加点词句判断人物描写方法，体会跳崖时的气概与精神。", "blocks": [{"kind": "cloze", "segments": ["“像每次发起冲锋一样”“纵身跳下”“昂首挺胸”“相继”是对狼牙山五壮士的", {"blank": "神态、动作"}, "描写，表现了壮士们跳崖时的", {"blank": "无畏与悲壮"}, "，以及", {"blank": "崇高的自我牺牲精神"}, "。"]}]}, {"id": "u2-l5-s4", "label": "（4）", "quote": "顿时，石头像雹子一样，带着五位壮士的决心，带着中国人民的仇恨，向敌人头上砸去。", "hint": "思考提示：按“修辞手法 + 本体与喻体 + 砸下去的特点 + 体现的精神”组织语言。", "blocks": [{"kind": "cloze", "segments": ["这句话运用", {"blank": "比喻"}, "的修辞手法，把", {"blank": "石头"}, "比作", {"blank": "雹子"}, "，说明它们砸下去非常", {"blank": "密集、迅猛、有力"}, "，充分体现出五壮士", {"blank": "英勇杀敌的决心和与敌人血战到底的英雄气概"}, "。"]}]}]}, {"type": "qa_list", "title": "四、课后题三与其他常考题", "subtitle": "先看思考提示理清答题角度，再对照踩分点自查", "items": [{"id": "u2-l5-q1", "label": "1.", "question": "课文第2自然段既关注了人物群体，也写了每一位战士，结合相关内容说说这样写有什么好处？", "source_tag": "课后题三", "hint": "思考提示：先点明写作手法，再从“文章层次与画面感”“群体形象与个体形象”“作者情感”三个层面回答。", "answer_parts": ["运用了", {"key": "点面结合"}, "写法，使文章", {"key": "层次感、画面感强"}, "，既能让我们感受到五位战士身为一个战斗群体的", {"key": "团结勇敢"}, "，又能感受到每一位战士的", {"key": "英勇顽强"}, "，塑造了令人印象深刻的", {"key": "抗日英雄个体和群体的形象"}, "，同时也强烈地表达了作者对五位战士深深的", {"key": "赞美和敬仰之情"}, "。"], "lines": 3}, {"id": "u2-l5-q2", "label": "2.", "question": "“敌人始终不能前进一步。”中“始终”一词能否删去？为什么？", "hint": "思考提示：按“表态（不能）+ 解释词义 + 删去后的后果（对抗敌效果和人物精神表达的影响）”三步作答。", "answer_parts": [{"key": "不能"}, "。“始终”的意思是", {"key": "从开始到最后"}, "，去掉后就不能准确地说明", {"key": "五位战士抗击敌人的效果"}, "，不能很好地体现他们", {"key": "英勇无畏的精神"}, "。"], "lines": 2}, {"id": "u2-l5-q3", "label": "3.", "question": "“这是英雄的中国人民坚强不屈的声音！这声音惊天动地，气壮山河。”文中“这声音”指的是什么？从中你感受到了什么？", "hint": "思考提示：先答“这声音”的具体所指，再从对敌人、对祖国人民以及自身气节三方面答感受。", "answer_parts": ["“这声音”指的是", {"key": "五壮士跳崖时喊出的壮烈豪迈的口号声"}, "。从中能够感受到五壮士", {"key": "对日本帝国主义的仇恨"}, "、", {"key": "对祖国和人民的热爱"}, "，以及", {"key": "英勇无畏、视死如归的精神"}, "。"], "lines": 3}, {"id": "u2-l5-q4", "label": "4.", "question": "文中称呼五位英雄最初是“战士”，后来变成“壮士”，你认为改变的原因是什么？", "hint": "思考提示：对比前期作战表现与后期面对撤退抉择时的不同做法，体会其精神升华。", "answer_parts": ["因为文章开始时，他们是在", {"key": "英勇地执行任务、打击敌人"}, "，是勇敢的“战士”；而到后面，他们", {"key": "放弃了回到大部队的机会，以生命为代价将敌人引到悬崖，掩护了大部队"}, "，他们", {"key": "英勇无畏、可歌可泣"}, "，所以称他们为“壮士”。"], "lines": 3}, {"id": "u2-l5-q5", "label": "5.", "question": "“狼牙山五壮士”的“壮”表现在哪些方面？", "hint": "思考提示：可以从五壮士的理想信念、实际行动、英勇事迹、豪迈言辞与精神气节五个方面分条概括。", "answer_parts": ["① ", {"key": "壮志"}, "——敌众我寡，勇于受任。\n② ", {"key": "壮行"}, "——诱敌上山，痛击敌人；毅然把敌人引上绝路；顶峰歼敌。\n③ ", {"key": "壮举"}, "——完成任务，舍身跳崖，壮烈牺牲。\n④ ", {"key": "壮语"}, "——高呼口号，视死如归。\n⑤ ", {"key": "壮气"}, "——为国捐躯，浩气长存。"], "lines": 4}, {"id": "u2-l5-q6", "label": "6.", "question": "狼牙山五壮士2009年当选“100位为新中国成立作出突出贡献的英雄模范人物”。学过课文后，你会对这五位英雄说些什么？", "hint": "思考提示：围绕“敬佩之情 + 回顾他们的事迹 + 表达铭记与传承的决心”来写。", "answer_parts": ["你们是中华民族的骄傲，你们的英勇事迹将永远激励着我们。你们", {"key": "不畏强敌，坚守阵地，用生命捍卫了国家的尊严和人民的安全"}, "。你们的精神将被永远铭记，你们的名字将被永远传颂。感谢你们为国家和人民所做的一切，你们是我们心中永远的英雄。"], "lines": 3}]}]}, {"id": "u2-l6", "code": "第6课", "title": "《开国大典》", "sections": [{"type": "vocab", "title": "一、词语", "subtitle": "看拼音写词语，注意易错字形与书写规范", "items": [{"word": "政府", "pinyin": "zhèng fǔ"}, {"word": "汇集", "pinyin": "huì jí"}, {"word": "爆发", "pinyin": "bào fā"}, {"word": "排山倒海", "pinyin": "pái shān dǎo hǎi"}, {"word": "庄严", "pinyin": "zhuāng yán"}, {"word": "宣告", "pinyin": "xuān gào"}, {"word": "欢跃", "pinyin": "huān yuè"}, {"word": "雄壮", "pinyin": "xióng zhuàng"}, {"word": "肃立", "pinyin": "sù lì"}, {"word": "飘拂", "pinyin": "piāo fú"}, {"word": "完毕", "pinyin": "wán bì"}, {"word": "检阅", "pinyin": "jiǎn yuè"}, {"word": "率领", "pinyin": "shuài lǐng"}]}, {"type": "cloze_list", "title": "二、常考知识点", "subtitle": "记住大典背景、四处场面脉络及点面结合特点", "items": [{"id": "u2-l6-k1", "label": "1.", "segments": ["本文记叙了", {"blank": "1949年10月1日"}, "在首都北京举行开国大典的盛况，揭示了中华人民共和国成立的伟大历史意义，表达了中国人民对新中国的诞生", {"blank": "无比自豪、激动"}, "的感情。"]}, {"id": "u2-l6-k2", "label": "2.", "segments": ["课文按", {"blank": "时间"}, "顺序描写开国大典的过程：先是", {"blank": "会场盛况"}, "；接着是典礼的主体部分：", {"blank": "宣布政府成立"}, "、", {"blank": "升国旗鸣礼炮"}, "、", {"blank": "宣读政府公告"}, "；然后是", {"blank": "阅兵仪式"}, "；最后讲", {"blank": "群众游行"}, "。"]}, {"id": "u2-l6-k3", "label": "3.", "segments": ["场面描写是本文一大特色，共有四处：", {"blank": "群众进场"}, "、", {"blank": "举行典礼"}, "、", {"blank": "阅兵式"}, "、", {"blank": "群众游行"}, "，突出了开国大典", {"blank": "喜庆、庄严、隆重、热烈"}, "的气氛。"]}, {"id": "u2-l6-k4", "label": "4.", "segments": ["阅兵式描写时突出了海军的", {"blank": "着装"}, "；步兵的", {"blank": "行进的整齐"}, "；炮兵的", {"blank": "炮的种类很多"}, "。既从整体上写受阅部队经过天安门广场时整齐威武的情景，又通过细节展现各个方阵的风采，不仅让我们感受到整个阅兵式的", {"blank": "庄严、隆重"}, "，还让我们领略到了", {"blank": "各个队伍的特色"}, "。"]}]}, {"type": "sentence_appreciation", "title": "三、课后题二：体会热烈、庄严的气氛", "subtitle": "从标志性意象、修辞手法与烘托细节入手赏析", "items": [{"id": "u2-l6-s1", "label": "（1）", "quote": "主席台设在天安门城楼上。城楼檐下，八盏大红宫灯分挂两边。靠着城楼左右两边的石栏，八面红旗迎风招展。", "hint": "思考提示：抓住两个标志性的红色景物，说明它们为现场奠定了怎样的基调。", "blocks": [{"kind": "cloze", "segments": ["通过“", {"blank": "大红宫灯"}, "”“", {"blank": "八面红旗"}, "”这些具有标志性的红色意象，给整个场景奠定了", {"blank": "隆重、热烈、喜庆"}, "的基调，让读者在大典开始前就感受到现场的", {"blank": "庄重肃穆"}, "。"]}]}, {"id": "u2-l6-s2", "label": "（2）", "quote": "到了正午，天安门广场已经成了人的海洋，红旗翻动，像海上的波浪。", "hint": "思考提示：指出修辞手法和两组本体与喻体，分别说明写出了怎样的场面和气氛。", "blocks": [{"kind": "cloze", "segments": ["此处运用", {"blank": "比喻"}, "的修辞方法，把", {"blank": "广场上的人们"}, "比作", {"blank": "海洋"}, "，形象地写出了参加典礼的人之多、场面之壮观；把“", {"blank": "红旗翻动"}, "”比作“", {"blank": "海上的波浪"}, "”，生动写出了广场上红旗招展的热烈气氛，再现了壮观的场面、热烈的气氛和人们", {"blank": "激动"}, "的心情。"]}]}, {"id": "u2-l6-s3", "label": "（3）", "quote": "两个半钟头的检阅，广场上不断地欢呼，不断地鼓掌，一个高潮接着一个高潮。群众差不多把嗓子都喊哑了，把手掌都拍麻了，还觉得不能够表达自己心里的欢喜和激动。", "hint": "思考提示：找出群众反应的两个细节，指出这里运用了什么描写角度和修辞，起到了怎样的烘托作用。", "blocks": [{"kind": "cloze", "segments": ["这里通过群众“", {"blank": "嗓子喊哑"}, "”“", {"blank": "手掌拍麻"}, "”的细节，来", {"blank": "侧面"}, "体现阅兵式的震撼感染力，", {"blank": "夸张"}, "的表述更凸显出人民群众情绪的热烈程度，整体描写烘托出开国大典现场", {"blank": "庄重热烈"}, "的气氛。"]}]}]}, {"type": "qa_list", "title": "四、课后题及其他常考问题", "subtitle": "梳理大典过程、点面结合写法及重点语句含义", "items": [{"id": "u2-l6-q1", "label": "1.", "question": "课文写了哪几个场面，连起来简要说说开国大典的过程。", "source_tag": "课后题一", "hint": "思考提示：先列出四处场面名称，再按时间顺序把典礼核心环节串联起来。", "answer_parts": ["四处场面描写：", {"key": "群众进场、举行典礼、阅兵式、群众游行"}, "。\n过程：大典前，群众入场；典礼开始后，毛主席庄严宣告“中华人民共和国中央人民政府今天成立了”，接着", {"key": "升国旗、奏《义勇军进行曲》"}, "，毛主席", {"key": "宣读中央人民政府公告"}, "；随后", {"key": "各兵种方队依次受阅"}, "，群众欢呼鼓掌；阅兵式结束后", {"key": "群众队伍开始游行"}, "，全城狂欢。"], "lines": 3}, {"id": "u2-l6-q2", "label": "2.", "question": "读读阅兵式的部分，说说课文是怎样点面结合写场面的。", "source_tag": "课后题三", "hint": "思考提示：先答“面”的全局概括写什么，再答“点”按入场顺序写了哪些兵种，最后总结点面结合的表达效果。", "answer_parts": ["作者先对阅兵式做", {"key": "全局概括描写（面）"}, "：总写受检阅部队由聂将军率领，在乐曲声中由东往西缓缓入场的情景，让人先感受到规模宏大、庄严隆重；接着按入场顺序，", {"key": "具体描述海军、步兵、炮兵、战车师、骑兵师、人民空军各兵种方队的特点（点）"}, "。这样写既展现了整个阅兵式的", {"key": "庄严隆重、气势恢宏"}, "，又通过兵种细节体现出人民军队", {"key": "纪律严明、威武强大的精神风貌"}, "，传递出人民群众激动、自豪的心情。"], "lines": 4}, {"id": "u2-l6-q3", "label": "3.", "question": "“中国人民从此站起来了”中的“站起来了”是什么意思？", "hint": "思考提示：从推翻“三座大山”、获得民族独立解放和人民当家作主三个方面答。", "answer_parts": ["指中国人民", {"key": "推翻了帝国主义、封建主义和官僚资本主义的统治"}, "，获得了", {"key": "民族独立和解放"}, "，", {"key": "成为国家的主人"}, "。"], "lines": 2}, {"id": "u2-l6-q4", "label": "4.", "question": "文中几次写到“掌声”？从中可以体会到人民群众怎样的思想感情？", "hint": "思考提示：回忆3次掌声分别出现在什么时刻（毛主席出现、升旗鸣炮、宣读选举结果），再对应写出情感。", "answer_parts": ["共3次：\n① 第一次：", {"key": "毛主席出现在主席台上时"}, "，会场爆发排山倒海的掌声——体会到", {"key": "人民对毛主席的无比热爱"}, "。\n② 第二次：", {"key": "国旗升起、礼炮响起时"}, "，每声炮响后响起雷鸣般的掌声——体会到", {"key": "人民无比自豪、激动的心情"}, "。\n③ 第三次：", {"key": "毛主席读到“选举了毛泽东为中央人民政府主席”时"}, "，广场和观礼台同时响起掌声——体会到", {"key": "各界人士对毛主席的拥护和爱戴"}, "。"], "lines": 4}, {"id": "u2-l6-q5", "label": "5.", "question": "课文结尾的“光明充满了整个北京城”有什么深刻含义？", "hint": "思考提示：从“表层意思（灯笼火把）”和“深层象征意义（新中国成立）”两层回答。", "answer_parts": ["不仅指", {"key": "灯笼火把照亮了北京城"}, "，更象征着", {"key": "中华人民共和国的成立使全中国永远摆脱了黑暗，获得了光明"}, "。"], "lines": 2}]}]}, {"id": "u2-l7", "code": "第7课", "title": "《我的战友邱少云》", "sections": [{"type": "vocab", "title": "一、词语", "subtitle": "看拼音写词语，重点留意标有“多音字”的词语", "items": [{"word": "隐蔽", "pinyin": "yǐn bì"}, {"word": "潜伏", "pinyin": "qián fú"}, {"word": "前沿", "pinyin": "qián yán"}, {"word": "伪装", "pinyin": "wěi zhuāng"}, {"word": "枯黄", "pinyin": "kū huáng"}, {"word": "作为", "pinyin": "zuò wéi", "note": "多音字"}, {"word": "摧毁", "pinyin": "cuī huǐ"}, {"word": "突击", "pinyin": "tū jī"}, {"word": "搜索", "pinyin": "sōu suǒ"}, {"word": "蔓延", "pinyin": "màn yán"}, {"word": "幸而", "pinyin": "xìng ér"}, {"word": "浓重", "pinyin": "nóng zhòng"}, {"word": "落空", "pinyin": "luò kōng", "note": "多音字"}, {"word": "忍耐", "pinyin": "rěn nài"}, {"word": "熄灭", "pinyin": "xī miè"}]}, {"type": "cloze_list", "title": "二、常考知识点", "subtitle": "掌握历史背景、人物生平、脉络小标题与点面结合写法", "items": [{"id": "u2-l7-k1", "label": "1.", "prefix": "背景与生平：", "segments": ["故事发生在", {"blank": "抗美援朝"}, "战争中", {"blank": "1952年10月"}, "的", {"blank": "391高地反击战"}, "。邱少云1926年出生，四川铜梁人，牺牲时年仅", {"blank": "26岁"}, "，被志愿军总部授予“", {"blank": "一级英雄"}, "”称号，追记", {"blank": "特等功"}, "。"]}, {"id": "u2-l7-k2", "label": "2.", "prefix": "小标题概括事情经过：", "segments": [{"blank": "山沟潜伏"}, "（1–6）——", {"blank": "壮烈牺牲"}, "（7–13）——", {"blank": "冲锋报仇"}, "（14–16）。"]}, {"id": "u2-l7-k3", "label": "3.", "prefix": "人物形象与主题：", "segments": ["邱少云具有", {"blank": "顾全大局的集体意识"}, "、", {"blank": "严守纪律的高度自觉"}, "、", {"blank": "钢铁般的坚强意志"}, "、", {"blank": "勇于牺牲的奉献精神"}, "，为了战友安全和战斗胜利甘愿付出生命。"]}, {"id": "u2-l7-k4", "label": "4.", "prefix": "点面结合的体现：", "segments": ["既写了", {"blank": "整个潜伏部队的处境"}, "（“面”），又重点刻画", {"blank": "邱少云烈火烧身时的表现"}, "（“点”），既体现任务的危险性，又突出邱少云个体的英雄形象。"]}]}, {"type": "sentence_appreciation", "title": "三、重点句子赏析", "subtitle": "体会人物内心、感官环境与烘托手法的作用", "items": [{"id": "u2-l7-s1", "label": "1.", "quote": "看看太阳，却老是停在原来的地方，就像钉住了似的。", "hint": "思考提示：判断描写方法，想想时间显得“慢”烘托了“我”怎样的心理。", "blocks": [{"kind": "cloze", "segments": ["运用", {"blank": "心理描写"}, "，形象说明", {"blank": "时间过得慢"}, "，烘托了“我”", {"blank": "渴望战斗"}, "的心理。"]}]}, {"id": "u2-l7-s2", "label": "2.", "quote": "我们附近的荒草着火了，火苗子呼呼地蔓延着，烧得枯黄的茅草毕毕剥剥地响。恶毒的敌人竟使用燃烧弹来进行搜索了。", "hint": "思考提示：从感官角度分析两个拟声/动态描写表现的火情特点，再说它在结构上为下文起了什么作用。", "blocks": [{"kind": "cloze", "segments": ["属于", {"blank": "场面描写"}, "，从", {"blank": "听觉"}, "角度：“呼呼地蔓延”写出", {"blank": "火势扩散的迅猛"}, "，“毕毕剥剥地响”写出", {"blank": "茅草燃烧的剧烈"}, "，直观展现出火情的危急，突出潜伏环境的危险，为下文", {"blank": "邱少云身上着火"}, "埋下伏笔。"]}]}, {"id": "u2-l7-s3", "label": "3.", "quote": "我心里像刀绞一般，眼泪模糊了我的眼睛。", "hint": "思考提示：指出修辞，分析“我”的痛苦反应对表现邱少云起了什么烘托作用。", "blocks": [{"kind": "cloze", "segments": ["运用", {"blank": "夸张"}, "（和比喻），用“刀绞”来写心理的痛，写出“我”眼睁睁看着战友被火烧却不能施救的", {"blank": "绝望、心疼和焦急"}, "，从", {"blank": "侧面烘托"}, "出邱少云正在承受的常人无法想象的剧痛，更凸显出他选择纹丝不动的", {"blank": "伟大和壮烈"}, "。"]}]}]}, {"type": "qa_list", "title": "四、课后题", "subtitle": "把握主要内容、核心比喻句以及环境与抉择之间的联系", "items": [{"id": "u2-l7-q1", "label": "1.", "question": "按照事情发展的顺序，说说课文的主要内容。", "source_tag": "课后题一", "hint": "思考提示：按“谁 + 在什么任务中 + 为了什么 + 怎么做 + 结果怎样”简练概括。", "answer_parts": ["本文记叙了邱少云在", {"key": "执行潜伏任务时"}, "，为了", {"key": "避免暴露目标"}, "，", {"key": "任凭烈火烧身纹丝不动"}, "，最后", {"key": "壮烈牺牲"}, "的故事。"], "lines": 2}, {"id": "u2-l7-q2", "label": "2.", "question": "课文中哪些内容让你体会到邱少云是一位伟大的战士？", "source_tag": "课后题二", "quote": "这个伟大的战士，像千斤巨石，伏在那儿纹丝不动，直到牺牲前的最后一息，都没发出哪怕是极轻微的一声呻吟。", "hint": "思考提示：抓住文中描写他卧倒潜伏时的修辞手法，结合他的状态、意志与精神作答。", "answer_parts": ["这句话运用", {"key": "比喻"}, "手法，把邱少云比作", {"key": "千斤巨石"}, "，生动写出他", {"key": "纹丝不动的状态"}, "，凸显他", {"key": "如磐石般坚定的革命意志"}, "以及", {"key": "不惜牺牲自我保全大局的崇高精神"}, "。"], "lines": 3}, {"id": "u2-l7-q3", "label": "3.", "question": "课文写了邱少云和战友们潜伏的山沟环境，又写了邱少云任凭烈火烧身纹丝不动的情景，结合相关内容说说两者之间有什么联系。", "source_tag": "课后题三", "hint": "思考提示：先答出环境描写对后文情节的结构作用，再结合潜伏山沟的地形与敌我距离特点，推理一旦乱动会带来什么后果。", "answer_parts": ["介绍潜伏的山沟环境，为下文邱少云在烈火中“纹丝不动”的抉择", {"key": "做了铺垫"}, "。因为山沟", {"key": "并不十分隐蔽、离敌人太近"}, "（两处“可以看见”和一处“听得见”），加上", {"key": "敌人居高临下"}, "，大家必须“僵卧着一动不动”。在这样的潜伏条件下，邱少云只要稍微一动，不仅会暴露自己，还会导致", {"key": "整个潜伏部队暴露和整个作战计划失败"}, "，所以任凭烈火烧身，他也纹丝不动。"], "lines": 4}]}]}, {"id": "u2-ky2", "code": "口语交际", "title": "口语交际——演讲", "sections": [{"type": "cloze_list", "title": "一、演讲比赛注意事项", "subtitle": "熟记演讲表达与稿件准备的四个要点", "items": [{"id": "u2-ky2-k1", "label": "1.", "segments": ["表现仪态：", {"blank": "语气、语调适当，姿态大方"}, "；利用", {"blank": "停顿、重复"}, "或者辅以", {"blank": "动作"}, "强调要点，增强表现力。"]}, {"id": "u2-ky2-k2", "label": "2.", "segments": ["内容组织：", {"blank": "观点要鲜明"}, "，并且需要选择", {"blank": "合适的材料"}, "说明观点；要有", {"blank": "感染力"}, "，可以引用", {"blank": "生动的故事"}, "。"]}]}, {"type": "writing_practice", "title": "二、演讲稿演练与参考范文", "items": [{"id": "u2-ky2-w1", "prompt": "围绕“铭记红色历史，传承革命精神”主题，准备一篇简短的班级演讲稿（注意称呼、问候语、具体故事、联系当下和结束语）。", "hint": "写作提示：① 开头规范称呼与问候，亮明演讲主题；② 中间举一个感人的红色故事（如“半条被子”）支撑观点；③ 联系和平年代青少年的日常学习与生活，发出号召并礼貌致谢。", "hint_btn_label": "💡 看演讲构思提示", "sample_btn_label": "👁️ 展开演讲参考范文", "sample_tag": "参考演讲稿", "sample": "尊敬的老师、亲爱的同学们：\n大家好！\n今天，我很荣幸作为学生代表在“铭记红色历史，传承革命精神”主题班会上发言。\n不知道大家是否记得“半条被子”的故事？长征途中，三名女红军借宿湖南汝城县徐解秀老人家中。临别时，她们把仅有的一床被子剪下一半，留给老人。老人后来动情地说：“什么是共产党？共产党就是自己有一条被子，也要剪下半条给老百姓的人。”在饥寒交迫的长征路上，红军战士宁可自己受冻，也要把温暖留给百姓。这“半条被子”裹着的，是军民鱼水情，更是共产党“一心为民”的初心，是先辈们“不惧牺牲、无私奉献”的革命精神底色。\n如今我们生活在和平年代，不用再经历战火硝烟，但革命精神从未过时。当我们在数学题前想放弃时，想想长征战士徒步二万五千里的坚持；当我们享受岁月静好时，要记得：是无数先烈用热血换来了今天的书桌、课本与晴空。作为新时代少年，我们要把革命精神融进日常——学习时敢闯难题，生活中关心他人，立报国志、做奋斗者。\n同学们，让我们一起铭记红色历史里的热血与初心，传承革命精神中的担当与温度，做有理想、有本领、有担当的接班人！\n我的发言完毕，谢谢大家！", "lines": 5}]}]}, {"id": "u2-yd2", "code": "语文园地二", "title": "语文园地二", "sections": [{"type": "table_cloze", "title": "一、梳理与交流：本单元课文时间轴", "subtitle": "按历史时间顺序回忆本单元四篇课文对应的年份", "items": [{"id": "u2-yd2-t1", "caption": "第二单元革命历史课文时间轴", "hint": "思考提示：按历史先后顺序回忆红军长征、抗日战争、新中国成立、抗美援朝对应的年份与课文。", "headers": ["历史年份", "对应课文", "主要事件"], "rows": [[[{"blank": "1935年"}], ["《", {"blank": "七律·长征"}, "》"], ["红军长征翻山越岭、巧渡天险"]], [[{"blank": "1941年"}], ["《", {"blank": "狼牙山五壮士"}, "》"], ["抗日战争时期五壮士诱敌跳崖"]], [[{"blank": "1949年"}], ["《", {"blank": "开国大典"}, "》"], ["中华人民共和国成立盛况"]], [[{"blank": "1952年"}], ["《", {"blank": "我的战友邱少云"}, "》"], ["抗美援朝391高地潜伏牺牲"]]]}]}, {"type": "cloze_list", "title": "二、场面描写、分号用法与书写提示", "subtitle": "掌握点面结合例文、标点使用规则与横竖版书写规范", "items": [{"id": "u2-yd2-k1", "label": "1.", "prefix": "场面描写范例《十里长街送总理》：", "segments": ["先写整体（面）：长安街两旁挤满了男女老少，臂缠黑纱、胸佩白花，望向灵车方向；再写个体（点）：分别刻画了", {"blank": "满头银发的老奶奶"}, "、", {"blank": "一对青年夫妇"}, "和", {"blank": "一群泪痕满面的红领巾"}, "等待灵车的神态与动作。"]}, {"id": "u2-yd2-k2", "label": "2.", "prefix": "分号用法：", "segments": ["①用于", {"blank": "复句内部并列分句之间"}, "的停顿；②用于", {"blank": "分行列举的各项之间"}, "。注意：", {"blank": "无逗不分"}, "（符号使用先后顺序是：先用", {"blank": "逗号"}, "，再用", {"blank": "分号"}, "）。"]}, {"id": "u2-yd2-k3", "label": "3.", "prefix": "书写提示：", "segments": ["①竖写时，", {"blank": "从右向左"}, "书写，字距均匀，", {"blank": "上下左右要对齐"}, "；②横写时，", {"blank": "从左往右"}, "书写，段首", {"blank": "空两个格"}, "，落款另起一行写于", {"blank": "右下角"}, "。"]}]}, {"type": "cloze_list", "title": "三、日积月累（爱国名言）", "subtitle": "背诵名言警句，掌握作者出处与句意翻译", "items": [{"id": "u2-yd2-j1", "label": "①", "segments": ["志士仁人，", {"blank": "无求生以害仁"}, "，", {"blank": "有杀身以成仁"}, "。——《", {"blank": "论语"}, "》\n", "【翻译】有志之士和仁德之人，绝不会为了苟且求生而损害仁德，反而会在必要时牺牲自己的生命来成全仁德。（成语“", {"blank": "杀身成仁"}, "”的出处）"]}, {"id": "u2-yd2-j2", "label": "②", "segments": [{"blank": "捐躯赴国难"}, "，", {"blank": "视死忽如归"}, "。——", {"blank": "曹植"}, "\n", "【翻译】为了解除国难而献身，把死亡看作回家一样。"]}, {"id": "u2-yd2-j3", "label": "③", "segments": ["祖宗疆土，", {"blank": "当以死守"}, "，", {"blank": "不可以尺寸与人"}, "。——", {"blank": "李纲"}, "\n", "【翻译】祖先留给我们的土地，应当拼死捍卫，不能让人分毫。"]}, {"id": "u2-yd2-j4", "label": "④", "segments": [{"blank": "位卑未敢忘忧国"}, "。——", {"blank": "陆游"}, "\n", "【翻译】尽管地位低下，但是不敢忘记处于患难中的国家。"]}]}]}]}, {"id": "unit3", "num": 3, "title": "第三单元", "subtitle": "有目的地阅读 · 筛选信息、说明方法与分条陈述", "source_note": "整理自《六上语文全册知识点梳理》第 13–17 页（已修正原资料个别错漏字）", "lessons": [{"id": "u3-l8", "code": "第8课", "title": "《竹节人》", "sections": [{"type": "vocab", "title": "一、词语汇总", "subtitle": "看拼音写词语，重点留意标有“多音字”“易错音”的词语", "items": [{"word": "前功尽弃", "pinyin": "qián gōng jìn qì"}, {"word": "威风凛凛", "pinyin": "wēi fēng lǐn lǐn"}, {"word": "搏斗", "pinyin": "bó dòu"}, {"word": "疲倦", "pinyin": "pí juàn"}, {"word": "别出心裁", "pinyin": "bié chū xīn cái"}, {"word": "技高一筹", "pinyin": "jì gāo yī chóu"}, {"word": "得意扬扬", "pinyin": "dé yì yáng yáng"}, {"word": "观摩", "pinyin": "guān mó"}, {"word": "弄巧成拙", "pinyin": "nòng qiǎo chéng zhuō", "note": "易错音"}, {"word": "知趣", "pinyin": "zhī qù"}, {"word": "大步流星", "pinyin": "dà bù liú xīng"}, {"word": "不禁", "pinyin": "bù jīn", "note": "多音字"}, {"word": "一无所获", "pinyin": "yī wú suǒ huò"}, {"word": "念念有词", "pinyin": "niàn niàn yǒu cí"}, {"word": "忘乎所以", "pinyin": "wàng hū suǒ yǐ"}, {"word": "心满意足", "pinyin": "xīn mǎn yì zú"}]}, {"type": "cloze_list", "title": "二、常考知识点与阅读策略", "subtitle": "掌握作者、课文主旨以及“有目的地阅读”三步骤", "items": [{"id": "u3-l8-k1", "label": "1.", "segments": ["本文是作者", {"blank": "范锡林"}, "回忆童年时代", {"blank": "做竹节人"}, "、", {"blank": "玩竹节人"}, "以及", {"blank": "老师没收竹节人却也自己偷偷玩竹节人"}, "的情景，表现了童年游戏的乐趣，表达了儿童的喜悦与满足，同时也写出了老师", {"blank": "童心未泯"}, "的一面，抒发了对老师的", {"blank": "亲近与理解"}, "。"]}, {"id": "u3-l8-k2", "label": "2.", "prefix": "怎样有目的地阅读：", "segments": ["首先，要", {"blank": "快速通读全文，找到相关内容"}, "；其次，要针对相关内容开展", {"blank": "细读，提取关键信息或者总结阅读体会"}, "；最后，还要根据任务对相关内容进行", {"blank": "梳理，理清层次"}, "。不同的阅读目的，所关注的内容和采用的阅读方法也应该不一样。"]}]}, {"type": "sentence_appreciation", "title": "三、课后题一：体会传统玩具带给人们的乐趣", "subtitle": "抓住观战同学的动作、神态体会烘托表达的效果", "items": [{"id": "u3-l8-s1", "label": "（1）", "quote": "下课时，教室里摆开场子，吸引了一圈黑脑袋，攒着观战，还跺脚拍手，咋咋呼呼，好不热闹。", "hint": "思考提示：从观战同学和参战同学的动作声音入手，说明作者用什么角度反映玩竹节人的乐趣。", "blocks": [{"kind": "cloze", "segments": ["观战的人着急的时候“", {"blank": "跺脚"}, "”，看到精彩之处“", {"blank": "拍手"}, "”；参战的人嘴里念念有词，观战的人“", {"blank": "咋咋呼呼"}, "”，写出了孩子们玩得非常投入，从", {"blank": "侧面"}, "反映出玩竹节人带给孩子们的无限乐趣。"]}]}, {"id": "u3-l8-s2", "label": "（2）", "quote": "偏偏后面的同学不知趣，看得入了迷，伸长脖子，恨不能从我们肩膀上探过来，被那虎视眈眈的老师看出了破绽。", "hint": "思考提示：指出描写手法，从“我们玩得怎样”和“同学们对竹节人的态度”两方面概括。", "blocks": [{"kind": "cloze", "segments": ["作者写后面同学的表现，运用了", {"blank": "侧面烘托"}, "的手法，写出了：①", {"blank": "我们玩竹节人的精彩投入"}, "；②", {"blank": "同学们对竹节人的喜爱和痴迷"}, "。"]}]}]}, {"type": "qa_list", "title": "四、课后题二、三：根据不同阅读任务梳理信息", "subtitle": "练习按“起因—经过—结果”讲故事，以及编写制作指南与玩法", "items": [{"id": "u3-l8-q1", "label": "1.", "question": "讲一个有关老师的故事。", "source_tag": "阅读任务一", "hint": "思考提示：按“起因、经过、结果”三个要素简练概括。", "answer_parts": ["起因：", {"key": "我们上课时玩竹节人"}, "。\n经过：", {"key": "老师没收了我们的玩具，却被我们看到他在办公桌上痴迷地玩起来"}, "。\n结果：", {"key": "我和同桌相视一笑"}, "。"], "lines": 3}, {"id": "u3-l8-q2", "label": "2.", "question": "写一份“竹节人制作指南”，并说明竹节人的玩法。", "source_tag": "阅读任务二", "hint": "思考提示：先列出4样材料，再分3步写制作步骤（锯、钻眼、穿线），最后说明怎么在课桌裂缝里玩。", "answer_parts": ["材料：", {"key": "毛笔杆、小锯（小刀）、钉子、纳鞋底的线"}, "。\n步骤：① 将毛笔杆锯成", {"key": "一截寸把长的，八截同样短的"}, "；② 在长的毛笔杆上方两侧用钉子各钻一个小眼，供装手臂用；③ 八截短的做四肢，用纳鞋底的线与长的毛笔杆穿在一起。\n玩法：把穿着九个竹节的线", {"key": "嵌入课桌裂缝里，在桌洞里一紧一松"}, "，将两个竹节人放在一起就可以搏斗了。"], "lines": 4}]}]}, {"id": "u3-l9", "code": "第9课", "title": "《宇宙生命之谜》", "sections": [{"type": "vocab", "title": "一、词语", "subtitle": "看拼音写词语，注意易错字形与书写规范", "items": [{"word": "盛会", "pinyin": "shèng huì"}, {"word": "系统", "pinyin": "xì tǒng"}, {"word": "猜测", "pinyin": "cāi cè"}, {"word": "尚未", "pinyin": "shàng wèi"}, {"word": "分析", "pinyin": "fēn xī"}, {"word": "效应", "pinyin": "xiào yìng"}, {"word": "轨道", "pinyin": "guǐ dào"}, {"word": "表明", "pinyin": "biǎo míng"}, {"word": "所谓", "pinyin": "suǒ wèi"}, {"word": "斑点", "pinyin": "bān diǎn"}, {"word": "枯萎", "pinyin": "kū wěi"}, {"word": "干燥", "pinyin": "gān zào"}, {"word": "沙漠", "pinyin": "shā mò"}, {"word": "进一步", "pinyin": "jìn yī bù"}, {"word": "一系列", "pinyin": "yī xì liè"}, {"word": "探索", "pinyin": "tàn suǒ"}]}, {"type": "cloze_list", "title": "二、常考知识点", "subtitle": "掌握体裁主旨及太阳系其他行星排除生命的依据", "items": [{"id": "u3-l9-k1", "label": "1.", "segments": ["本文是一篇", {"blank": "科普说明文"}, "，主要介绍了科学家对“", {"blank": "地球之外的太空中是否有生命存在"}, "”这个问题的研究和探索，激发了我们探索宇宙奥秘的兴趣，表明了人们对未知领域", {"blank": "不懈探求"}, "的精神。"]}, {"id": "u3-l9-k2", "label": "2.", "segments": ["科学家判断水星、金星、木星、土星、天王星和海王星上不可能有生命存在的共同依据是：它们都没有", {"blank": "适合生物生存的温度"}, "。具体来说：水星是因为表面温度", {"blank": "太高"}, "；金星是因为表面温度", {"blank": "极高"}, "；木星、土星、天王星和海王星是因为表面温度", {"blank": "太低"}, "。"]}]}, {"type": "table_cloze", "title": "三、课后题二：人类是否有可能移居火星？", "subtitle": "对比“火星与地球的相似之处”和“火星难以存在生命的四个原因”", "items": [{"id": "u3-l9-t1", "caption": "火星移居可能性对比分析表", "hint": "思考提示：第一行回忆火星与地球在行星运动、季节变化及表面观测上的相似点；第二行从水分、大气成分、冷暖环境和宇宙辐射防护四个方面回忆。", "headers": ["观点", "核心依据"], "rows": [[["有可能（相似之处与待探索）"], ["① ", {"blank": "自转时间相似"}, "；② ", {"blank": "昼夜长短相近，都有四季"}, "；③ 火星表面有纵横的黑色线条，曾猜测可能是", {"blank": "运河"}, "；④ 表面可能有植物。且目前还不能确定生命物质是否存在于火星的", {"blank": "岩层"}, "之中。"]], [["不可能（难以存在生命）"], ["① 含水量极少，只有地球上沙漠地区的", {"blank": "百分之一"}, "；② 含氧量极少，百分之九十六是", {"blank": "二氧化碳"}, "；③ 火星表面", {"blank": "温度很低"}, "；④ 没有", {"blank": "磁场"}, "，大气层中没有", {"blank": "臭氧层"}, "，不能抵御紫外线和各种宇宙线的照射。"]]]}]}, {"type": "qa_list", "title": "四、课后题一与常考句子分析", "subtitle": "熟记生命存在的四个条件，体会说明文开头和用词的严谨性", "items": [{"id": "u3-l9-q1", "label": "1.", "question": "科学家是怎么判断其他星球有没有生命的呢？", "source_tag": "课后题一", "hint": "思考提示：回忆天体存在生命至少应具备的4个必备条件（温度、水、大气、光和热）。", "answer_parts": ["科学家以天体存在生命至少应具备的四个条件对其他行星进行了分析：一是", {"key": "适合生物生存的温度"}, "，二是", {"key": "必要的水分"}, "，三是", {"key": "适当成分的大气"}, "，四是", {"key": "有足够的光和热"}, "。"], "lines": 3}, {"id": "u3-l9-q2", "label": "2.", "question": "课文开篇从“嫦娥奔月、仙女下凡、蟠桃盛会”等神话故事谈起，有什么作用？", "hint": "思考提示：从“说明探索历史悠久”和“对读者的吸引力”两方面作答。", "answer_parts": ["说明", {"key": "从古到今，地球以外有没有生命一直是人类探索的问题"}, "；同时，", {"key": "增强了文章的趣味性，激发读者的阅读兴趣"}, "。"], "lines": 2}, {"id": "u3-l9-q3", "label": "3.", "question": "“但是，人类至今尚未找到另外一颗存在生命的星球。”这句话中的“至今”能不能去掉？为什么？", "hint": "思考提示：先表态，再解释“至今”限定的时间范围（不代表以后发现不了或宇宙中没有），最后点出说明文语言特点。", "answer_parts": [{"key": "不能去掉"}, "。“至今”说明由于人类认知能力和搜索范围有限，", {"key": "到目前为止还未找到，但不代表以后发现不了，也不代表宇宙范围内没有存在生命的星球"}, "。用上“至今”体现了作者", {"key": "用词的严谨准确，更具科学性"}, "。"], "lines": 3}]}]}, {"id": "u3-l10", "code": "第10课", "title": "《故宫博物院》※", "sections": [{"type": "cloze_list", "title": "一、常考知识点", "subtitle": "掌握多材料文本体裁特点及故宫主体建筑功能分区", "items": [{"id": "u3-l10-k1", "label": "1.", "segments": ["本文是一组", {"blank": "非连续性文本"}, "，由四篇材料组成：材料一是一篇说明文，沿着故宫的", {"blank": "中轴线"}, "，按照", {"blank": "由南向北"}, "的顺序介绍故宫主体建筑；材料二讲述了", {"blank": "关于太和门的故事"}, "；材料三截取自故宫博物院官方网站的", {"blank": "游览须知"}, "；材料四是一张故宫博物院的", {"blank": "平面示意图"}, "，用阴影标示出了目前", {"blank": "还未开放的区域"}, "。"]}, {"id": "u3-l10-k2", "label": "2.", "segments": ["故宫博物院", {"blank": "前朝"}, "包括武英殿、文华殿、", {"blank": "太和殿、中和殿、保和殿"}, "，是皇帝", {"blank": "处理朝廷事务"}, "的地方；", {"blank": "后廷"}, "包括慈宁宫、", {"blank": "乾清宫、交泰殿、坤宁宫"}, "、御花园、东六宫、西六宫，是皇帝和后妃们", {"blank": "起居生活"}, "的地方。"]}]}, {"type": "sentence_appreciation", "title": "二、课文重点句子解读", "subtitle": "理清游览说明顺序，理解中轴线布局的象征意义", "items": [{"id": "u3-l10-s1", "label": "1.", "quote": "从天安门往里走，沿着一条笔直的大道穿过端门，就到了午门的前面。午门俗称“五凤楼”，是紫禁城的正门。走进午门，是一个宽阔的广场，弯弯的内金水河像一条玉带横贯东西，河上是五座精美的汉白玉石桥。桥的北面是太和门，一对威武的铜狮守卫在门的两侧。", "hint": "思考提示：指出说明顺序，并按先后顺序列出经过的5处建筑/景观。", "blocks": [{"kind": "cloze", "segments": ["本段按照", {"blank": "空间方位"}, "顺序，", {"blank": "由外而内、由南至北"}, "进行说明，依次是：", {"blank": "天安门"}, " → ", {"blank": "端门"}, " → ", {"blank": "午门"}, " → ", {"blank": "内金水河"}, " → ", {"blank": "太和门"}, "。"]}]}, {"id": "u3-l10-s2", "label": "2.", "quote": "三大殿建在紫禁城的中轴线上。这条线也是北京城的中轴线，向南从午门到天安门延伸到正阳门、永定门，往北从神武门到地安门、鼓楼、钟楼，全长约八公里。", "hint": "思考提示：思考将三大殿建在中轴线上的深层象征意义。", "blocks": [{"kind": "cloze", "segments": ["三大殿建在故宫和北京城的中轴线上，借以象征", {"blank": "权力中心"}, "，表现了封建社会", {"blank": "皇权至上"}, "的思想。"]}]}]}, {"type": "table_cloze", "title": "三、拓展提升：常见说明方法归类", "subtitle": "熟记答题公式“用了……说明方法 + 好处”，精准识别四大说明方法", "items": [{"id": "u3-l10-t1", "caption": "四大说明方法、表达效果与课文例句对照表", "hint": "思考提示：根据例句特征判断说明方法，回忆每种方法对应的标准作用术语。", "headers": ["说明方法", "表达好处（答题模板）", "课文例句与分析"], "rows": [[[{"blank": "举例子"}], [{"blank": "直观形象，生动具体，更有说服力"}], ["例：太和殿是举行重大典礼的地方。皇帝即位、生日、婚礼和元旦等，都在这里接受朝贺。→ 具体说明了太和殿举行重大典礼的作用。"]], [[{"blank": "列数字"}], [{"blank": "准确科学，真实可信"}, "，写出事物特点"], ["例：水星朝向太阳的一面表面温度达到300~400摄氏度，不可能存在生命。→ 用具体温度说明水星表面极热、不可能存在生命。"]], [[{"blank": "打比方"}], [{"blank": "生动形象"}, "地写出事物特点"], ["例：弯弯的内金水河像一条玉带横贯东西。→ 把内金水河比作玉带，写出其弯弯横贯东西的样子。"]], [[{"blank": "作比较"}], ["把甲和乙对比，", {"blank": "突出事物特点"}], ["例：地球之于太阳系、太阳系之于银河系、银河系之于宇宙（沧海一粟）。→ 突出宇宙", {"blank": "浩渺无边"}, "的特点。"]]]}]}]}, {"id": "u3-yd3", "code": "语文园地三", "title": "语文园地三", "sections": [{"type": "cloze_list", "title": "一、梳理与交流 & 分条陈述技巧", "subtitle": "掌握有目的地阅读的筛选方法以及分条陈述的格式与好处", "items": [{"id": "u3-yd3-k1", "label": "1.", "prefix": "怎样进行有目的地阅读：", "segments": ["① 根据阅读任务选择", {"blank": "合适的阅读材料"}, "（如讲《竹节人》中有关老师的故事，重点关注第20~29自然段）；② 与阅读目的关联性不强的内容，可以", {"blank": "快速浏览"}, "，以提高阅读速度（如介绍太和殿时，只需精读太和殿部分，其他大殿浏览即可）。"]}, {"id": "u3-yd3-k2", "label": "2.", "prefix": "分条陈述格式与好处：", "segments": ["常用格式：“一是……；二是……；三是……”或“第一，……；第二，……；第三，……”。\n好处：① 可以把观点表达得", {"blank": "很清楚，便于读者抓住要点"}, "；② 可以把理由表达得", {"blank": "很有序，条理分明"}, "。"]}]}, {"type": "writing_practice", "title": "二、词句段运用范例演练", "subtitle": "练习“根据目的查找筛选资料”和“分条陈述理由”", "items": [{"id": "u3-yd3-w1", "prompt": "任务一：给远方的朋友写信介绍家乡的某处名胜古迹，或图文结合介绍家乡的一种代表性动植物。", "hint": "写作提示：介绍名胜古迹注意书信格式（称呼、问候语、正文特点、祝福语、署名日期）；介绍动植物抓住外形特征、生长习性与精神品质。", "sample": "【范例1：写信介绍秦始皇兵马俑】\n亲爱的朋友：\n你好！\n好久不见，今天我要给你介绍介绍我家乡最有名的景点——秦始皇兵马俑。\n兵马俑就在西安东边的临潼区，是世界八大奇迹之一。走到博物馆里，第一眼看到那整整齐齐排列的几千个陶俑时，真的会被震撼到，每一个士兵的脸都长得不一样，有的神情严肃，有的好像还带着点微笑，甚至连他们的发型、穿的铠甲细节都各不相同。站在俑坑前，仿佛能听到千年前军队出征的号角声，那种穿越时空的感觉特别神奇。等你放假了一定要来，我当你的专属导游，带你逛遍西安的好地方！\n祝学业进步，天天开心！\n你的朋友：XXX\n\n【范例2：介绍家乡代表性植物——耐冬】\n耐冬，山茶的一种，是青岛的市花，叶片厚实光滑像小扇子，四季常绿，能抵御零下十几度的低温，哪怕暴雪天也能开出艳红的花朵，因此得名“耐冬”。它的生命力特别顽强，不需要频繁浇水，就算被风吹断枝条，固定后两周就能重新发芽生长。它不畏严寒的品质，就像家乡人坚韧不拔的性格，也教会我们遇到困难不要轻易低头。", "lines": 5}, {"id": "u3-yd3-w2", "prompt": "任务二：用分条陈述的方法（一是……；二是……；三是……）说明理由：竞选班级体育委员，或向妈妈请求每周三放学后踢一会儿足球。", "hint": "写作提示：先明确亮出请求或竞选目标，再分3条从不同维度（如兴趣特长、责任心、组织经验；或强身健体、磨炼意志、团结协作）陈述理由。", "sample": "【范例1：竞选班级体育委员】\n我要竞选我们班的体育委员，我认为我有这样几个优势：一是我热爱体育运动，大家都常常看到我参加校运会还有各种球类比赛的身影，而且我总能拿到好的名次；二是我有强烈的责任心，经常热心帮助体育成绩不好的同学；三是我有丰富的组织经验，经常协助体育老师组织开展各种体育比赛。希望大家能够选我做体育委员。\n\n【范例2：向妈妈请求每周三放学后踢足球】\n妈妈，请您允许我每周三放学后踢一会儿足球吧，因为踢足球对我的成长有很多好处：一是能够强身健体，让我身体强壮、身手矫健；二是能够培养坚韧不拔的意志和积极向上的精神，还能提高自身的适应能力和竞争意识；三是能够提升人际关系处理能力，在和队友的沟通交流中学会更好地团结协作。", "lines": 5}]}, {"type": "poetry_study", "title": "三、日积月累", "subtitle": "背诵古诗，理解诗意与其中蕴含的哲理", "poems": [{"id": "u3-yd3-p1", "title": "《观书有感（其二）》", "poem_lines": ["昨夜江边春水生，蒙冲巨舰一毛轻。", "向来枉费推移力，此日中流自在行。"], "meta_segments": ["作者：【", {"blank": "宋"}, "】", {"blank": "朱熹"}, "。这首诗", {"blank": "借景喻理"}, "，用", {"blank": "行船的规律"}, "暗合", {"blank": "读书治学的道理"}, "。"], "couplets": [{"quote": "昨夜江边春水生，蒙冲巨舰一毛轻。向来枉费推移力，此日中流自在行。", "items": [{"id": "u3-yd3-p1-c1", "kind": "qa", "label": "诗意翻译：", "hint": "抓住“春水生”“一毛轻”“向来枉费”“此日中流”四处关键词逐句翻译。", "answer_parts": ["昨夜江边", {"key": "春水暴涨"}, "，原本沉重的大船", {"key": "轻得像一片羽毛"}, "。从前水浅时多少人", {"key": "费劲推船也挪不动分毫"}, "，如今船却能在江心", {"key": "自由自在地航行"}, "。"], "lines": 2}, {"id": "u3-yd3-p1-c2", "kind": "qa", "label": "深刻喻义：", "hint": "把“水涨船轻”联系到读书积累与解决问题上。", "answer_parts": ["当", {"key": "知识储备达到一定程度，基础足够扎实"}, "，曾经百思不得其解的问题会", {"key": "豁然开朗"}, "。"], "lines": 2}]}]}]}]}]}, {"id": "unit4", "num": 4, "title": "第四单元", "subtitle": "小说单元 · 读懂情节、环境描写与人物形象（含《童年》）", "source_note": "整理自《六上语文全册知识点梳理》第 18–23 页（已修正原资料个别错漏字）", "lessons": [{"id": "u4-l11", "code": "第11课", "title": "《桥》", "sections": [{"type": "vocab", "title": "一、词语", "subtitle": "看拼音写词语，重点留意标有“多音字”“轻声”的词语及易错字形", "items": [{"word": "黎明", "pinyin": "lí míng"}, {"word": "狂奔", "pinyin": "kuáng bēn"}, {"word": "惊慌", "pinyin": "jīng huāng"}, {"word": "跌跌撞撞", "pinyin": "diē die zhuàng zhuàng"}, {"word": "拥戴", "pinyin": "yōng dài"}, {"word": "清瘦", "pinyin": "qīng shòu"}, {"word": "乱哄哄", "pinyin": "luàn hōng hōng"}, {"word": "沙哑", "pinyin": "shā yǎ"}, {"word": "依次", "pinyin": "yī cì"}, {"word": "放肆", "pinyin": "fàng sì"}, {"word": "队伍", "pinyin": "duì wu", "note": "轻声"}, {"word": "呻吟", "pinyin": "shēn yín"}, {"word": "胸膛", "pinyin": "xiōng táng"}, {"word": "吞没", "pinyin": "tūn mò", "note": "多音字"}, {"word": "猛然", "pinyin": "měng rán"}]}, {"type": "cloze_list", "title": "二、常考知识点", "subtitle": "把握小说主旨、脉络小标题以及题目“桥”的双重含义", "items": [{"id": "u4-l11-k1", "label": "1.", "segments": ["《桥》叙述了一位老支书面对暴发的山洪，以自己的威信、坚守岗位的信念和沉稳果决的指挥，将村民们送上跨越死亡的生命桥的故事，赞扬了老支书", {"blank": "忠于职守、舍己为人、大公无私"}, "的精神。"]}, {"id": "u4-l11-k2", "label": "2.", "prefix": "小标题概括：", "segments": [{"blank": "突遇山洪"}, "——", {"blank": "指挥撤离"}, "——", {"blank": "祭奠英灵"}, "。"]}, {"id": "u4-l11-k3", "label": "3.", "prefix": "题目的好处：", "segments": ["“桥”既是指", {"blank": "一座窄窄的木桥"}, "（人们面对洪水唯一的逃生通道）；更是指", {"blank": "老支书用自己的生命为群众架起的希望之桥"}, "。突出了老支书在危难时刻", {"blank": "镇定自若、心系群众、不徇私情、舍己为人"}, "的崇高品质。"]}]}, {"type": "sentence_appreciation", "title": "三、课后题二、三：人物描写与环境描写赏析", "subtitle": "体会多种人物描写手法及雨、洪水、桥的环境烘托作用", "items": [{"id": "u4-l11-s1", "label": "（1）", "quote": "老汉清瘦的脸上淌着雨水。他不说话，盯着乱哄哄的人们。他像一座山。", "hint": "思考提示：抓住修辞手法及老汉与乱哄哄人群之间的反差，体会老汉的形象。", "blocks": [{"kind": "cloze", "segments": ["采用", {"blank": "比喻"}, "的修辞手法，将老汉比作", {"blank": "一座山"}, "，表现了老汉的", {"blank": "威严、冷静"}, "，与乱哄哄的人们形成", {"blank": "对比"}, "。"]}]}, {"id": "u4-l11-s2", "label": "（2）", "quote": "老汉突然冲上前，从队伍里揪出一个小伙子，吼道：“你还算是个党员吗？排到后面去！”老汉凶得像只豹子。", "hint": "思考提示：分别辨析人物的几种描写方法及修辞，概括老汉的品质。", "blocks": [{"kind": "cloze", "segments": ["“冲上前”“揪出”“吼”是", {"blank": "动作描写"}, "；“凶得像只豹子”是", {"blank": "神态描写"}, "（同时运用", {"blank": "比喻"}, "修辞）；反问句是", {"blank": "语言描写"}, "，让人体会到老汉的", {"blank": "铁面无私"}, "，生动表现了他无私无畏的威严形象。"]}]}, {"id": "u4-l11-s3", "label": "（3）", "quote": "老汉吼道：“少废话，快走。”他用力把小伙子推上木桥。", "hint": "思考提示：指出人物描写方法，体会老支书在生死关头履行职责与护子情深的形象。", "blocks": [{"kind": "cloze", "segments": ["运用了", {"blank": "动作和语言"}, "两种描写手法，写出他", {"blank": "以身作则，严格执行纪律"}, "，即使在生死关头也不忘职责和使命，塑造了一位", {"blank": "果断、威严、坚守原则"}, "的老支书形象。"]}]}, {"id": "u4-l11-s4", "label": "（4）", "quote": "黎明的时候，雨突然大了。像泼。像倒。 / 近一米高的洪水已经在路面上跳舞了。 / 水渐渐蹿上来，放肆地舔着人们的腰。 / 木桥开始发抖，开始痛苦地呻吟。", "hint": "思考提示：总结这些环境描写对形势、情节、人物命运和人物形象的综合作用。", "blocks": [{"kind": "cloze", "prefix": "环境描写总作用：", "segments": ["渲染出当时", {"blank": "危急的形势"}, "，推动了", {"blank": "情节发展"}, "，暗示着", {"blank": "人物的命运"}, "，为下文老支书组织撤离作铺垫，衬托出老支书", {"blank": "镇定果断、不徇私情"}, "的党员形象。"]}, {"kind": "cloze", "prefix": "分句精析：", "segments": ["“像泼。像倒。”用极简短句和比喻写出雨势之大，反衬老支书的", {"blank": "冷静从容"}, "；“跳舞”“放肆地舔”“发抖、呻吟”均运用", {"blank": "拟人"}, "手法，写出洪水肆虐与木桥危急，既反衬老支书临危不乱、铁面无私，也使他的牺牲更具", {"blank": "悲壮感"}, "。"]}]}]}, {"type": "qa_list", "title": "四、课后题四与常考探究题", "subtitle": "分析结尾构思的精妙之处以及老汉两次“吼”的不同含义", "items": [{"id": "u4-l11-q1", "label": "1.", "question": "小说最后才点明老支书和小伙子的关系，说说这样写有什么好处。", "source_tag": "课后题四", "hint": "思考提示：从“结构布局（谋篇与呼应）”和“内容表达（读者感受、人物塑造与主题深化）”两方面作答。", "answer_parts": ["从结构上看：", {"key": "构思新颖，设置悬念，前后照应"}, "；\n从内容上看：结尾", {"key": "既在意料之外，又在情理之中"}, "，形成强烈的感情冲击，达到震撼人心的艺术效果；既塑造了老支书的伟大形象，又体现了", {"key": "深沉的父子之情"}, "，让人物形象更立体，", {"key": "深化了主题，升华了主旨"}, "。"], "lines": 4}, {"id": "u4-l11-q2", "label": "2.", "question": "老汉对小伙子有两次“吼”，这两次“吼”的意义有什么不同？", "hint": "思考提示：区分老汉的两种身份——第一次站在“党员/支书”角度，第二次站在“父亲”角度。", "answer_parts": ["第一次“吼”是站在", {"key": "党员角度"}, "，把生的机会留给群众，衬托出老汉", {"key": "忠于职守、大公无私"}, "的英雄形象；\n第二次“吼”是站在", {"key": "父亲角度"}, "，在和小伙子互相推让时，包含着对儿子的爱，说明老汉在对人民群众的大爱中，也深藏着", {"key": "一位父亲对儿子的真爱"}, "。"], "lines": 3}]}]}, {"id": "u4-l12", "code": "第12课", "title": "《穷人》", "sections": [{"type": "vocab", "title": "一、词语", "subtitle": "看拼音写词语，重点留意标有“多音字”“轻声”的词语", "items": [{"word": "风暴", "pinyin": "fēng bào"}, {"word": "心惊肉跳", "pinyin": "xīn jīng ròu tiào"}, {"word": "勉强", "pinyin": "miǎn qiǎng", "note": "多音字"}, {"word": "抱怨", "pinyin": "bào yuàn"}, {"word": "倾听", "pinyin": "qīng tīng"}, {"word": "探望", "pinyin": "tàn wàng"}, {"word": "照顾", "pinyin": "zhào gù"}, {"word": "张罗", "pinyin": "zhāng luo", "note": "轻声"}, {"word": "仍旧", "pinyin": "réng jiù"}, {"word": "僵硬", "pinyin": "jiāng yìng"}, {"word": "自作自受", "pinyin": "zì zuò zì shòu"}, {"word": "湿淋淋", "pinyin": "shī lín lín"}, {"word": "糟糕", "pinyin": "zāo gāo"}, {"word": "倒霉", "pinyin": "dǎo méi"}, {"word": "忧虑", "pinyin": "yōu lǜ"}]}, {"type": "cloze_list", "title": "二、常考知识点", "subtitle": "掌握外国文学常识、线索、主题与人物形象", "items": [{"id": "u4-l12-k1", "label": "1.", "segments": ["《穷人》的作者是", {"blank": "俄国"}, "文学家", {"blank": "列夫·托尔斯泰"}, "，课文按照故事发展的顺序，以", {"blank": "桑娜的心理活动"}, "为线索，表现了穷人", {"blank": "勤劳善良，宁可自己受苦也要帮助别人"}, "的美好品质。"]}, {"id": "u4-l12-k2", "label": "2.", "prefix": "人物形象：", "segments": ["桑娜：", {"blank": "勤劳、善良淳朴"}, "；渔夫：", {"blank": "爽快、乐于助人、善良淳朴"}, "。"]}]}, {"type": "sentence_appreciation", "title": "三、课后题二、三：心理、对话与环境描写赏析", "subtitle": "体会省略号表达的心理变化、“熬”字的深意及环境烘托作用", "items": [{"id": "u4-l12-s1", "label": "（1）", "quote": "桑娜沉思：丈夫不顾惜身体，冒着寒冷和风暴出去打鱼，她自己也从早到晚地干活…… / “他现在在哪儿？老天啊，保佑他，救救他，开开恩吧！” / 桑娜想起了傍晚就想去探望的那个生病的女邻居。“没有一个人照顾她啊！”", "hint": "思考提示：分别辨析人物的描写方法，体会桑娜对丈夫、对女邻居的情感。", "blocks": [{"kind": "cloze", "segments": ["第一句是", {"blank": "心理描写"}, "，体现桑娜善良且", {"blank": "体谅丈夫"}, "；第二句是", {"blank": "语言描写"}, "，看出她对丈夫安危的", {"blank": "极度关切"}, "；第三句在丈夫生死未卜的情况下仍去探望生病的西蒙，可见她对女邻居", {"blank": "非常关心、同情"}, "。"]}]}, {"id": "u4-l12-s2", "label": "（2）", "quote": "她忐忑不安地想：“他会说什么呢？这是闹着玩的吗？自己的五个孩子已经够他受的了……是他来啦？……不，还没来！……为什么把他们抱过来啊？……他会揍我的！那也活该，我自作自受。……嗯，揍我一顿也好！”", "hint": "思考提示：思考省略号的作用，按顺序填出桑娜四步心理变化过程，并用文中四字词概括。", "blocks": [{"kind": "cloze", "segments": ["这段话是对桑娜", {"blank": "心理、神态"}, "的描写，从“嗯，揍我一顿也好”看出她", {"blank": "宁可自己受苦，也要收留孤儿"}, "的伟大品格。省略号表示", {"blank": "说话（思维）断断续续"}, "，反映了桑娜从“紧张 → ", {"blank": "担忧"}, " → ", {"blank": "自责"}, " → ", {"blank": "坚定"}, "”的心理变化，可用文中“", {"blank": "忐忑不安"}, "”一词概括。"]}]}, {"id": "u4-l12-s3", "label": "（3）", "quote": "渔夫皱起眉，他的脸变得严肃、忧虑。“嗯，是个问题！”他搔搔后脑勺说，“嗯，你看怎么办？得把他们抱来，同死人待在一起怎么行！哦，我们，我们总能熬过去的！快去！别等他们醒来。”", "hint": "思考提示：指出描写方法，重点品析“熬”字所体现的渔夫品质。", "blocks": [{"kind": "cloze", "segments": ["这是对渔夫的", {"blank": "神态和语言"}, "描写，通过“", {"blank": "熬"}, "”字表明渔夫为抚养邻居的孩子，准备过更艰苦的日子，说明渔夫和桑娜一样有着", {"blank": "宁可自己吃苦也要帮助别人"}, "的美好品质，同时又是一个善良、", {"blank": "粗中有细"}, "的人。"]}]}, {"id": "u4-l12-s4", "label": "（4）", "quote": "屋外寒风呼啸，汹涌澎湃的海浪拍击着海岸……外面又黑又冷…… / 屋子里没有生炉子，又潮湿又阴冷。", "hint": "思考提示：分别分析“屋外风暴”和“西蒙屋子阴冷”两处环境描写的作用。", "blocks": [{"kind": "cloze", "segments": ["“屋外寒风呼啸……”交代恶劣天气背景，渲染紧张压抑的氛围，暗示", {"blank": "渔夫出海的危险"}, "，烘托桑娜担心丈夫安危的", {"blank": "焦灼心理"}, "；“又潮湿又阴冷”暗示西蒙", {"blank": "孤苦无依的悲惨处境"}, "，与桑娜家的温暖形成", {"blank": "对比"}, "，更能体现桑娜抱回孤儿的善良。"]}]}]}, {"type": "qa_list", "title": "四、课后题一、三", "subtitle": "概括主要内容，体会“温暖而舒适”的环境描写对刻画桑娜的作用", "items": [{"id": "u4-l12-q1", "label": "1.", "question": "说说课文主要讲了一件什么事，并概括桑娜和渔夫共同的品质。", "source_tag": "课后题一、二", "hint": "思考提示：按“谁 + 在什么情况下 + 做了什么”概括事件，再总结两人共有的品质。", "answer_parts": ["主要内容：写了", {"key": "渔夫和妻子桑娜在邻居西蒙死后，不顾自己生活困难，主动收养她的两个孩子"}, "的故事。\n共同品质：都有一颗", {"key": "宁愿自己受苦，也要帮助别人的善良仁慈的心"}, "，都有", {"key": "关心别人胜过关心自己"}, "的好品质。"], "lines": 3}, {"id": "u4-l12-q2", "label": "2.", "question": "渔家的小屋“温暖而舒适”，这样的环境描写对刻画桑娜这个人物有什么作用？", "source_tag": "课后题三", "hint": "思考提示：结合小屋的整洁氛围与桑娜持家态度，思考环境描写对人物形象的烘托作用。", "answer_parts": ["从", {"key": "侧面烘托"}, "出桑娜", {"key": "勤劳持家、对家庭充满责任心、乐观坚韧"}, "的生活态度，体现出渔夫一家的生活虽艰辛，却也很", {"key": "温馨"}, "。"], "lines": 2}]}, {"type": "writing_practice", "title": "五、课后小练笔", "items": [{"id": "u4-l12-w1", "prompt": "沉默中，桑娜会想些什么呢？联系课文内容，写一写桑娜的心理活动。", "hint": "写作提示：① 写出桑娜担心丈夫责怪、忧虑生计的矛盾心理；② 写出她下定决心承担责任、绝不把孤儿送回去的善良与坚定；③ 可适当运用问句和感叹句。", "sample": "我该怎么说呢？我没跟他商量一下，就把西蒙的两个孩子抱回来了！要是他知道了，会不会大发雷霆？我们自己已经有五个孩子了，本来就已经够累的了，再添两张嘴，以后的日子可怎么过啊？唉，大不了以后我每天再多缝几件衣服去换点黑面包，总能熬过去的。要是他真的不同意，要骂我打我，那我也认了，反正孩子我是绝对不会送回去的。两个孩子总不能跟死人待在阴冷的小屋里啊？要是我们不管，他们肯定活不过今晚的。", "lines": 5}]}]}, {"id": "u4-l13", "code": "第13课", "title": "《金色的鱼钩》※", "sections": [{"type": "cloze_list", "title": "一、常考知识点", "subtitle": "掌握课文内容、老班长品质及题目“金色的鱼钩”的三重好处", "items": [{"id": "u4-l13-k1", "label": "1.", "segments": ["本文主要讲述了", {"blank": "红军长征"}, "途中，一位炊事班长牢记部队指导员的嘱托，尽心尽力地照顾", {"blank": "三个生病的小战士过草地"}, "，不惜牺牲自己生命的感人故事，颂扬了老班长", {"blank": "忠于革命、尽职尽责、舍己为人"}, "的崇高品质。"]}, {"id": "u4-l13-k2", "label": "2.", "prefix": "题目的好处：", "segments": ["① 既是行文的", {"blank": "重要线索"}, "，记录着老班长的英雄历程；", "② 彰显了课文的", {"blank": "主旨"}, "；", "③ “鱼钩”闪耀着老班长", {"blank": "金子般的思想光辉"}, "，象征着老班长", {"blank": "革命精神永垂不朽"}, "。"]}]}, {"type": "sentence_appreciation", "title": "二、人物对话与心理描写的作用", "subtitle": "区分正面语言描写与侧面心理烘托对刻画老班长的作用", "items": [{"id": "u4-l13-s1", "label": "1.", "quote": "“吃过了。我一起锅就吃，比你们还先吃呢。” / “小声点儿，小梁！咱们俩是党员，你既然知道了，可不要再告诉别人……真有个三长两短，我怎么去向党报告呢？”", "hint": "思考提示：分析老班长隐瞒真相的说法和叮嘱保密的话语，分别体现他怎样的细心与信念。", "blocks": [{"kind": "cloze", "segments": ["人物对话从", {"blank": "正面直接"}, "塑造老班长的品质：第一句用", {"blank": "善意的谎言"}, "隐瞒自己吃草根鱼骨的真相，体现他", {"blank": "默默付出、不愿让战友担心"}, "的细心；第二句始终把完成党交给的任务、照顾战友放在第一位，展现他高度的", {"blank": "责任心"}, "和", {"blank": "忠于革命"}, "的信念。"]}]}, {"id": "u4-l13-s2", "label": "2.", "quote": "“小梁，别浪费东西了。我……我不行啦。你们吃吧！还有二十多里路，吃完了，一定要走出去！” / “不，你们吃吧。你们一定要走出草地去！见着指导员，告诉他，我没完成党交给我的任务，没把你们照顾好。”", "hint": "思考提示：体会老班长临终前拒绝鱼汤、仍记挂战友与任务所展现的品格。", "blocks": [{"kind": "cloze", "segments": ["奄奄一息的老班长毅然拒绝鱼汤，直到生命最后一刻都没有考虑自己，只记挂着", {"blank": "战友和未完成的任务"}, "，将他", {"blank": "无私伟大、舍己为人"}, "的品格刻画得淋漓尽致。"]}]}, {"id": "u4-l13-s3", "label": "3.", "quote": "觉得好像有万根钢针扎着喉管 / 我端起搪瓷碗，觉得这个碗有千斤重，怎么也送不到嘴边 / 可是我的心里好像塞了铅块似的，沉重极了", "hint": "思考提示：思考写“我”的内心感受，对表现老班长形象有什么侧面作用。", "blocks": [{"kind": "cloze", "segments": ["文中的心理描写从", {"blank": "侧面烘托"}, "老班长的形象：通过“我”的", {"blank": "痛苦、愧疚和感动"}, "，侧面反映出老班长舍己为人的行为有多令人动容，凸显他精神的崇高，让老班长的形象更加", {"blank": "立体可信"}, "。"]}]}]}]}, {"id": "u4-ky4", "code": "口语交际", "title": "口语交际——请你支持我", "sections": [{"type": "cloze_list", "title": "一、交际方法要点", "subtitle": "掌握说服他人的三步结构与标点规范", "items": [{"id": "u4-ky4-k1", "label": "1.", "segments": ["请人支持的三步法：先", {"blank": "提出请求"}, "，再", {"blank": "分条列举理由"}, "（并列分条可用", {"blank": "分号"}, "），最后", {"blank": "设想对方可能的反应，并恰当应对"}, "。"]}]}, {"type": "writing_practice", "title": "二、口语交际演练与范例", "items": [{"id": "u4-ky4-w1", "prompt": "说服同学，合作出一期以“形象鲜明的人物”为主题的黑板报。", "hint": "表达提示：① 礼貌问候并提出合作请求；② 用“一是……；二是……；三是……”说明好处（巩固知识、发挥特长、为班争光）；③ 提前化解对方可能担心的“占时间”问题。", "hint_btn_label": "💡 看说服思路提示", "sample_btn_label": "👁️ 展开交际参考范例", "sample_tag": "参考范例", "sample": "同学们，大家好！我想邀请大家一起合作完成一期“形象鲜明的人物”主题黑板报，理由如下：一是这期黑板报内容有趣又实用，咱们可以把课本里学过的人物都放上去，既好看又能帮大家巩固知识；二是合作中每个人都能发挥自己的特长，字写得好看的同学可以负责写标题和人物介绍，会画画的同学可以画人物插画；三是做好了能为班级争荣誉，咱们班之前的黑板报每次都能评上年级优秀，这次大家一起配合，肯定能做得比之前更好。如果大家担心占用自习时间，我已经和老师申请了今天下午的活动课时间来做，不会耽误大家写作业。", "lines": 5}]}]}, {"id": "u4-yd4", "code": "语文园地四", "title": "语文园地四", "sections": [{"type": "cloze_list", "title": "一、梳理与交流 & 朗读指导", "subtitle": "熟记感受小说人物形象的三个途径以及古典名著片段朗读技巧", "items": [{"id": "u4-yd4-k1", "label": "1.", "prefix": "怎样感受小说中的人物形象：", "segments": ["① 留意人物的", {"blank": "语言、动作、心理活动"}, "；② 关注", {"blank": "小说情节"}, "感受人物形象；③ 借助", {"blank": "环境描写"}, "突显人物形象。"]}, {"id": "u4-yd4-k2", "label": "2.", "prefix": "“长坂桥张飞退曹军”朗读指导：", "segments": ["古典小说《", {"blank": "三国演义"}, "》中，朗读“我乃燕人张翼德也！谁敢与我决一死战？”要抓住人物语言读出", {"blank": "粗犷豪迈"}, "，抓住动作“", {"blank": "睁圆环眼"}, "”“", {"blank": "厉声大喝"}, "”读出勇猛气概；读“曹军闻之，尽皆股栗”时略作停顿，读出", {"blank": "震慑"}, "的感觉。"]}]}, {"type": "sentence_appreciation", "title": "二、词句段运用：通过环境或他人突显人物形象", "subtitle": "体会对比反衬与侧面心理描写对塑造主角的妙处", "items": [{"id": "u4-yd4-s1", "label": "①", "quote": "屋外寒风呼啸……外面又黑又冷，这间渔家的小屋里却温暖而舒适。地扫得干干净净，炉子里的火还没有熄，食具在搁板上闪闪发亮。", "hint": "思考提示：从“屋外恶劣与屋内整洁的鲜明对比”角度，说说怎样反衬桑娜的性格。", "blocks": [{"kind": "cloze", "segments": ["运用环境描写", {"blank": "反衬桑娜的勤劳能干"}, "：与屋外恶劣天气形成鲜明对比，屋内整洁温暖完全是桑娜悉心打理的结果，直接凸显了她", {"blank": "勤劳持家、对家庭充满责任心、乐观坚韧"}, "的性格。"]}]}, {"id": "u4-yd4-s2", "label": "②", "quote": "完了，师傅露馅儿了，他不是神仙……他凑上脸用神再瞧，那白点原来是一个小洞！刚才抽烟时不小心烧的……", "hint": "思考提示：理清曹小三的三步心理变化，说明这种侧面描写对表现“刷子李”的作用。", "blocks": [{"kind": "cloze", "segments": ["通过写徒弟曹小三从“", {"blank": "崇拜"}, "”到“", {"blank": "怀疑"}, "”再到“", {"blank": "彻底震撼"}, "”的完整心理变化，从侧面突出“刷子李”的", {"blank": "名不虚传、技艺精湛"}, "，比直接描写更有说服力。"]}]}]}, {"type": "poetry_study", "title": "三、日积月累", "subtitle": "背诵送别名篇，掌握译文、情感与反衬手法", "poems": [{"id": "u4-yd4-p1", "title": "《送元二使安西》", "poem_lines": ["渭城朝雨浥轻尘，客舍青青柳色新。", "劝君更尽一杯酒，西出阳关无故人。"], "meta_segments": ["作者：【", {"blank": "唐"}, "】", {"blank": "王维"}, "。雨后嫩绿的柳色与清新的客舍构成明朗清新的春日图景，反而", {"blank": "反衬出离别的伤感"}, "。"], "couplets": [{"quote": "渭城朝雨浥轻尘，客舍青青柳色新。劝君更尽一杯酒，西出阳关无故人。", "items": [{"id": "u4-yd4-p1-c1", "kind": "qa", "label": "译文：", "hint": "逐句翻译“朝雨浥轻尘”“客舍青青”“更尽一杯酒”“西出阳关无故人”。", "answer_parts": ["渭城清晨的细雨打湿了路面的浮尘，客舍旁的柳树经雨水冲刷，显得格外翠绿清新。", {"key": "劝你再饮完这杯离别的美酒吧，向西出了阳关之后，就再也难遇到故交老友了。"}], "lines": 2}, {"id": "u4-yd4-p1-c2", "kind": "qa", "label": "思想感情：", "hint": "从对友人远行的不舍和对前路的祝愿两方面概括。", "answer_parts": ["表达了诗人对友人远行的", {"key": "依依惜别之情"}, "，以及对友人前路的", {"key": "深切关怀与珍重祝愿"}, "。"], "lines": 2}]}]}]}]}, {"id": "u4-kl4", "code": "快乐读书吧", "title": "快乐读书吧《童年》", "sections": [{"type": "cloze_list", "title": "一、作者简介、故事梗概与艺术特色", "subtitle": "熟记高尔基自传体三部曲、故事主线及独特叙事特点", "items": [{"id": "u4-kl4-k1", "label": "1.", "prefix": "作者简介：", "segments": ["作者是", {"blank": "马克西姆·高尔基"}, "（1868—1936），", {"blank": "苏联"}, "伟大的无产阶级作家，自传体三部曲为《", {"blank": "童年"}, "》《", {"blank": "在人间"}, "》《", {"blank": "我的大学"}, "》。"]}, {"id": "u4-kl4-k2", "label": "2.", "prefix": "故事梗概：", "segments": ["小说以主人公", {"blank": "阿廖沙"}, "三岁丧父为开端，讲述他随母亲寄居外祖父家的童年生活。外祖父家充满暴力与贪婪，但", {"blank": "外祖母"}, "的善良慈爱、", {"blank": "小茨冈"}, "的乐观淳朴、房客“", {"blank": "好事情"}, "”的求知精神像微光一样照亮了他的世界。最终母亲病逝、家道中落，11岁的他被外祖父赶出家门，独自走向“人间”谋生。"]}, {"id": "u4-kl4-k3", "label": "3.", "prefix": "艺术特色：", "segments": ["采用“", {"blank": "双重视角"}, "”叙事：既有", {"blank": "儿童视角"}, "的纯真细节，又有", {"blank": "成人视角"}, "对社会现实的深刻批判，真实又富有感染力。"]}]}, {"type": "table_cloze", "title": "二、主要人物形象分析表", "subtitle": "精准记忆《童年》六位核心人物的身份、性格与代表情节", "items": [{"id": "u4-kl4-t1", "caption": "《童年》核心人物档案", "hint": "思考提示：回忆每一位人物在阿廖沙成长中扮演的角色及其性格关键词。", "headers": ["人物", "身份与性格特点", "代表表现 / 作用"], "rows": [[["阿廖沙"], [{"blank": "善良正直、勇敢坚韧、好奇心强"}], ["身处黑暗污浊环境仍热爱生活、追求真理，成长为坚强、明辨是非的人。"]], [["外祖母"], [{"blank": "慈祥善良、聪明能干、热爱生活、胸怀宽广"}], ["阿廖沙的", {"blank": "精神支柱"}, "，常讲民间故事，用无条件的爱保护他的童真。"]], [["外祖父"], ["晚年", {"blank": "吝啬、贪婪、专横残暴"}], ["常毒打家人、剥削工人，但偶尔流露温情（如教阿廖沙识字）。"]], [["小茨冈"], ["学徒，", {"blank": "乐观淳朴、聪明伶俐"}], ["替阿廖沙挡鞭子；最后在", {"blank": "搬十字架"}, "时被压死，是底层劳动者悲剧缩影。"]], [["“好事情”"], ["房客，沉默寡言、", {"blank": "知识渊博"}], ["鼓励阿廖沙观察思考，是他接触", {"blank": "科学思想的启蒙者"}, "。"]], [["格里高利"], ["染坊老工匠，", {"blank": "友善慈祥"}], ["常给阿廖沙讲故事、教他做木工活，是其童年温暖来源之一。"]]]}]}, {"type": "qa_list", "title": "三、常考习题", "subtitle": "围绕成长原因、外祖母的意义与阅读启示组织规范答案", "items": [{"id": "u4-kl4-q1", "label": "1.", "question": "为什么阿廖沙在如此恶劣的环境中没有变坏，反而成长为一个正直善良的人？", "hint": "思考提示：从“外因（身边善良人物的关爱与引导）”和“内因（自身性格与精神追求）”两方面回答。", "answer_parts": ["一方面是", {"key": "外祖母的关爱和正面引导"}, "，给了他精神上的滋养；另一方面是", {"key": "阿廖沙自身对知识的渴望、对美好事物的追求"}, "，以及", {"key": "小茨冈、“好事情”等正面人物的影响"}, "，让他在黑暗环境中始终保持明辨是非的能力，没有被环境同化。"], "lines": 3}, {"id": "u4-kl4-q2", "label": "2.", "question": "如何理解外祖母是阿廖沙“生命中的光”？", "hint": "思考提示：从“日常生活上的庇护”和“精神世界里的滋养与榜样作用”两方面作答。", "answer_parts": ["外祖母不仅在生活上无微不至地照顾阿廖沙，更用她讲的", {"key": "民间故事、对生活的热爱和宽容的品格"}, "，教会阿廖沙用", {"key": "善良和乐观面对苦难"}, "，让他在冰冷的家庭中感受到温暖和爱，是他童年最重要的", {"key": "精神支柱"}, "。"], "lines": 3}, {"id": "u4-kl4-q3", "label": "3.", "question": "读《童年》给你带来了什么启示？", "hint": "思考提示：从“逆境中的坚守与磨炼”以及“对比当下幸福生活应珍惜”两层谈体会。", "answer_parts": ["即使身处逆境，也不要放弃对美好和正义的追求；", {"key": "苦难可以磨炼人的意志"}, "，只要保持乐观坚强的心态，就能在黑暗中找到光明。对比阿廖沙的童年，我们更应该", {"key": "珍惜当下幸福生活，积极面对困难"}, "。"], "lines": 3}]}]}]}, {"id": "unit5", "num": 5, "title": "第五单元", "subtitle": "习作单元 · 围绕中心意思写，从不同方面或选取不同事例表达", "source_note": "整理自《六上语文全册知识点梳理》第 24–26 页（已修正原资料个别错漏字）", "lessons": [{"id": "u5-l14", "code": "第14课", "title": "《灯光》", "sections": [{"type": "vocab", "title": "一、词语", "subtitle": "看拼音写词语，重点留意标有“多音字”“易错音”“轻声”的词语", "items": [{"word": "宏伟", "pinyin": "hóng wěi"}, {"word": "赞叹", "pinyin": "zàn tàn"}, {"word": "自制", "pinyin": "zì zhì"}, {"word": "微弱", "pinyin": "wēi ruò"}, {"word": "聚精会神", "pinyin": "jù jīng huì shén"}, {"word": "不由得", "pinyin": "bù yóu de", "note": "轻声"}, {"word": "点燃", "pinyin": "diǎn rán"}, {"word": "漆黑", "pinyin": "qī hēi", "note": "易错音"}, {"word": "后续", "pinyin": "hòu xù"}, {"word": "阻击", "pinyin": "zǔ jī"}, {"word": "突破", "pinyin": "tū pò"}, {"word": "暴露", "pinyin": "bào lù", "note": "多音字"}, {"word": "不惜", "pinyin": "bù xī"}]}, {"type": "cloze_list", "title": "二、常考知识点", "subtitle": "掌握历史背景、作者、记叙顺序、“灯光”双重内涵与三次“多好啊”", "items": [{"id": "u5-l14-k1", "label": "1.", "prefix": "背景与作者：", "segments": ["故事发生在1947年解放战争时期的", {"blank": "沙土集战役"}, "，主人公郝副营长原型为山东籍战斗英雄", {"blank": "何荣贵"}, "（牺牲时年仅22岁）。作者是", {"blank": "王愿坚"}, "，通过天安门广场的千万盏灯和听到的“多好啊”回忆往事，塑造了郝副营长", {"blank": "不怕牺牲、英勇献身"}, "的英雄形象，告诫我们要不忘过去、珍惜今天的幸福生活。"]}, {"id": "u5-l14-k2", "label": "2.", "prefix": "写作顺序：", "segments": ["本文采用", {"blank": "倒叙"}, "手法，开头是“我”看到灯光感慨新中国的美好，结尾是“我”借灯光", {"blank": "缅怀革命先烈"}, "，首尾呼应。"]}, {"id": "u5-l14-k3", "label": "3.", "prefix": "“灯光”的两层内涵：", "segments": ["① 现实中照亮生活的电灯，是", {"blank": "和平幸福"}, "的象征；② 郝副营长点燃的微弱火光，是", {"blank": "革命先烈为理想献身"}, "的精神象征，照亮了革命胜利的道路。"]}, {"id": "u5-l14-k4", "label": "4.", "prefix": "三次“多好啊！”的情感：", "segments": ["课文中“多好啊！”共出现三次，依次表达的感情是：", {"blank": "感叹幸福"}, "、", {"blank": "充满渴望"}, "、", {"blank": "憧憬未来"}, "。"]}]}, {"type": "qa_list", "title": "三、课后题", "subtitle": "把握郝副营长的两桩事迹，理清三处“灯光”的逻辑联系", "items": [{"id": "u5-l14-q1", "label": "1.", "question": "课文写了郝副营长的什么事？突出了他怎样的精神品质？", "source_tag": "课后题一", "hint": "思考提示：分两桩事迹回答——①战斗打响前借微光看插图；②总攻时点燃书本照亮突破口。每桩事后紧跟对应的精神品质。", "answer_parts": ["① 战斗打响前，他", {"key": "借火柴的微光端详书中孩子在电灯下读书的插图，憧憬胜利后的和平生活"}, "——突出他", {"key": "满怀理想、心怀大爱"}, "。\n② 总攻时后续部队因黑暗受阻，他", {"key": "毅然点燃手中的书本高高举起，为部队照亮前进的突破口，自己暴露位置壮烈牺牲"}, "——突出他", {"key": "英勇无畏、舍己为人"}, "的伟大精神。"], "lines": 4}, {"id": "u5-l14-q2", "label": "2.", "question": "联系课文题目说一说：郝副营长书上插图中的灯光、战场上微弱的火光，和天安门前璀璨的灯光有什么联系？对表达中心意思有什么作用？", "source_tag": "课后题二", "hint": "思考提示：先理清三处光亮各自象征的意义及内在联系，再从行文线索、今昔对比和结构照应三个角度分析对中心的作用。", "answer_parts": ["联系：插图中的灯光是战士们的", {"key": "革命理想"}, "，天安门前璀璨的灯光把理想变成了", {"key": "现实"}, "，而战场上微弱的火光是用生命在理想到现实之间架设的", {"key": "桥梁"}, "。\n作用：三处灯光构成“", {"key": "理想—奋斗—现实"}, "”的完整线索，直观传递出“", {"key": "今天的幸福生活是先辈用生命换来"}, "”的主旨；通过战争年代微弱火光与和平年代璀璨华灯的", {"key": "今昔对照"}, "，凸显先烈无私奉献的崇高精神；借“灯光”", {"key": "首尾呼应"}, "，暗含“先辈精神永远照亮后人前路”的深意。"], "lines": 5}]}]}, {"id": "u5-l15", "code": "第15课", "title": "《盼》", "sections": [{"type": "vocab", "title": "一、词语汇总", "subtitle": "看拼音写词语，重点留意标有“多音字”“轻声”的词语", "items": [{"word": "斗篷", "pinyin": "dǒu peng", "note": "轻声"}, {"word": "瓦蓝", "pinyin": "wǎ lán"}, {"word": "衣柜", "pinyin": "yī guì"}, {"word": "遮盖", "pinyin": "zhē gài"}, {"word": "闷雷", "pinyin": "mèn léi", "note": "多音字"}, {"word": "央求", "pinyin": "yāng qiú"}, {"word": "心思", "pinyin": "xīn si", "note": "轻声"}, {"word": "不声不响", "pinyin": "bù shēng bù xiǎng"}, {"word": "逗引", "pinyin": "dòu yǐn"}, {"word": "张望", "pinyin": "zhāng wàng"}, {"word": "果真", "pinyin": "guǒ zhēn"}, {"word": "甜丝丝", "pinyin": "tián sī sī"}, {"word": "理直气壮", "pinyin": "lǐ zhí qì zhuàng"}, {"word": "起劲", "pinyin": "qǐ jìn"}]}, {"type": "cloze_list", "title": "二、常考知识点", "subtitle": "掌握作者、线索、详略安排及“我”的四个阶段感情变化", "items": [{"id": "u5-l15-k1", "label": "1.", "segments": ["本文作者是", {"blank": "铁凝"}, "，以“", {"blank": "新雨衣"}, "”为线索，围绕“盼”依次写了", {"blank": "得到雨衣"}, "、", {"blank": "盼穿雨衣"}, "、", {"blank": "穿上雨衣"}, "三件事。其中“", {"blank": "盼穿雨衣"}, "”写得最详细，具体包括", {"blank": "放学下雨、借故外出、窗前看雨、雨后看景"}, "四个小事件，因为它们最能体现中心意思。"]}, {"id": "u5-l15-k2", "label": "2.", "prefix": "“我”的感情变化过程：", "segments": ["① 得到雨衣盼变天时：", {"blank": "急切"}, "；② 看到天下起雨时：", {"blank": "兴奋"}, "；③ 盼望穿上雨衣外出时：", {"blank": "迫切"}, "；④ 穿上雨衣时：", {"blank": "兴奋与喜悦"}, "。"]}]}, {"type": "qa_list", "title": "三、课后题一：概括围绕“盼”的表现", "subtitle": "用四字短语串起“我”盼望穿新雨衣的全过程", "items": [{"id": "u5-l15-q1", "label": "1.", "question": "想想课文围绕“盼”写了“我”的哪些表现？", "source_tag": "课后题一", "hint": "思考提示：按时间推进分4个阶段概括（初得雨衣→终于下雨→没法出门→如愿下雨）。", "answer_parts": ["① 初得雨衣，", {"key": "盼着变天"}, "；② 终于下雨，", {"key": "盼着出门"}, "；③ 没法出门，", {"key": "盼着雨停"}, "；④ 如愿下雨，", {"key": "兴奋试穿"}, "。"], "lines": 2}]}, {"type": "sentence_appreciation", "title": "四、课后题二：品析描写“盼”的生动片段", "subtitle": "从多种人物描写角度体会儿童纯真的“盼”", "items": [{"id": "u5-l15-s1", "label": "①", "quote": "每天放学路上我都在想：太阳把天烤得这样干，还能长云彩吗？为什么我一有了雨衣，天气预报就总是“晴”呢？", "hint": "思考提示：指出描写方法和句式特点，分析表现了“我”怎样的心情。", "blocks": [{"kind": "cloze", "segments": ["这是", {"blank": "心理活动"}, "描写，用两个", {"blank": "疑问句"}, "把盼下雨不得的", {"blank": "急切、委屈又可爱"}, "的心情刻画得活灵活现，充满童真童趣。"]}]}, {"id": "u5-l15-s2", "label": "②", "quote": "望着望着又担心起来：要是今天雨都下完了，那明天还有雨可下吗？最好还是留到明天吧。", "hint": "思考提示：体会孩子“既盼下雨又怕今天下完”的独特心理。", "blocks": [{"kind": "cloze", "segments": ["这段心理描写写出了孩子独有的", {"blank": "矛盾心态"}, "：明明盼着下雨，却又怕今天的雨下完了明天没的下，生动展现“我”心愿落空后仍不肯放弃、一心盼着第二天穿雨衣的", {"blank": "执着"}, "。"]}]}, {"id": "u5-l15-s3", "label": "③", "quote": "路上行人都加快了走路的速度，我却放慢了脚步……我兴奋地仰起头，甩打着书包就大步跑进了楼门。", "hint": "思考提示：指出描写方法，分析“放慢脚步、仰起头、甩打书包”这些反常举动传递的情绪。", "blocks": [{"kind": "cloze", "segments": ["主要运用了", {"blank": "动作描写和心理描写"}, "，通过与行人对比及“放慢脚步”“仰起头”“甩打着书包”等", {"blank": "反常动作"}, "，体会到下雨时“我”的", {"blank": "兴奋劲儿"}, "。"]}]}, {"id": "u5-l15-s4", "label": "④", "quote": "“我今天特别特别不累。妈妈，我给你买酱油去吧，啊？”……“可是……不是还要炖肉吗？炖肉得放好多好多酱油呢。”", "hint": "思考提示：指出描写方法，说出“我”的真实目的以及对话中流露出的情绪变化。", "blocks": [{"kind": "cloze", "segments": ["“我”并非真想买酱油，而是借此机会", {"blank": "穿上新雨衣到外面走一走"}, "。选段采用", {"blank": "语言描写"}, "，体现了“我”", {"blank": "兴奋、失落、央求、不甘"}, "的情绪变化，突出盼望外出的心情。"]}]}]}]}]}, {"id": "unit6", "num": 6, "title": "第六单元", "subtitle": "保护环境 · 抓住关键句把握观点与理解古诗词方法", "source_note": "整理自《六上语文全册知识点梳理》第 26–33 页（已修正原资料个别错漏字）", "lessons": [{"id": "u6-l16", "code": "第16课", "title": "《只有一个地球》", "sections": [{"type": "vocab", "title": "一、词语汇总", "subtitle": "看拼音写词语，注意易错字形与书写规范", "items": [{"word": "眼帘", "pinyin": "yǎn lián"}, {"word": "摇篮", "pinyin": "yáo lán"}, {"word": "渺小", "pinyin": "miǎo xiǎo"}, {"word": "资源", "pinyin": "zī yuán"}, {"word": "无私", "pinyin": "wú sī"}, {"word": "节制", "pinyin": "jié zhì"}, {"word": "枯竭", "pinyin": "kū jié"}, {"word": "毁坏", "pinyin": "huǐ huài"}, {"word": "滥用", "pinyin": "làn yòng"}, {"word": "威胁", "pinyin": "wēi xié"}, {"word": "移居", "pinyin": "yí jū"}, {"word": "指望", "pinyin": "zhǐ wàng"}, {"word": "设想", "pinyin": "shè xiǎng"}, {"word": "目睹", "pinyin": "mù dǔ"}, {"word": "造福", "pinyin": "zào fú"}]}, {"type": "cloze_list", "title": "二、常考知识点", "subtitle": "把握课文三个主要方面与主旨呼吁", "items": [{"id": "u6-l16-k1", "label": "1.", "segments": ["本文从", {"blank": "地球美丽渺小"}, "、", {"blank": "自然资源有限"}, "，以及", {"blank": "目前人类还无法移居到别的星球"}, "三个角度介绍了地球的有关知识，阐明了“只有一个地球”的事实，呼吁人们", {"blank": "珍惜资源，保护地球"}, "。"]}]}, {"type": "sentence_appreciation", "title": "三、常考句子分析", "subtitle": "精准识别说明方法、关键词准确表达及结尾句作用", "items": [{"id": "u6-l16-s1", "label": "1.", "quote": "地球，这位人类的母亲，这个生命的摇篮，是那样的美丽壮观，和蔼可亲。", "hint": "思考提示：判断说明方法，分析阐明了地球与人类怎样的关系以及作者的情感。", "blocks": [{"kind": "cloze", "segments": ["运用", {"blank": "打比方"}, "的说明方法，清晰阐明了地球与人类及万物生存的", {"blank": "密切关系"}, "，突出了地球的", {"blank": "可爱与美丽"}, "，体现了作者对地球的", {"blank": "热爱之情"}, "。"]}]}, {"id": "u6-l16-s2", "label": "2.", "quote": "同茫茫宇宙相比，地球是渺小的。", "hint": "思考提示：判断说明方法，说明突出了人类活动范围怎样的特点。", "blocks": [{"kind": "cloze", "segments": ["运用", {"blank": "作比较"}, "的说明方法，强调突出了", {"blank": "人类的活动范围是非常有限的"}, "，从而说明地球的珍贵，人类应该珍惜和保护地球。"]}]}, {"id": "u6-l16-s3", "label": "3.", "quote": "人类生活所需要的水资源、森林资源、生物资源、大气资源，本来是可以不断再生，长期给人类作贡献的。", "hint": "思考提示：解释“本来”的词义，对比过去和现在资源状态的变化，总结说明文语言特点。", "blocks": [{"kind": "cloze", "segments": ["“本来”是“", {"blank": "原先、先前"}, "”的意思，准确点明了可再生资源", {"blank": "已遭受破坏"}, "，强调了过去的可再生性与现在的", {"blank": "不可再生性"}, "，体现了说明文语言的", {"blank": "科学性、严谨性"}, "。"]}]}, {"id": "u6-l16-s4", "label": "4.", "quote": "科学家已经证明，至少在以地球为中心的40万亿千米的范围内，没有适合人类居住的第二个星球。", "hint": "思考提示：先指出说明方法，再分析“至少”一词对限定研究范围、体现说明文语言特点的作用。", "blocks": [{"kind": "cloze", "segments": ["运用", {"blank": "列数字"}, "的说明方法，直观表明范围之大。“至少”是“", {"blank": "最少"}, "”的意思，强调目前研究成果只限于这个范围，40万亿千米以外的情况", {"blank": "还不能确定"}, "，体现了说明的", {"blank": "严谨性"}, "。"]}]}, {"id": "u6-l16-s5", "label": "5.", "quote": "“我们这个地球太可爱了，同时又太容易破碎了！” / 我们要精心地保护地球，保护地球的生态环境。", "hint": "思考提示：分别辨析前句的说明方法及后句在全文结构上的作用。", "blocks": [{"kind": "cloze", "segments": ["前句运用", {"blank": "引用"}, "，简洁形象地概括了地球的特征，突出保护生态环境的重要性；后句在全文中起到", {"blank": "总结全文，揭示中心，升华主题"}, "的作用。"]}]}]}, {"type": "qa_list", "title": "四、课后题与常考阅读问题", "subtitle": "理清结论推导过程、人类破坏地球的三方面及环保实践", "items": [{"id": "u6-l16-q1", "label": "1.", "question": "“我们要精心地保护地球，保护地球的生态环境”，这一结论是怎样一步步得出的？", "source_tag": "课后题二", "hint": "思考提示：按照课文由浅入深、环环相扣的行文逻辑串联三大板块内容。", "answer_parts": ["课文先从", {"key": "地球的美丽渺小"}, "谈起，激发人们保护地球的情感；接着指出", {"key": "自然资源有限"}, "，而人类又", {"key": "无法移居到其他星球"}, "，促使读者认识到“地球只有一个”，保护地球不仅重要而且必要，如此", {"key": "层层递进、水到渠成"}, "地得出结论。"], "lines": 3}, {"id": "u6-l16-q2", "label": "2.", "question": "课文从哪几个方面讲了人们对地球的破坏？这样做的后果如何？", "hint": "思考提示：先答破坏的3个方面（矿产、自然资源、化学药品），再答引发的生态灾难与威胁。", "answer_parts": ["三个方面：① ", {"key": "不加节制地开采矿产资源"}, "；② ", {"key": "随意破坏自然资源"}, "；③ ", {"key": "不顾后果地滥用化学药品"}, "。\n后果：不但使可再生资源不能再生，还造成", {"key": "一系列生态灾难"}, "（如气候恶劣、干旱缺水、水土流失、土地荒漠、粮食减产、空气污染等），", {"key": "严重威胁人类的生存"}, "。"], "lines": 4}, {"id": "u6-l16-q3", "label": "3.", "question": "结合生活调查，说说小学生可以为保护地球做哪些事，并设计一条环保宣传标语。", "source_tag": "课后题三 / 拓展", "hint": "思考提示：联系餐饮浪费、垃圾分类、一次性用品等身边现象列举具体行动，再拟写一条对仗或朗朗上口的标语。", "answer_parts": ["具体行动：从身边小事做起，如", {"key": "节约用水、减少剩菜浪费、参与垃圾分类、减少使用一次性筷子/餐盒和塑料制品"}, "等。\n环保标语示例：① ", {"key": "守护蓝色星球，共绘绿色明天"}, "；② ", {"key": "珍爱地球每一刻，行动起来为未来"}, "。"], "lines": 3}]}]}, {"id": "u6-l17", "code": "第17课", "title": "《青山不老》※", "sections": [{"type": "cloze_list", "title": "一、常考知识点", "subtitle": "掌握老农事迹、造林奇迹以及内外环境条件", "items": [{"id": "u6-l17-k1", "label": "1.", "segments": ["本文记叙了一位老农面对恶劣自然条件和艰辛生活，义无反顾地用", {"blank": "十五年"}, "时间在", {"blank": "晋西北沙漠"}, "奇迹般地创造了一块绿洲的感人故事，赞扬了老人崇高的精神境界和不朽的生命意义。"]}, {"id": "u6-l17-k2", "label": "2.", "prefix": "老人创造的奇迹：", "segments": ["绿化了", {"blank": "八条沟"}, "，造了", {"blank": "七条防风林带"}, "，", {"blank": "三千七百亩林网"}, "，将狂风肆虐、沙暴盘踞的山沟改造成了绿意盎然的青山。"]}, {"id": "u6-l17-k3", "label": "3.", "prefix": "创造奇迹的条件：", "segments": ["① 山沟的", {"blank": "大环境"}, "：十分险恶；② 院子里的", {"blank": "小环境"}, "：", {"blank": "独自生活，失去友人和老伴，拒绝子女的照顾"}, "。"]}]}, {"type": "sentence_appreciation", "title": "二、常考句子分析", "subtitle": "深入理解“另一种东西”的表层与深层含义", "items": [{"id": "u6-l17-s1", "label": "1.", "quote": "他已经将自己的生命转化为另一种东西。他是真正与山川共存、与日月同辉了。", "hint": "思考提示：分“表面上指什么”和“事实上还包含什么精神情怀”两层回答，说明有限生命如何创造无限价值。", "blocks": [{"kind": "cloze", "segments": ["“另一种东西”表面上指的是", {"blank": "老农创造的这片绿洲"}, "，事实上还包含着", {"blank": "开辟山林、绿化家园的精神和造福后代的情怀"}, "。老人用有限的生命创造了", {"blank": "无限的价值"}, "，生命的意义随着青山", {"blank": "永垂不朽"}, "。"]}]}]}, {"type": "qa_list", "title": "三、重要问题", "subtitle": "拆解题目“青山”与“不老”的双层含义及标题作用", "items": [{"id": "u6-l17-q1", "label": "1.", "question": "课文为什么以“青山不老”为题？", "hint": "思考提示：先分别拆解标题两部分的象征含义，再从点明中心、深化主题和表达情感等方面总结标题作用。", "answer_parts": ["“青山”表面上指", {"key": "老人创造的绿洲奇迹"}, "，实际上更象征着", {"key": "老人的执着精神像青山一样充满生机"}, "；“不老”指老人虽然会离开人世，但他种下的这片青山及他崇高的精神会", {"key": "世世代代流传下去，永远“不老”"}, "。\n标题作用：是本文的", {"key": "文眼"}, "，既", {"key": "深化了文章主题"}, "，让抽象的人物精神具体可感，又包含了作者对“造林英雄”的", {"key": "感谢、敬佩和祝福"}, "。"], "lines": 4}]}]}, {"id": "u6-l18", "code": "第18课", "title": "《三黑和土地》※", "sections": [{"type": "cloze_list", "title": "一、常考知识点", "subtitle": "把握诗歌主要场景与情感主旨", "items": [{"id": "u6-l18-k1", "label": "1.", "segments": ["这首诗歌描写了三黑", {"blank": "翻地、耙地，累了在地头歇息"}, "等农村劳动生活场景，表现了", {"blank": "土地改革"}, "后，以三黑为代表的农民获得土地后的", {"blank": "喜悦之情和高涨的劳动热情"}, "，表达了他们对土地的", {"blank": "无限热爱"}, "和对", {"blank": "未来美好生活的憧憬"}, "。"]}]}, {"type": "qa_list", "title": "二、重要问题", "subtitle": "结合具体诗句体会农民对土地的珍视，概括三黑的人物形象", "items": [{"id": "u6-l18-q1", "label": "1.", "question": "三黑是怎样对待自己的土地的？你从中感受到了什么？", "hint": "思考提示：引用诗中翻地、耙地的具体做法，再谈农民拥有土地后劳动态度的变化。", "answer_parts": ["三黑把“", {"key": "每一寸土都给翻起，每一块土疙瘩都给细细打碎"}, "”“地翻好，又耙了几遍，", {"key": "耙得又平又顺溜"}, "”。从中感受到当农民真正拥有了属于自己的土地后，他们的劳作", {"key": "更认真、更积极"}, "了。"], "lines": 3}, {"id": "u6-l18-q2", "label": "2.", "question": "诗歌塑造的三黑是怎样的一个人物形象？", "hint": "思考提示：从“身份定位 + 性格品质 + 对土地与生活的态度”来概括。", "answer_parts": ["三黑是一个普通农民的代表，他", {"key": "勤劳、朴实、善良"}, "，对土地有着", {"key": "深深的热爱之情"}, "；经历过旧社会地主的压迫与剥削，重新获得土地后生产积极性极高，对", {"key": "美好生活充满了无限憧憬"}, "。"], "lines": 3}]}]}, {"id": "u6-l19", "code": "第19课", "title": "《古诗三首》", "sections": [{"type": "vocab", "title": "一、词语", "subtitle": "看拼音写词语，注意字形规范", "items": [{"word": "天涯", "pinyin": "tiān yá"}, {"word": "牵牛", "pinyin": "qiān niú"}, {"word": "黄莺", "pinyin": "huáng yīng"}, {"word": "青苔", "pinyin": "qīng tái"}]}, {"type": "poetry_study", "title": "二、三首古诗精读（诗意、手法与情感）", "subtitle": "掌握《浪淘沙》《江南春》《书湖阴先生壁》的逐句诗意与赏析", "poems": [{"id": "u6-l19-p1", "title": "1. 《浪淘沙（其一）》【唐】刘禹锡", "poem_lines": ["九曲黄河万里沙，浪淘风簸自天涯。", "如今直上银河去，同到牵牛织女家。"], "meta_segments": ["这首诗描绘了黄河", {"blank": "雄伟壮丽"}, "的景象，表达了作者", {"blank": "豪迈的气概和奋发有为的精神"}, "。"], "couplets": [{"quote": "九曲黄河万里沙，浪淘风簸自天涯。", "items": [{"id": "u6-l19-p1-c1", "kind": "qa", "label": "诗意：", "hint": "点出“九曲”“万里沙”“自天涯”的奔腾画面。", "answer_parts": ["九曲黄河夹带着", {"key": "绵延万里的黄沙"}, "，从遥远的天边", {"key": "蜿蜒奔腾而来"}, "。"], "lines": 2}, {"id": "u6-l19-p1-c2", "kind": "cloze", "label": "赏析：", "segments": ["运用", {"blank": "夸张"}, "手法，既写出了黄河九曲的姿态，又表现出黄河裹挟黄沙、奔腾而来的", {"blank": "磅礴气势"}, "。"]}]}, {"quote": "如今直上银河去，同到牵牛织女家。", "items": [{"id": "u6-l19-p1-c3", "kind": "qa", "label": "诗意：", "hint": "结合传说典故，说出诗人想溯流而上、去往何处的浪漫想象。", "answer_parts": ["如今我要直向它的源头——", {"key": "银河"}, "冲去，和传说中的古人一起去到天上", {"key": "牵牛织女家"}, "。"], "lines": 2}, {"id": "u6-l19-p1-c4", "kind": "cloze", "label": "赏析：", "segments": ["由景色联想到黄河与天河相通的", {"blank": "典故"}, "，驰骋浪漫", {"blank": "想象"}, "，表现出", {"blank": "逆流而上、直冲九霄"}, "的豪迈气概。"]}]}]}, {"id": "u6-l19-p2", "title": "2. 《江南春》【唐】杜牧", "poem_lines": ["千里莺啼绿映红，水村山郭酒旗风。", "南朝四百八十寺，多少楼台烟雨中。"], "meta_segments": ["描写了美丽如画的江南风光，景物", {"blank": "有声有色、有远有近、动静结合"}, "，表现了诗人对江南春景的", {"blank": "高度赞美与无限神往"}, "。"], "couplets": [{"quote": "千里莺啼绿映红，水村山郭酒旗风。", "items": [{"id": "u6-l19-p2-c1", "kind": "qa", "label": "诗意：", "hint": "依次写出广阔江南里的莺啼、绿树红花、水村山郭、酒旗。", "answer_parts": ["广阔的江南地区，到处", {"key": "莺啼阵阵，绿树掩映着红花"}, "，依山傍水的村庄、迎风招展的酒旗一一在望。"], "lines": 2}, {"id": "u6-l19-p2-c2", "kind": "cloze", "label": "赏析：", "segments": ["写", {"blank": "晴朗之景"}, "，抓住黄莺、红花、绿树、水村、山郭、酒旗等景物，从", {"blank": "听觉和视觉"}, "两方面描绘出江南春天", {"blank": "生机勃勃"}, "的特点。"]}]}, {"quote": "南朝四百八十寺，多少楼台烟雨中。", "items": [{"id": "u6-l19-p2-c3", "kind": "qa", "label": "诗意：", "hint": "注意“四百八十”是虚指，描绘出众多古寺与楼台笼罩在春雨中的景象。", "answer_parts": ["这里还有", {"key": "数不清的寺庙"}, "，众多亭台楼阁掩映在", {"key": "迷蒙的烟雨之中"}, "。"], "lines": 2}, {"id": "u6-l19-p2-c4", "kind": "cloze", "label": "赏析：", "segments": ["写", {"blank": "烟雨之色"}, "，“千里”“四百八十”都是", {"blank": "虚数"}, "，说寺院多、地域广；既写出江南春雨之美，也流露出诗人慨叹南朝灭亡、", {"blank": "借古讽今、忧国忧民"}, "的思想感情。"]}]}]}, {"id": "u6-l19-p3", "title": "3. 《书湖阴先生壁》【宋】王安石", "poem_lines": ["茅檐长扫净无苔，花木成畦手自栽。", "一水护田将绿绕，两山排闼送青来。"], "meta_segments": ["诗题意思是：", {"blank": "诗人题写在杨骥屋壁上的诗"}, "。描写了湖阴先生居所的", {"blank": "清幽环境"}, "，表达了对主人", {"blank": "勤劳淳朴、品性情趣"}, "的赞赏及对清幽脱俗生活的追求。"], "couplets": [{"quote": "茅檐长扫净无苔，花木成畦手自栽。（静态之美）", "items": [{"id": "u6-l19-p3-c1", "kind": "qa", "label": "诗意与赏析：", "hint": "先翻译院内整洁与花木手栽，再指出表现了主人怎样的品格和生活品味。", "answer_parts": ["诗意：茅屋常被主人打扫，", {"key": "干净得不生青苔"}, "，院内一排排的花木都是", {"key": "主人亲手种植的"}, "。\n赏析：写庭院景致，表明主人的", {"key": "勤劳、爱整洁"}, "，也通过手栽花木写出其高雅的生活品味。"], "lines": 2}]}, {"quote": "一水护田将绿绕，两山排闼送青来。（动态之美）", "items": [{"id": "u6-l19-p3-c2", "kind": "qa", "label": "诗意与赏析（课后题二）：", "hint": "先翻译两句诗，再从句式结构、修辞手法（重点品析动词的精妙）以及隐含情感作答。", "answer_parts": ["诗意：院外一条溪流", {"key": "环抱着绿油油的农田"}, "，两座青山仿佛", {"key": "推开门把那翠色送到了眼前"}, "。\n赏析：运用", {"key": "对偶、拟人"}, "手法（“一水”对“两山”，“护田”对“排闼”，“将绿绕”对“送青来”），句式整齐、富于音律美；“护”“送”“", {"key": "排闼"}, "”赋予山水以人的情思，使景物生动可爱、极富情趣，内里还隐含着对居于此地的主人的", {"key": "欣赏之情"}, "。"], "lines": 3}]}]}]}, {"type": "qa_list", "title": "三、课后题与对偶诗词积累", "subtitle": "对比前两首诗的景物特点，积累经典对偶诗句", "items": [{"id": "u6-l19-q1", "label": "1.", "question": "读《浪淘沙》《江南春》，分别体会到了景物怎样的特点？《江南春》抓住了哪些景物？", "source_tag": "课后题一", "hint": "思考提示：先概括黄河与江南春景各自的特点，再数出《江南春》里的9种景物。", "answer_parts": ["《浪淘沙》：黄河", {"key": "雄浑壮阔、气势磅礴"}, "。\n《江南春》：江南春天", {"key": "生机盎然、迷离朦胧、美丽如画"}, "。抓住了", {"key": "莺、树、花、水村、城郭、酒旗、庙宇、楼台、烟雨"}, "等景物。"], "lines": 3}, {"id": "u6-l19-q2", "label": "2.", "question": "写出3–6句学过的含有“对偶”修辞的古诗词。", "hint": "思考提示：回忆描写山水、边塞、田园、长征的经典对仗名句。", "answer_parts": ["① 远看山有色，近听水无声。\n② ", {"key": "大漠孤烟直，长河落日圆。"}, "\n③ ", {"key": "明月松间照，清泉石上流。"}, "\n④ 两个黄鹂鸣翠柳，一行白鹭上青天。\n⑤ ", {"key": "金沙水拍云崖暖，大渡桥横铁索寒。"}, "\n⑥ 七八个星天外，两三点雨山前。"], "lines": 3}]}, {"type": "table_cloze", "title": "四、课后题三：身边环保调查记录示例", "subtitle": "梳理“观察到的现象—发现的问题—建议和解决办法”", "items": [{"id": "u6-l19-t1", "caption": "校门口环境调查示例表", "hint": "思考提示：从食品安全和环境卫生两方面填出问题与对应解决办法。", "headers": ["我们观察到的现象", "发现的问题", "建议和解决办法"], "rows": [[["上下学校门口有很多流动小吃摊，同学买完零食后随手把包装袋、纸巾扔在地上。"], ["小摊食品多为“", {"blank": "三无产品"}, "”，卫生无保障；乱扔垃圾易滋生细菌、招引蚊蝇、", {"blank": "传播疾病"}, "。"], ["少吃小摊无保障食品；果皮纸屑扔进", {"blank": "垃圾桶"}, "，看到地上垃圾随手捡起丢进去。"]]]}]}]}, {"id": "u6-ky6", "code": "口语交际", "title": "口语交际——意见不同怎么办", "sections": [{"type": "cloze_list", "title": "一、交际指导（意见有分歧时的讨论方法）", "subtitle": "掌握分组讨论、倾听理解与形成解决方案的三步流程", "items": [{"id": "u6-ky6-k1", "label": "1.", "segments": ["面对意见分歧的三步法：① 阅读材料，分成小组并选择角色；② 阐述观点时要", {"blank": "用事实说话，以理服人"}, "，做到", {"blank": "简洁明了、有根据"}, "；同时尊重不同意见，学会", {"blank": "换位思考"}, "，", {"blank": "不歪曲、不断章取义"}, "；③ 将意见汇总，形成", {"blank": "可实行的解决方案"}, "。"]}]}, {"type": "table_cloze", "title": "二、两则讨论材料不同角色观点对照", "subtitle": "学会站在不同身份立场理解各方诉求", "items": [{"id": "u6-ky6-t1", "caption": "话题一：春节该不该燃放烟花爆竹？", "hint": "思考提示：分别从民俗情感、消防隐患、环境保洁和从业者生计四个立场思考。", "headers": ["角色", "核心观点与理由"], "rows": [[["普通市民"], ["支持燃放：流传多年的老规矩，没有鞭炮声就没有", {"blank": "过年的味道"}, "。"]], [["消防队员"], ["反对燃放：每年都会引发", {"blank": "火灾"}, "，出于安全考虑不要燃放。"]], [["环卫工人"], ["反对燃放：纸皮到处飞，烟花箱筒", {"blank": "很难清理"}, "，还容易着火。"]], [["鞭炮厂工人"], ["中立（看生计）：如果能", {"blank": "安排好其他出路"}, "，也不支持燃放。"]]]}, {"id": "u6-ky6-t2", "caption": "话题二：为了拓宽城市道路，要路还是要树？", "hint": "思考提示：对比“方便出行”与“保护生态”两类不同立场。", "headers": ["角色", "核心观点与理由"], "rows": [[["司机师傅"], ["主张砍树：能保证", {"blank": "道路畅通、交通安全"}, "。"]], [["居民"], ["反对砍树：多一些绿色才能有更好的", {"blank": "居住环境"}, "。"]], [["交通运输局人员"], ["主张砍树：道路变宽敞，可以", {"blank": "缓解交通压力"}, "。"]], [["生态环境局人员"], ["反对砍树：树能", {"blank": "遮阴、提供氧气"}, "，绿色植被不应被破坏。"]]]}]}]}, {"id": "u6-yd6", "code": "语文园地六", "title": "语文园地六", "sections": [{"type": "table_cloze", "title": "一、梳理与交流：环保行动清单 & 古诗词理解方法", "subtitle": "整理日常环保行动与五大古诗词理解方法", "items": [{"id": "u6-yd6-t1", "caption": "1. 人与自然和谐共生——个人环保行动清单", "hint": "思考提示：结合日常节约习惯、减少浪费、废物利用与公益实践等方面来填。", "headers": ["已经做得比较好的地方", "还可以做得更好的地方"], "rows": [[["① 作业本", {"blank": "双面写"}, "，草稿纸攒着回收；\n② 洗手开小水龙头、洗完立刻关；\n③ 离开教室/房间", {"blank": "随手关灯"}, "；\n④ 自带水杯，不用一次性吸管；\n⑤ 不踩踏草坪、不摘花。"], ["① 不买", {"blank": "过度包装"}, "的零食、玩具；\n② 用旧纸箱、空塑料瓶做手工（变废为宝）；\n③ 尽量不用一次性橡皮、修正带，减少文具浪费；\n④ 主动报名", {"blank": "环保志愿活动"}, "（如植树节种树）。"]]]}, {"id": "u6-yd6-t2", "caption": "2. 理解古诗词的五种常用方法", "hint": "思考提示：根据右侧具体诗句举例，反推左侧对应的理解方法名称。", "headers": ["理解方法", "课文与古诗举例"], "rows": [[[{"blank": "想象画面"}], ["读“千里莺啼绿映红，水村山郭酒旗风”时，脑海中浮现江南春天的美丽景象。"]], [[{"blank": "了解传统文化知识"}], ["读李商隐《嫦娥》时，联系“嫦娥奔月”故事，体会嫦娥身处月宫的孤独寂寞。"]], [[{"blank": "借助注释"}], ["读苏轼《六月二十七日望湖楼醉书》，通过查看课下解释弄懂“望湖楼”“醉书”含义。"]], [[{"blank": "联系背景"}], ["读刘禹锡《浪淘沙（其一）》时，结合其被贬官的人生境遇，体会他挫折中依然积极豪迈的态度。"]], [[{"blank": "对比赏析"}], ["将《宿建德江》与《西江月·夜行黄沙道中》的月夜景色放在一起品读，体会同一意象表达的不同情感。"]]]}]}, {"type": "qa_list", "title": "二、词句段运用", "subtitle": "练习“抓关键句概括中心意思”和“阅读非连续性公交站牌选最优路线”", "items": [{"id": "u6-yd6-q1", "label": "1.", "question": "借助关键语句，说说关于“塑料污染治理与可替代材料”语段的中心意思。", "quote": "塑料污染是全球性问题。加强塑料污染治理，找到合适的替代品非常重要……建设人与自然和谐共生的中国式现代化，必须加强对可替代材料产品的研发、生产和推广，推动形成绿色发展方式和生活方式。", "hint": "思考提示：抓住开头“塑料污染”背景和结尾“必须加强对可替代材料产品的……”关键句进行整合概括。", "answer_parts": ["面对全球性塑料污染问题，我国应", {"key": "研发、生产并推广竹制品、纸制品等各类可替代材料"}, "，践行绿色发展，助力建设", {"key": "人与自然和谐共生的中国式现代化"}, "。"], "lines": 3}, {"id": "u6-yd6-q2", "label": "2.", "question": "小林住在温泉镇，想早上9点以前赶到宋家洼的外婆家，怎样乘车最合适？（已知：65路 温泉镇→凯旋路 首班06:00，经四通桥[第4站]、桐荫街[第5站]；86路 常家岭→西山口 首班06:00，经四通桥→…→桐荫街→宋家洼[桐荫街到宋家洼1站，四通桥到宋家洼4站]；763路 辉梁镇→南河桥 首班09:00，直达温泉镇与宋家洼）", "hint": "思考提示：分三步推演——①找起点和终点所在线路；②按“早上9点以前”排除首班时间不符的线路；③找共有换乘站并比较总站数。", "answer_parts": ["第一步：找起终点（65路、763路有温泉镇；763路、86路有宋家洼）。\n第二步：看时间——", {"key": "763路首班发车时间是早上9点，不能选"}, "，只能先坐65路再换乘86路。\n第三步：找65路和86路共有站点（四通桥、桐荫街）比较站数：①温泉镇→四通桥（4站）→宋家洼（4站）共8站；②温泉镇→桐荫街（5站）→宋家洼（1站）", {"key": "共6站，最省时"}, "。\n最佳路线：", {"key": "先在温泉镇乘65路坐5站到桐荫街下车，再换乘86路坐1站到宋家洼"}, "。"], "lines": 4}]}, {"type": "poetry_study", "title": "三、日积月累", "subtitle": "背诵田园诗名篇，把握诗作意境与老友深厚情谊", "poems": [{"id": "u6-yd6-p1", "title": "《过故人庄》", "meta_segments": ["作者：【", {"blank": "唐"}, "】", {"blank": "孟浩然"}, "。这首诗写出了田园生活的", {"blank": "恬静闲适"}, "，展现了与老友之间的", {"blank": "真挚情谊"}, "，结尾更直接表达了对", {"blank": "这份友情、对田园生活的喜爱与留恋"}, "。"], "couplets": [{"items": [{"id": "u6-yd6-p1-c1", "kind": "cloze", "label": "默写与要点：", "segments": ["开篇写老友备饭相邀：“", {"blank": "故人具鸡黍，邀我至田家"}, "”；写农家优美风光的对偶名句是：“", {"blank": "绿树村边合，青山郭外斜"}, "”；写主客饮酒畅谈农事的诗句是：“", {"blank": "开轩面场圃，把酒话桑麻"}, "”；约定重阳再聚的诗句是：“", {"blank": "待到重阳日，还来就菊花"}, "”。"]}]}]}]}]}]}, {"id": "unit7", "num": 7, "title": "第七单元", "subtitle": "科学精神 · 独立思考、把握文章主要内容与描写心理活动", "source_note": "整理自《六上语文全册知识点梳理》第 34–40 页（已修正原资料个别错漏字）", "lessons": [{"id": "u7-l20", "code": "第20课", "title": "《文言文二则》", "sections": [{"type": "vocab", "title": "一、重点字音与词语", "subtitle": "看拼音写字词，重点掌握文言易错音", "items": [{"word": "盘盂", "pinyin": "pán yú"}, {"word": "沧沧凉凉", "pinyin": "cāng cāng liáng liáng"}, {"word": "孰为汝多知乎", "pinyin": "shú wèi rǔ duō zhì hū", "note": "通假字"}, {"word": "岐嶷", "pinyin": "qí yí", "note": "易错音"}, {"word": "聪明", "pinyin": "cōng míng"}, {"word": "处置", "pinyin": "chǔ zhì"}, {"word": "喜悦", "pinyin": "xǐ yuè"}, {"word": "施行", "pinyin": "shī xíng"}]}, {"type": "cloze_list", "title": "二、《两小儿辩日》常考知识点与重点字词", "subtitle": "掌握出处、主旨道理、重点注释及句意理解", "items": [{"id": "u7-l20-k1", "label": "1.", "prefix": "出处与主题：", "segments": ["《两小儿辩日》选自《", {"blank": "列子·汤问"}, "》，通过描写两个小孩争辩太阳在早晨和中午距离人们远近的问题，反映出中国古代人们对自然现象的探求和", {"blank": "独立思考、追求真理"}, "的可贵精神。"]}, {"id": "u7-l20-k2", "label": "2.", "prefix": "表达的道理：", "segments": ["从“辩日”角度：", {"blank": "学习是无止境的"}, "，即使非常熟悉的事物也可能包含未知知识，需要多观察、多思考；从“小儿”角度：只要", {"blank": "善于观察，勤于思考"}, "，小孩子也能有独到发现；从“孔子”角度：学识渊博的孔子能", {"blank": "实事求是、谦虚诚实"}, "地承认自己“不能决”，令人敬佩。"]}, {"id": "u7-l20-k3", "label": "3.", "prefix": "重点字词注释：", "segments": ["东游：", {"blank": "向东游历"}, "；故：", {"blank": "缘故，原因"}, "；以：", {"blank": "认为"}, "；日中：", {"blank": "正午"}, "；车盖：", {"blank": "古时车上的圆形篷盖"}, "；及：", {"blank": "到，到了"}, "；盘盂：", {"blank": "盛水和食物的器皿"}, "；沧沧凉凉：", {"blank": "寒凉"}, "；探汤：", {"blank": "把手伸到热水里去（指天气很热）"}, "；决：", {"blank": "判断"}, "；孰：", {"blank": "谁"}, "；为：同“", {"blank": "谓"}, "”，说；汝：", {"blank": "你"}, "；知：读zhì，同“", {"blank": "智"}, "”，指智慧。"]}, {"id": "u7-l20-k4", "label": "4.", "prefix": "重点修辞句：", "segments": ["“日初出大如车盖，及日中则如盘盂”运用", {"blank": "比喻"}, "修辞，生动写出不同时间看到的太阳形状特点；“孰为汝多知乎？”运用", {"blank": "反问"}, "修辞，既表现两小儿机智可爱，又说明", {"blank": "知识无穷无尽，再博学的人也有所不知"}, "（因此不能怪孔子）。"]}]}, {"type": "table_cloze", "title": "三、课后题三：《两小儿辩日》观点与依据对照表", "subtitle": "对比两小儿的观点、观察角度、现象和推理依据", "items": [{"id": "u7-l20-t1", "caption": "两小儿观点对比分析表", "hint": "思考提示：区分两小儿不同的观察方式、原文现象描述及背后的推理依据。", "headers": ["人物", "观点", "说明角度", "现象（原文）", "依据"], "rows": [[["小儿甲"], ["日始出时去人近，日中时远"], ["从", {"blank": "视觉感受"}, "角度，通过观察太阳大小判断"], [{"blank": "日初出大如车盖，及日中则如盘盂"}], [{"blank": "近者大，远者小"}]], [["小儿乙"], ["日初出远，日中时近也"], ["从", {"blank": "温度感知"}, "角度，根据照在身上的凉热判断"], [{"blank": "日初出沧沧凉凉，及其日中如探汤"}], [{"blank": "远者凉，近者热"}]]]}]}, {"type": "cloze_list", "title": "四、《曹冲称象》常考知识点与文言字词", "subtitle": "掌握史书常识、原文称象思路、“其”字一词多义及重点注释", "items": [{"id": "u7-l20-k5", "label": "1.", "prefix": "文学常识：", "segments": ["本文选自《", {"blank": "三国志·魏书·邓哀王冲传"}, "》，《三国志》是西晋", {"blank": "陈寿"}, "编写的纪传体断代史，与《史记》《汉书》《后汉书》并称“", {"blank": "前四史"}, "”。曹冲字", {"blank": "仓舒"}, "，谥（shì）号邓哀王。"]}, {"id": "u7-l20-k6", "label": "2.", "prefix": "原文方法与科学原理：", "segments": ["曹冲称象的原文方法是：“", {"blank": "置象于船上，刻其水痕所至，称物以载之，则校可知矣"}, "”。运用了", {"blank": "浮力等效替代法"}, "（等量替换），表现曹冲", {"blank": "聪明过人、爱动脑筋、善于观察思考、有创新思维"}, "。"]}, {"id": "u7-l20-k7", "label": "3.", "prefix": "一字多义“其”：", "segments": ["① “欲知其斤重”中“其”指代", {"blank": "大象"}, "；② “咸莫能出其理”中“其”指代", {"blank": "称象这件事"}, "；③ “刻其水痕所至”中“其”指代", {"blank": "船身"}, "。"]}, {"id": "u7-l20-k8", "label": "4.", "prefix": "重点注释：", "segments": ["聪察岐嶷：", {"blank": "明察聪慧"}, "；智意：", {"blank": "智谋"}, "；致：", {"blank": "送，送达"}, "；太祖：指", {"blank": "曹操"}, "；访：", {"blank": "询问"}, "；咸：", {"blank": "都"}, "；出：", {"blank": "想出"}, "；理：", {"blank": "方法"}, "；称：", {"blank": "称量、衡量"}, "；校：读jiào，意思是", {"blank": "计数（比较计算）"}, "。"]}]}, {"type": "qa_list", "title": "五、课后题：称象步骤与故事大意", "subtitle": "清晰说出曹冲称象的四步流程与思维启示", "items": [{"id": "u7-l20-q1", "label": "1.", "question": "曹冲称象的办法需要哪几个步骤？给了我们怎样的思维启示？", "hint": "思考提示：按“赶象上船→刻水痕、牵象下船→装石至水痕→称石总重”分4步回答，再总结创新思维启示。", "answer_parts": ["步骤：① ", {"key": "赶大象上船"}, "；② ", {"key": "在船身刻上水痕标记，然后把大象牵下船"}, "；③ ", {"key": "往船上装填石头，直到船身下沉到之前刻的水痕位置"}, "；④ ", {"key": "称出船上全部石头的总重量"}, "。\n启示：遇到难题时", {"key": "不要局限于惯性思维，要善于观察、多角度思考，灵活运用知识寻找创新解决方案"}, "。"], "lines": 4}]}]}, {"id": "u7-l21", "code": "第21课", "title": "《表里的生物》", "sections": [{"type": "vocab", "title": "一、词语与易错字音", "subtitle": "看拼音写词语，重点留意标有“易错音”“轻声”的词语及易错字形", "items": [{"word": "街心", "pinyin": "jiē xīn"}, {"word": "和谐", "pinyin": "hé xié"}, {"word": "清脆", "pinyin": "qīng cuì"}, {"word": "单调", "pinyin": "dān diào"}, {"word": "神秘", "pinyin": "shén mì"}, {"word": "轻易", "pinyin": "qīng yì"}, {"word": "入神", "pinyin": "rù shén"}, {"word": "唯恐", "pinyin": "wéi kǒng"}, {"word": "恐怖", "pinyin": "kǒng bù"}, {"word": "愉快", "pinyin": "yú kuài"}, {"word": "证实", "pinyin": "zhèng shí"}, {"word": "蟋蟀", "pinyin": "xī shuài"}, {"word": "蝎子", "pinyin": "xiē zi", "note": "易错音"}, {"word": "蜇人", "pinyin": "zhē rén", "note": "易错音"}, {"word": "钵子", "pinyin": "bō zi", "note": "易错音"}, {"word": "蝈蝈", "pinyin": "guō guo", "note": "轻声"}]}, {"type": "cloze_list", "title": "二、常考知识点与课文结构", "subtitle": "掌握作者常识、主题概括、四部分结构及第一段双角度论证", "items": [{"id": "u7-l21-k1", "label": "1.", "prefix": "作者与主题：", "segments": ["《表里的生物》作者是", {"blank": "冯至"}, "（被鲁迅评价为“", {"blank": "中国最为杰出的抒情诗人"}, "”），是一篇回忆儿童生活的散文，表达了作者对那段", {"blank": "天真又充满好奇的童年生活"}, "的怀念之情。"]}, {"id": "u7-l21-k2", "label": "2.", "prefix": "第一段论证方式：", "segments": ["为了证明“凡能发出声音的，都是活的生物”这一观点，作者举了两方面例子：① ", {"blank": "有生命的生物都能自己发出声音"}, "（鸟、狗、蝉、虫）；② ", {"blank": "没有生命的事物靠人帮它发出声音"}, "（钟楼的钟、街心的三弦）。从有生命和无生命两个角度叙述，使论证更加全面。"]}, {"id": "u7-l21-k3", "label": "3.", "prefix": "“我”的人物特点：", "segments": ["“我”是一个", {"blank": "善于观察、乐于思考和探索，同时具有强烈的好奇心和想象力"}, "的孩子。"]}]}, {"type": "sentence_appreciation", "title": "三、课后题二：结合句子分析“我”是一个怎样的孩子", "subtitle": "抓住心理描写与天真猜想体会“我”的性格特点", "items": [{"id": "u7-l21-s1", "label": "（1）", "quote": "越不许我动，我越想动，但是我又不敢，因此很痛苦。", "hint": "思考提示：从“越不许越想动”的心理体会“我”的什么特点。", "blocks": [{"kind": "cloze", "segments": ["从这句话中可以看出“我”对事物有着", {"blank": "强烈的好奇心"}, "。"]}]}, {"id": "u7-l21-s2", "label": "（2）", "quote": "我吓了一跳，蝎子是多么丑恶而恐怖的东西，为什么把它放在这样一个美丽的世界里呢？但是我也感到愉快，证实我的猜测没有错：表里边有一个活的生物。", "hint": "思考提示：体会“证实我的猜测没有错”给“我”带来的心理感受。", "blocks": [{"kind": "cloze", "segments": ["感受到“我”弄清缘由之后充满了", {"blank": "满足感"}, "。"]}]}, {"id": "u7-l21-s3", "label": "（3）", "quote": "我只想，大半因为它有好听的声音吧。但是一般的蝎子都没有这么好听的声音，也许这里边的蝎子与一般的不同。", "hint": "思考提示：体会“我”自行脑补答案所体现的儿童特点。", "blocks": [{"kind": "cloze", "segments": ["感受到在“我”的心中充满了", {"blank": "美妙而奇特的想法"}, "，富有", {"blank": "童真童趣"}, "。"]}]}]}, {"type": "qa_list", "title": "四、课后题一、三", "subtitle": "概括课文主要内容，理解结尾“这样的话”的含义", "items": [{"id": "u7-l21-q1", "label": "1.", "question": "默读课文，把握课文的主要内容。", "source_tag": "课后题一", "hint": "思考提示：按“儿时观点 → 对怀表好奇 → 观表印证猜想 → 见人就说”串联概括。", "answer_parts": ["作者小时候认为", {"key": "凡是可以自己发出声音的东西都是有生命的"}, "，因此对父亲表里的“生物”很好奇；观看表的经历和父亲的解说让作者", {"key": "天真地相信了父亲的话，并见人就说父亲的表里有一个小蝎子"}, "。"], "lines": 3}, {"id": "u7-l21-q2", "label": "2.", "question": "结尾“这样的话我不知说了多久，也不知道到什么时候才不说了”中，“这样的话”指什么？为什么后来不说了？", "source_tag": "课后题三", "hint": "思考提示：先引用前文那句童言童语，再说明体现了什么特点以及长大后的变化。", "answer_parts": ["“这样的话”指前文“", {"key": "我有蟋蟀在钵子里，蝈蝈在葫芦里，鸟儿在笼子里；父亲却有一个小蝎子在表里"}, "”。这体现了“我”的", {"key": "天真可爱"}, "；", {"key": "长大后明白了其中的道理"}, "，就渐渐不说了。"], "lines": 3}]}]}, {"id": "u7-l22", "code": "第22课", "title": "《他们那时候多有趣啊》※", "sections": [{"type": "cloze_list", "title": "一、核心知识点", "subtitle": "把握课文体裁、主要内容及未来学校与现在学校的异同", "items": [{"id": "u7-l22-k1", "label": "1.", "segments": ["课文是一篇", {"blank": "科幻小说"}, "，记叙了", {"blank": "托米和玛琪"}, "围绕一本", {"blank": "纸质书"}, "展开的对话，对未来的上学方式与今天的上学方式进行了对比描述。"]}, {"id": "u7-l22-k2", "label": "2.", "segments": ["未来学校和我们现在学校的相同点是：", {"blank": "都有老师"}, "；不同点是：现在学校老师是", {"blank": "真人"}, "，未来老师是“", {"blank": "机器人"}, "”。"]}]}]}, {"id": "u7-yd7", "code": "语文园地七", "title": "语文园地七", "sections": [{"type": "table_cloze", "title": "一、梳理与交流：把握文章主要内容的四种方法", "subtitle": "熟记四种概括文章主要内容的名称与操作要点", "items": [{"id": "u7-yd7-t1", "caption": "把握文章主要内容的方法汇总表", "hint": "思考提示：根据具体做法，准确填出对应的四字/五字方法名称。", "headers": ["方法名称", "具体做法"], "rows": [[[{"blank": "题目扩充法"}], ["围绕文章标题补充相关信息"]], [[{"blank": "要素串联法"}], ["写事的文章理清事情的", {"blank": "起因、经过、结果"}]], [[{"blank": "抓取关键语句法"}], ["借助文中核心句子，如提示叙述顺序的句子"]], [[{"blank": "段意归纳法"}], ["弄清楚文章各部分的意思，再把它们连起来"]]]}]}, {"type": "cloze_list", "title": "二、词句段运用：描写心理活动 & 不用“说”表达说话", "subtitle": "掌握三种心理描写写法，学会用多种表达方式代替“说”", "items": [{"id": "u7-yd7-k1", "label": "1.", "prefix": "心理活动三种写法：", "segments": ["① 直接描写法（如《表里的生物》）：面对未知激发好奇 → 结合生活经验推理 → 得出孩子气的猜想；", "② ", {"blank": "内心独白型"}, "（如《穷人》桑娜）：使用", {"blank": "省略号、问号"}, "表现从忐忑不安到下定决心的心理变化；", "③ ", {"blank": "动作推进型"}, "（如《盼》）：用一连串细微动作（不敢看→背过身→看闹钟→打开电视）让情绪一步步推进。"]}, {"id": "u7-yd7-k2", "label": "2.", "prefix": "不用“说”表达说话的两种方式：", "segments": ["① 用与“说”意思相近的词语代替，如：喊、嘟囔、", {"blank": "赞叹、婉拒、安慰、恳求、责备、劝告、抱怨、婉言谢绝"}, "等；\n② 完全不用与“说”有关的词语，直接用人物的", {"blank": "动作、神态"}, "代替（如：妈妈紧皱着眉头：“你怎么连这道题也做错？”）。"]}]}, {"type": "writing_practice", "title": "三、表达与仿写参考范例", "items": [{"id": "u7-yd7-w1", "prompt": "结合自己的经历，讲一次探索求知的故事，或任选一种心理描写方法（天真猜想/忐忑内心独白/动作烘托心理）仿写一段话。", "hint": "写作提示：① 探索故事写清“产生疑问→动手实验→观察现象与收获”；② 心理仿写可写考砸后面对家长、或对新奇物品产生天真猜想的瞬间，善用问号、省略号或细微动作。", "sample": "【范例1：我的一次探索经历（摩擦起电）】\n上周三的科学课上，老师说摩擦可以产生静电，还能吸起轻小的纸片，我听了半信半疑，决定回家自己做个实验验证一下。一到家我就找出了塑料尺子、碎纸片和毛线团，先把尺子在毛线团上反复摩擦了十几秒，然后慢慢凑近桌上的碎纸片。神奇的事情发生了：那些小纸片好像被施了魔法一样，“嗖”地一下粘到了尺子底部，有的还在尺子上晃来晃去，像在荡秋千！我又试了用尺子吸橡皮屑、碎树叶，居然都能吸起来，太有意思了。\n\n【范例2：内心独白型心理仿写】\n我攥着皱巴巴的试卷，手心全是汗，脚步像灌了铅一样沉。“他们该多失望啊……会不会骂我不用功？……上次还答应他们好好复习的……完了完了，这次肯定要挨训了……要不先在楼下躲一会儿？……唉，躲得了初一躲不过十五……算了，骂就骂吧，下次一定努力考好！”", "lines": 5}]}, {"type": "table_cloze", "title": "四、日积月累（中华传统文化“五”字常识）", "subtitle": "精准背诵五行、五谷、五音、五彩，注意生僻字字形及易混字读音", "items": [{"id": "u7-yd7-t2", "caption": "五行、五谷、五音、五彩知识表", "hint": "思考提示：按顺序背诵四组“五”字文化常识，留意五谷中的生僻字字形及五音第四个字的正确写法与读音（zhǐ）。", "headers": ["名称", "具体内容", "文化说明"], "rows": [[["五行"], [{"blank": "金、木、水、火、土"}], ["古代用来说明世界万物起源及相生相克关系，中医也常借此说明生理病理。"]], [["五谷"], [{"blank": "稻、麦、黍、菽、稷"}], ["古代泛指五种主要粮食作物，涵盖大米、面食谷物及豆类等常见主食。"]], [["五音"], [{"blank": "宫、商、角、徵、羽"}], ["中国古代传统音乐的五个音阶（注意第四音读 zhǐ，字形切勿误写为“微”）。"]], [["五彩"], [{"blank": "黄、青、赤、白、黑"}], ["中国古代传统五种正色，现泛指各种颜色，在传统文化中与五行一一对应。"]]]}]}]}]}, {"id": "unit8", "num": 8, "title": "第八单元", "subtitle": "走近鲁迅 · 借助资料理解课文与立体感受人物形象", "source_note": "整理自《六上语文全册知识点梳理》第 41–48 页（已修正原资料个别错漏字及作品归类笔误）", "lessons": [{"id": "u8-l23", "code": "第23课", "title": "《少年闰土》", "sections": [{"type": "vocab", "title": "一、词语", "subtitle": "看拼音写词语，重点留意标有“多音字”“轻声”的词语", "items": [{"word": "一望无际", "pinyin": "yī wàng wú jì"}, {"word": "其间", "pinyin": "qí jiān"}, {"word": "尽力", "pinyin": "jìn lì"}, {"word": "郑重", "pinyin": "zhèng zhòng"}, {"word": "讲究", "pinyin": "jiǎng jiu", "note": "轻声"}, {"word": "以及", "pinyin": "yǐ jí"}, {"word": "允许", "pinyin": "yǔn xǔ"}, {"word": "明晃晃", "pinyin": "míng huǎng huǎng", "note": "多音字"}, {"word": "可见", "pinyin": "kě jiàn"}, {"word": "无端", "pinyin": "wú duān"}, {"word": "伶俐", "pinyin": "líng lì"}, {"word": "潮汛", "pinyin": "cháo xùn"}, {"word": "往常", "pinyin": "wǎng cháng"}]}, {"type": "cloze_list", "title": "二、常考知识点", "subtitle": "掌握出处、四件新鲜事、少年闰土形象及鲁迅文学常识", "items": [{"id": "u8-l23-k1", "label": "1.", "segments": ["本文节选自鲁迅的短篇小说《", {"blank": "故乡"}, "》，重点叙写了闰土给“我”讲", {"blank": "雪地捕鸟"}, "、", {"blank": "海边拾贝"}, "、", {"blank": "看瓜刺猹"}, "（详写）、", {"blank": "沙地观鱼"}, "这四件事，刻画了一个", {"blank": "机智勇敢、活泼可爱、见多识广、聪明能干"}, "的农村少年形象，表现了“我”与他儿时短暂而又真挚的友谊及对他的怀念之情。"]}, {"id": "u8-l23-k2", "label": "2.", "prefix": "鲁迅简介：", "segments": ["鲁迅，原名", {"blank": "周树人"}, "，浙江", {"blank": "绍兴"}, "人，是我国著名的", {"blank": "文学家、思想家、革命家"}, "。小说集有《", {"blank": "呐喊"}, "》《", {"blank": "彷徨"}, "》《", {"blank": "故事新编"}, "》，散文集有《", {"blank": "朝花夕拾"}, "》。"]}]}, {"type": "sentence_appreciation", "title": "三、课后题二：感受“我”的内心世界", "subtitle": "抓住破折号、“无端”“素”和“四角的天空”体会内心情感", "items": [{"id": "u8-l23-s1", "label": "（1）", "quote": "我那时并不知道这所谓猹是怎么的一件东西——便是现在也没有知道——只是无端地觉得状如小狗而很凶猛。", "hint": "思考提示：说出两个破折号的作用和“无端”的词义。", "blocks": [{"kind": "cloze", "segments": ["两个破折号起", {"blank": "补充说明"}, "的作用；“无端”是“", {"blank": "说不清原因"}, "”的意思，说明“我”不仅那时、就是现在也不知道猹是什么动物，只是主观想象它像狗且凶猛。"]}]}, {"id": "u8-l23-s2", "label": "（2）", "quote": "我素不知道天下这许多的新鲜事：海边有如许五色的贝壳；西瓜有这样危险的经历，我先前单知道它在水果店里去卖罢了。", "hint": "思考提示：解释“素”和“新鲜事”的意思，体会“我”孤陋寡闻的感慨。", "blocks": [{"kind": "cloze", "segments": ["“素”是", {"blank": "向来"}, "的意思；“新鲜事”指闰土讲的关于农村、海边的许多事，这些事“我”从前都不知道，所以感到新鲜。"]}]}, {"id": "u8-l23-s3", "label": "（3）", "quote": "阿！闰土的心里有无穷无尽的希奇的事，都是我往常的朋友所不知道的。他们不知道一些事，闰土在海边时，他们都和我一样，只看见院子里高墙上的四角的天空。", "hint": "思考提示：将闰土与“我”和朋友的生活天地联系起来看，指出表达了怎样的不满与向往。", "blocks": [{"kind": "cloze", "segments": ["“四角的天空”说明“我们”只能在狭小天地里活动，看不见广阔的外面世界。通过与见多识广的闰土形成鲜明", {"blank": "对比"}, "，表达了“我”对", {"blank": "自己所处环境的不满"}, "，流露出“我”对", {"blank": "农村丰富多彩的生活的向往之情"}, "。"]}]}]}, {"type": "qa_list", "title": "四、课后题一：闰土的立体形象", "subtitle": "结合三个场景具体概括闰土的性格特点", "items": [{"id": "u8-l23-q1", "label": "1.", "question": "课文写了月下看瓜刺猹、初次相识、讲新鲜事三个场景中的闰土，结合内容说说闰土是个怎样的少年。", "source_tag": "课后题一", "hint": "思考提示：分三个场景逐一作答——每个场景先给2–3个四字品质词，再简述对应描写。", "answer_parts": ["① 月下看瓜刺猹：", {"key": "机敏勇敢、富有责任心"}, "（手捏钢叉、轻手轻脚靠近、果断刺猹，沉着机敏地守护瓜田）。\n② 初次相识时：", {"key": "纯真朴实、天真可爱"}, "（紫色圆脸、小毡帽、银项圈透着健康乡土气，怕羞却半天就熟识）。\n③ 讲新鲜事时：", {"key": "聪明能干、见多识广、待人真诚"}, "（熟悉雪地捕鸟步骤、了解海边贝壳和跳鱼儿，热情地讲给“我”听）。"], "lines": 4}]}, {"type": "writing_practice", "title": "五、课后小练笔", "items": [{"id": "u8-l23-w1", "prompt": "照片定格了我们生活中的一个个瞬间。从你的照片中选一张，仿照课文第1自然段（先写环境背景，再聚焦人物外貌与动作）写一写。", "hint": "写作提示：① 先由上到下写天空、背景景物与色彩；② 用“其间有个……”引出画面中心人物；③ 抓住人物的穿着、神态和充满动感的瞬间动作。", "sample": "澄澈的天空中飘着几缕棉絮似的白云，下面是一眼望不到头的金色沙滩，海浪卷着白色的泡沫一遍遍地舔着岸边的沙子。其间有个七八岁的小女孩，穿件明黄色的泳衣，裤脚还沾着细碎的沙粒，她举着半只啃了一半的冰激凌，正踮着脚追一只跑过的小螃蟹，发梢被海风掀得老高，连冰激凌化了滴在手上都没察觉。", "lines": 5}]}]}, {"id": "u8-l24", "code": "第24课", "title": "《好的故事》", "sections": [{"type": "vocab", "title": "一、词语汇总", "subtitle": "看拼音写词语，重点留意标有“多音字”“易错音”的词语", "items": [{"word": "昏沉", "pinyin": "hūn chén"}, {"word": "茅屋", "pinyin": "máo wū"}, {"word": "荡漾", "pinyin": "dàng yàng"}, {"word": "解散", "pinyin": "jiě sàn"}, {"word": "退缩", "pinyin": "tuì suō"}, {"word": "边缘", "pinyin": "biān yuán"}, {"word": "瘦削", "pinyin": "shòu xuē", "note": "多音字"}, {"word": "浮动", "pinyin": "fú dòng"}, {"word": "骤然", "pinyin": "zhòu rán", "note": "易错音"}, {"word": "陡然", "pinyin": "dǒu rán"}, {"word": "何尝", "pinyin": "hé cháng"}]}, {"type": "cloze_list", "title": "二、常考知识点", "subtitle": "掌握作品体裁出处、核心特点及关键词象征义", "items": [{"id": "u8-l24-k1", "label": "1.", "segments": ["本文是鲁迅创作的", {"blank": "散文诗"}, "，收录于作品集《", {"blank": "野草"}, "》，写于1925年北洋军阀统治时期。通过对梦境中“好的故事”的描绘，表现了作者对", {"blank": "现实社会的厌恶"}, "和对", {"blank": "美好未来的向往"}, "。"]}, {"id": "u8-l24-k2", "label": "2.", "segments": ["“好的故事”其实是一个", {"blank": "梦境"}, "，这个故事的三大特点是：", {"blank": "美丽、幽雅、有趣"}, "。作者将各种景物置于荡漾的水中，景物本身与倒影交相辉映、", {"blank": "虚实相间"}, "。"]}, {"id": "u8-l24-k3", "label": "3.", "segments": ["作者用“", {"blank": "昏沉的夜"}, "”暗喻", {"blank": "旧中国的黑暗"}, "，表达对现实的不满和痛恨；“好的故事”隐含着作者的期盼：昏沉的“夜”总会过去，天总是要亮的，展现了对", {"blank": "美好未来的憧憬"}, "。"]}]}, {"type": "sentence_appreciation", "title": "三、常考句子分析", "subtitle": "体会多种修辞与句式手法及结尾的深层象征", "items": [{"id": "u8-l24-s1", "label": "1.", "quote": "许多美的人和美的事，错综起来像一天云锦，而且万颗奔星似的飞动着，同时又展开去，以至于无穷。", "hint": "思考提示：找出两个喻体，分析写出了梦境怎样的特点与动感。", "blocks": [{"kind": "cloze", "segments": ["运用", {"blank": "打比方（比喻）"}, "的方法，把“许多美的人和美的事”比作“", {"blank": "一天云锦"}, "”“", {"blank": "万颗奔星"}, "”，生动形象地写出梦境的", {"blank": "幻化无穷"}, "，营造出强烈的动感。"]}]}, {"id": "u8-l24-s2", "label": "2.", "quote": "两岸边的乌桕，新禾，野花，鸡，狗，丛树和枯树，茅屋，塔，伽蓝，农夫和村妇，村女，晒着的衣裳，和尚，蓑笠，天，云，竹，……都倒影在澄碧的小河中……", "hint": "思考提示：观察连续排列大量名词的句式特点，说出这样写的表达效果。", "blocks": [{"kind": "cloze", "segments": ["采用", {"blank": "名词连排"}, "的写法，不仅", {"blank": "语句简洁"}, "，而且很有", {"blank": "画面感"}, "，使人感受到梦境的美丽、幽雅、有趣。"]}]}, {"id": "u8-l24-s3", "label": "3.", "quote": "带织入狗中，狗织入白云中，白云织入村女中……在一瞬间，他们又将退缩了。", "hint": "思考提示：判断修辞手法，说明写出了水中倒影怎样的状态。", "blocks": [{"kind": "cloze", "segments": ["运用", {"blank": "排比"}, "（兼顶真）的修辞手法，写出了水乡事物倒影在水中", {"blank": "交织融合、起伏变幻"}, "的景象，美丽而有趣。"]}]}]}, {"type": "qa_list", "title": "四、课后题与常考阅读问题", "subtitle": "结合“阅读链接”深入理解“美丽、幽雅、有趣”和作者的三重情感", "items": [{"id": "u8-l24-q1", "label": "1.", "question": "“好的故事”其实是一个梦境。你怎样理解这故事的“美丽、幽雅、有趣”？结合课文和“阅读链接”说一说。", "source_tag": "课后题二", "hint": "思考提示：先分别结合水乡画面解释“美丽、幽雅、有趣”三词，再联系“阅读链接”点出其象征意义（对抗黑暗现实、寄托对光明理想的追寻）。", "answer_parts": ["表层（梦境画面）：① ", {"key": "美丽"}, "指景物鲜活、色彩明丽；② ", {"key": "幽雅"}, "指节奏舒缓、氛围宁静，如水墨画缓缓铺展；③ ", {"key": "有趣"}, "指水中倒影随桨声动态变幻、灵动奇幻。\n深层（阅读链接）：这三个特点更是作者", {"key": "理想与信念的象征"}, "——既是对“昏沉的夜”（1925年黑暗现实）的否定，又象征着作者", {"key": "对光明未来与美好事物的执着追寻"}, "。"], "lines": 4}, {"id": "u8-l24-q2", "label": "2.", "question": "作者笔下的景物是静止不动的吗？“我”已睁开眼，为何眼前还剩“虹霓色的碎影”？", "hint": "思考提示：第一问紧扣“水中倒影随船行桨动变化”；第二问紧扣“意识未完全清醒，残存梦的痕迹”。", "answer_parts": ["① ", {"key": "不是静止的，而是随时都在动的"}, "，因为描写的是水中倒影，会随着船的行驶、桨的运动不停变化。\n② 因为作者虽然睁开眼，但", {"key": "意识还没有完全清醒过来，还残存着一点梦的痕迹"}, "，就像“碎影”。"], "lines": 3}, {"id": "u8-l24-q3", "label": "3.", "question": "作者对“好的故事”有怎样的情感？结合相关句子说明。", "hint": "思考提示：抓住“我真爱……”“我要追回他……”“何尝有一丝碎影……”提炼3种情感。", "answer_parts": ["① ", {"key": "喜爱之情"}, "（“我真爱这一篇好的故事”）；\n② ", {"key": "留恋之情"}, "（“我要追回他，完成他，留下他”）；\n③ 故事消散后的", {"key": "遗憾与怅惘之情"}, "（“何尝有一丝碎影，只见昏暗的灯光，我不在小船里了”）。"], "lines": 3}]}]}, {"id": "u8-l25", "code": "第25课", "title": "《我的伯父鲁迅先生》※", "sections": [{"type": "cloze_list", "title": "一、常考知识点", "subtitle": "熟记回忆伯父的五件事、人物核心品质与写作顺序", "items": [{"id": "u8-l25-k1", "label": "1.", "segments": ["本文运用", {"blank": "倒叙"}, "手法，通过回忆伯父鲁迅先生生前", {"blank": "谈《水浒传》"}, "、", {"blank": "笑谈“碰壁”"}, "、", {"blank": "燃放花筒"}, "、", {"blank": "救助车夫"}, "、", {"blank": "关心女佣"}, "这五件事，表明鲁迅先生是一个", {"blank": "爱憎分明，为自己想得少，为别人想得多"}, "的人，表达了作者对鲁迅先生的无比怀念、热爱和敬仰之情。"]}]}, {"type": "sentence_appreciation", "title": "二、常考句子分析", "subtitle": "品析全文脉络、幽默双关、烘托手法与侧面评价", "items": [{"id": "u8-l25-s1", "label": "1.", "quote": "我呆呆地望着来来往往吊唁的人，想到我永远见不到伯父的面了，听不到他的声音了，也得不到他的爱抚了，泪珠就一滴一滴地掉下来。", "hint": "思考提示：思考这句话在全文情感表达与结构上的主线作用。", "blocks": [{"kind": "cloze", "segments": ["这句话是小周晔失去伯父时的所想所感，也是全文的", {"blank": "情感主线"}, "，文章以此为情感轴心回顾伯父生前小事，形成一咏三叹的效果。"]}]}, {"id": "u8-l25-s2", "label": "2.", "quote": "伯父摸着胡子，笑了笑，说：“哈哈！还是我的记性好。”", "hint": "思考提示：区分“表面意思”和“实际意思”。", "blocks": [{"kind": "cloze", "segments": ["表面上看是在夸自己记性好，实际上是在用", {"blank": "幽默的语言、委婉的语气"}, "批评“我”", {"blank": "读书太马虎"}, "。"]}]}, {"id": "u8-l25-s3", "label": "3.", "quote": "有一天黄昏，呼呼的北风怒号着，天色十分阴暗。街上的人都匆匆忙忙赶着回家。", "hint": "思考提示：结合“街上人的冷漠”与“鲁迅救助车夫”两个场景，指出写作手法与表达作用。", "blocks": [{"kind": "cloze", "segments": ["运用", {"blank": "对比、反衬"}, "的手法：街上人无人理睬车夫，暗示当时人们", {"blank": "内心麻木、没有同情心"}, "，与后文鲁迅救助车夫形成鲜明对照，烘托出鲁迅的", {"blank": "高尚品质"}, "。"]}]}, {"id": "u8-l25-s4", "label": "4.", "quote": "她说：“周先生自己病得那么厉害，还三更半夜地写文章……他对自己的病一点儿也不在乎，倒常常劝我多休息，不叫我干重活儿。”", "hint": "思考提示：从女佣的话中概括鲁迅对待劳动人民的态度与自身工作精神。", "blocks": [{"kind": "cloze", "segments": ["通过女佣之口侧面表现鲁迅先生", {"blank": "关心体贴劳动人民、平等待人"}, "，还表现出他", {"blank": "忘我的战斗精神"}, "。"]}]}]}, {"type": "qa_list", "title": "三、常考阅读问题", "subtitle": "结合社会背景解读“碰壁”含义，分析严肃神情与结尾作用", "items": [{"id": "u8-l25-q1", "label": "1.", "question": "结合当时社会背景，体会“你想，四周黑洞洞的，还不容易碰壁吗？”这句话的含义。", "hint": "思考提示：先分别解释“四周黑洞洞的”和“碰壁”的暗指义，再说这幽默话语体现了鲁迅怎样的精神。", "answer_parts": ["运用", {"key": "一语双关"}, "：“四周黑洞洞的”暗指", {"key": "当时黑暗的社会，人民没有民主和自由"}, "；“碰壁”指", {"key": "鲁迅先生与反动势力作斗争时屡遭挫折和迫害"}, "。这样幽默的说法，显示出鲁迅对困难和敌人的", {"key": "轻蔑"}, "，体现了他", {"key": "自信和乐观的精神"}, "。"], "lines": 3}, {"id": "u8-l25-q2", "label": "2.", "question": "“他的脸上不再有那种慈祥的愉快的表情了，他变得那么严肃……最后深深地叹了一口气。”你体会到了什么？", "hint": "思考提示：从对贫苦百姓的同情、忧虑以及叹息背后的无奈两方面回答。", "answer_parts": ["体现出鲁迅先生对贫苦百姓的", {"key": "同情与关心"}, "，他为", {"key": "天下穷人的无出路而忧虑"}, "，同时又为", {"key": "自己无力解救苦难中的穷人而叹息"}, "。"], "lines": 2}, {"id": "u8-l25-q3", "label": "3.", "question": "课文结尾在全文起到什么作用？", "hint": "思考提示：从“内容上点明伯父的品质”和“结构上的三大作用”作答。", "answer_parts": ["内容上点明了伯父是一个", {"key": "为自己想得少，为别人想得多"}, "的人；结构上起到", {"key": "总结全文，呼应开头，点明主题"}, "的作用。"], "lines": 2}]}]}, {"id": "u8-l26", "code": "第26课", "title": "《有的人》※", "sections": [{"type": "cloze_list", "title": "一、常考知识点", "subtitle": "掌握作者常识、最突出的写作手法及诗歌主旨", "items": [{"id": "u8-l26-k1", "label": "1.", "segments": ["本文作者是", {"blank": "臧克家"}, "，最突出的写法是", {"blank": "对比"}, "（好处：描写两种不同灵魂，形象鲜明，突显各自特点）。全诗批判了“骑在人民头上”的统治者和压迫者，歌颂了鲁迅先生", {"blank": "为人民无私奉献"}, "的可贵精神，号召人们做真正有价值的人。"]}]}, {"type": "sentence_appreciation", "title": "二、常考诗句赏析", "subtitle": "抓关键词“骑”“俯下身子”“野草”“刻入”“烂”体会爱憎情感", "items": [{"id": "u8-l26-s1", "label": "1.", "quote": "有的人骑在人民头上：“呵，我多伟大！”有的人俯下身子给人民当牛马。", "hint": "思考提示：对比“骑”和“俯下身子”，分别说明刻画了怎样的形象。", "blocks": [{"kind": "cloze", "segments": ["一个“骑”字揭露了反动统治者", {"blank": "骄横凶暴的本质"}, "，“呵，我多伟大！”讽刺其", {"blank": "外强中干、自我吹嘘"}, "的丑态；“俯下身子”则刻画了鲁迅", {"blank": "甘为人民服务、崇高感人"}, "的形象。"]}]}, {"id": "u8-l26-s2", "label": "2.", "quote": "情愿作野草，等着地下的火烧。 / 把名字刻入石头的，名字比尸首烂得更早；只要春风吹到的地方，到处是青青的野草。", "hint": "思考提示：结合鲁迅散文诗集《野草》，体会“野草”的比喻义以及“烂”与“青青的野草”的强烈对比。", "blocks": [{"kind": "cloze", "segments": ["“情愿作野草，等着地下的火烧”比喻鲁迅", {"blank": "愿把自己的一切贡献给革命事业"}, "（化用鲁迅《野草·题辞》）。“烂”字写出反动派", {"blank": "恶贯满盈、臭名昭著"}, "；“青青的野草”则歌颂革命战士", {"blank": "蓬勃的生命力和精神不朽"}, "。"]}]}]}, {"type": "qa_list", "title": "三、常考阅读问题", "subtitle": "辨析两个“活着”“死了”的不同含义，综合全单元概括鲁迅形象", "items": [{"id": "u8-l26-q1", "label": "1.", "question": "第1小节“有的人活着，他已经死了；有的人死了，他还活着”中，两个“活着”和“死了”分别是什么意思？表达了怎样的情感？", "hint": "思考提示：区分“肉体”与“灵魂/精神”两个维度，再分别写出对应的贬斥（鄙夷、痛恨）与赞颂（肯定、怀念）。", "answer_parts": ["第一个“活着”指", {"key": "肉体活着"}, "（充满鄙夷轻蔑），第一个“死了”指", {"key": "灵魂死了、生命毫无价值"}, "（充满痛恨咒骂）；\n第二个“死了”指", {"key": "肉体死了"}, "（表达惋惜怀念），第二个“活着”指", {"key": "灵魂与思想精神永驻人间"}, "（表达充分肯定与赞美）。"], "lines": 3}, {"id": "u8-l26-q2", "label": "2.", "question": "结合本单元四篇课文及课外了解，说一说鲁迅是一个怎样的人。", "hint": "思考提示：按课文逐篇提炼（《少年闰土》《好的故事》《我的伯父鲁迅先生》《有的人》+《从百草园到三味书屋》刻“早”字）。", "answer_parts": ["① 《少年闰土》：", {"key": "同情劳动人民，单纯可爱，重视友谊"}, "；\n② 《好的故事》：", {"key": "对黑暗社会充满愤恨，向往美好生活"}, "；\n③ 《我的伯父鲁迅先生》：", {"key": "爱憎分明，为自己想得少、为别人想得多"}, "；\n④ 《有的人》：", {"key": "全心全意为人民服务"}, "；\n⑤ 课外了解：", {"key": "勤奋刻苦"}, "（曾在书桌上刻“早”字提醒自己不再迟到）。"], "lines": 4}]}]}, {"id": "u8-yd8", "code": "语文园地八", "title": "语文园地八", "sections": [{"type": "table_cloze", "title": "一、梳理与交流：鲁迅人物卡片", "subtitle": "全面掌握鲁迅的基本信息、代表作品、经典名言、人物评价与生平经历", "items": [{"id": "u8-yd8-t1", "caption": "鲁迅人物资料卡片", "hint": "思考提示：回忆鲁迅的字、作品集分类、伟人评价以及从学医转向文学的人生经历。", "headers": ["栏目", "核心内容"], "rows": [[["基本信息"], ["原名", {"blank": "周树人"}, "，字", {"blank": "豫才"}, "，中国现代文学家、思想家、革命家，中国现代文学的奠基人。"]], [["代表作品"], ["小说集：《", {"blank": "呐喊"}, "》《", {"blank": "彷徨"}, "》（含《故乡》《狂人日记》《阿Q正传》《孔乙己》等）；\n散文集：《", {"blank": "朝花夕拾"}, "》（含《从百草园到三味书屋》等）；\n散文诗集：《", {"blank": "野草"}, "》（含《好的故事》等）。"]], [["名言摘录"], ["① 真的猛士，敢于直面惨淡的人生，敢于正视淋漓的鲜血。\n② 不在沉默中爆发，就在沉默中灭亡。\n③ ", {"blank": "横眉冷对千夫指，俯首甘为孺子牛"}, "。\n④ 时间就像海绵里的水，只要愿挤，总还是有的。\n⑤ 有一分热，发一分光。"]], [["人物评价"], ["“", {"blank": "鲁迅的方向，就是中华民族新文化的方向"}, "”——", {"blank": "毛泽东"}]], [["生平与印象"], ["生于浙江绍兴，早年留学日本学医，后", {"blank": "弃医从文"}, "；是中国现代文学奠基者、最清醒的批判者、最热忱的爱国者，也是中国青年的守护者。"]]]}]}, {"type": "cloze_list", "title": "二、了解作家途径、好题目的特点与书写提示", "subtitle": "掌握深入了解作家的方法、文章拟题规律与著名书法家楷书特点", "items": [{"id": "u8-yd8-k1", "label": "1.", "prefix": "深入了解一位作家的途径：", "segments": ["既可以读", {"blank": "他的作品"}, "（如了解史铁生读《我与地坛》《病隙碎笔》），也可以读", {"blank": "别人写他的文章"}, "（如余华、莫言等回忆史铁生的短文）。"]}, {"id": "u8-yd8-k2", "label": "2.", "prefix": "词句段运用——好题目的四大特点：", "segments": ["① 以", {"blank": "主要人物"}, "为题；② 以", {"blank": "主要事件"}, "为题；③ 以", {"blank": "主要事物"}, "为题；④ 选取", {"blank": "匪夷所思的事件或营造强烈的对比"}, "，吸引读者。"]}, {"id": "u8-yd8-k3", "label": "3.", "prefix": "书写提示——柳公权楷书特点：", "segments": [{"blank": "柳公权"}, "是", {"blank": "唐代"}, "著名书法家，楷书用笔方圆并施，点画棱角分明，结构精妙。“", {"blank": "颜筋柳骨"}, "”之“柳骨”形容其书法", {"blank": "瘦硬挺拔，骨力遒劲"}, "，《", {"blank": "玄秘塔碑"}, "》是其楷书代表作之一。"]}]}, {"type": "cloze_list", "title": "三、日积月累（鲁迅名言五则）", "subtitle": "精准背诵鲁迅名言、出处及核心含义", "items": [{"id": "u8-yd8-j1", "label": "①", "segments": [{"blank": "无情未必真豪杰"}, "，", {"blank": "怜子如何不丈夫"}, "。——鲁迅《", {"blank": "答客诮"}, "》\n【含义】真正的英雄都有丰富的感情，爱怜子女的人同样是大丈夫。"]}, {"id": "u8-yd8-j2", "label": "②", "segments": ["寄意寒星荃不察，", {"blank": "我以我血荐轩辕"}, "。——鲁迅《", {"blank": "自题小像"}, "》\n【含义】把救国心意寄托给寒夜的星星，即使暂不被理解，依然愿把全部热血奉献给深爱的祖国。"]}, {"id": "u8-yd8-j3", "label": "③", "segments": ["其实地上本没有路，", {"blank": "走的人多了，也便成了路"}, "。——鲁迅《", {"blank": "故乡"}, "》\n【含义】希望之路是实践、探索走出来的路。"]}, {"id": "u8-yd8-j4", "label": "④", "segments": ["惟有", {"blank": "民魂"}, "是值得宝贵的，惟有他发扬起来，", {"blank": "中国才有真进步"}, "。——鲁迅《", {"blank": "学界三魂"}, "》\n【含义】强调民族精神对民族生存发展的强大动力。"]}, {"id": "u8-yd8-j5", "label": "⑤", "segments": ["我们从古以来，就有", {"blank": "埋头苦干的人"}, "，有", {"blank": "拼命硬干的人"}, "，有", {"blank": "为民请命的人"}, "，有", {"blank": "舍身求法的人"}, "……这就是", {"blank": "中国的脊梁"}, "。——鲁迅《", {"blank": "中国人失掉自信力了吗"}, "》\n【含义】指推动历史前进的优秀人物和为民族生死存亡抛头颅、洒热血的仁人志士。"]}]}]}]}]};
+const STORAGE_KEY = "hanyu_g6_progress_v1";
+const UNITS_MAP = Object.fromEntries(APP_DATA.units.map(u => [u.id, u]));
+
+let state = {
+  unitId: APP_DATA.units[0].id,
+  lessonId: APP_DATA.units[0].lessons[0].id,
+  onlyReview: false,
+  vocabShowAll: {},
+  progress: loadProgress()
+};
+
+function getCurrentUnit() {
+  return UNITS_MAP[state.unitId] || null;
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+  } catch (e) {}
+}
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function nl2br(str) {
+  return escHtml(str).replace(/\n/g, "<br>");
+}
+
+function formatQuote(str) {
+  const t = String(str).trim();
+  if (t.startsWith("“") || t.endsWith("”")) return escHtml(t);
+  return `“${escHtml(t)}”`;
+}
+
+function renderSegments(segments) {
+  return segments.map(seg => {
+    if (typeof seg === "string") return nl2br(seg);
+    if (seg && seg.blank) {
+      return `<button type="button" class="blank-btn" data-blank="1" aria-pressed="false">${escHtml(seg.blank)}</button>`;
+    }
+    return "";
+  }).join("");
+}
+
+function renderAnswerParts(parts) {
+  return parts.map(p => {
+    if (typeof p === "string") return nl2br(p);
+    if (p && p.key) return `<mark class="key-point">${nl2br(p.key)}</mark>`;
+    return "";
+  }).join("");
+}
+
+function collectTrackableIds(lesson) {
+  const ids = [];
+  for (const sec of lesson.sections) {
+    if (sec.type === "cloze_list" || sec.type === "sentence_appreciation" || sec.type === "qa_list" || sec.type === "writing_practice" || sec.type === "table_cloze") {
+      for (const it of sec.items) ids.push(it.id);
+    } else if (sec.type === "poetry_study") {
+      for (const p of sec.poems) ids.push(p.id);
+    }
+  }
+  return ids;
+}
+
+function renderUnitSelect() {
+  const sel = document.getElementById("unitSelect");
+  const allReady = APP_DATA.all_units.every(u => !!UNITS_MAP[u.id]);
+  sel.innerHTML = APP_DATA.all_units.map(u => {
+    const suffix = allReady ? "" : (UNITS_MAP[u.id] ? "（已上线）" : "（待扩展）");
+    return `<option value="${u.id}" ${u.id === state.unitId ? "selected" : ""}>${escHtml(u.title)}${suffix}</option>`;
+  }).join("");
+  sel.onchange = () => {
+    state.unitId = sel.value;
+    const u = getCurrentUnit();
+    if (u && u.lessons.length) state.lessonId = u.lessons[0].id;
+    state.onlyReview = false;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+}
+
+function renderLessonTabs() {
+  const nav = document.getElementById("lessonTabs");
+  const currentUnit = getCurrentUnit();
+  if (!currentUnit) {
+    nav.innerHTML = "";
+    return;
+  }
+  nav.innerHTML = currentUnit.lessons.map(ls => {
+    const label = ls.title.startsWith(ls.code) ? ls.title : `${ls.code} ${ls.title}`;
+    const active = ls.id === state.lessonId ? "active" : "";
+    return `<button type="button" class="lesson-tab ${active}" data-lesson="${ls.id}">${escHtml(label)}</button>`;
+  }).join("");
+  nav.querySelectorAll(".lesson-tab").forEach(btn => {
+    btn.onclick = () => {
+      state.lessonId = btn.dataset.lesson;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  });
+}
+
+function cardFooterHtml(itemId, hasBlanks) {
+  const st = state.progress[itemId] || "";
+  const blankBtn = hasBlanks
+    ? `<button type="button" class="btn btn-sm" data-card-toggle="1">展开/收起本项填空</button>`
+    : `<span></span>`;
+  return `
+    <div class="item-footer">
+      ${blankBtn}
+      <div class="status-group">
+        <button type="button" class="status-btn ${st === "mastered" ? "active-mastered" : ""}" data-mark-id="${itemId}" data-mark-val="mastered">✓ 已掌握</button>
+        <button type="button" class="status-btn ${st === "review" ? "active-review" : ""}" data-mark-id="${itemId}" data-mark-val="review">⚑ 需重练</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderApp() {
+  const app = document.getElementById("app");
+  const currentUnit = getCurrentUnit();
+  if (!currentUnit) {
+    const u = APP_DATA.all_units.find(x => x.id === state.unitId);
+    app.innerHTML = `
+      <div class="unit-coming-soon">
+        <h2>${escHtml(u.title)}（待扩展）</h2>
+        <p style="color:var(--ink-muted)">当前为第一单元样板。验收满意后，可按相同结构继续扩展本单元课文：</p>
+        <p><strong>${u.lessons.map(escHtml).join("　·　")}</strong></p>
+        <button type="button" class="btn btn-primary" id="backToUnit1">返回第一单元学习</button>
+      </div>
+    `;
+    document.getElementById("backToUnit1").onclick = () => {
+      state.unitId = APP_DATA.units[0].id;
+      state.lessonId = APP_DATA.units[0].lessons[0].id;
+      renderAll();
+    };
+    return;
+  }
+
+  const lesson = currentUnit.lessons.find(l => l.id === state.lessonId) || currentUnit.lessons[0];
+  const trackIds = collectTrackableIds(lesson);
+  const masteredCount = trackIds.filter(id => state.progress[id] === "mastered").length;
+  const reviewCount = trackIds.filter(id => state.progress[id] === "review").length;
+  const pct = trackIds.length ? Math.round((masteredCount / trackIds.length) * 100) : 0;
+
+  let html = `
+    <div class="toolbar-card">
+      <div class="toolbar-top">
+        <div class="progress-info" id="progressInfo">
+          本课进度：已掌握 <strong>${masteredCount} / ${trackIds.length}</strong>（${pct}%）　·　需重练 <strong style="color:var(--red)">${reviewCount}</strong>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-primary" id="btnRevealAll">全部显示答案</button>
+          <button type="button" class="btn" id="btnHideAll">全部隐藏答案</button>
+          <button type="button" class="btn ${state.onlyReview ? "btn-active-filter" : ""}" id="btnOnlyReview">
+            ${state.onlyReview ? "✓ 只看「需重练」" : "⚑ 只看「需重练」"}
+          </button>
+          <button type="button" class="btn" id="btnResetLesson">重置本课标记</button>
+        </div>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBarFill" style="width:${pct}%"></div>
+      </div>
+    </div>
+  `;
+
+  let visibleCards = 0;
+
+  for (const sec of lesson.sections) {
+    if (sec.type === "vocab") {
+      if (state.onlyReview) continue;
+      const showAll = !!state.vocabShowAll[lesson.id];
+      const cards = sec.items.map((it, i) => `
+        <div class="vocab-card ${showAll ? "revealed" : ""}" data-vocab-card="1" tabindex="0" role="button">
+          <div class="vocab-py">${escHtml(it.pinyin)}${it.note ? `<span class="vocab-badge">${escHtml(it.note)}</span>` : ""}</div>
+          <div class="vocab-word ${showAll ? "" : "hidden-word"}" data-word="${escHtml(it.word)}">${showAll ? escHtml(it.word) : "点击看词"}</div>
+        </div>
+      `).join("");
+      html += `
+        <section class="section-wrap">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">${escHtml(sec.title)}</h2>
+              ${sec.subtitle ? `<div class="section-sub">${escHtml(sec.subtitle)}</div>` : ""}
+            </div>
+            <button type="button" class="btn btn-sm ${showAll ? "" : "btn-ans"}" id="btnToggleVocab">
+              ${showAll ? "切换为：看拼音默写" : "切换为：显示全部词语"}
+            </button>
+          </div>
+          <div class="vocab-grid">${cards}</div>
+        </section>
+      `;
+      continue;
+    }
+
+    let secBody = "";
+    if (sec.type === "cloze_list") {
+      for (const it of sec.items) {
+        const st = state.progress[it.id] || "";
+        if (state.onlyReview && st !== "review") continue;
+        visibleCards++;
+        const prefix = it.prefix ? `<strong>${escHtml(it.prefix)}</strong>` : "";
+        const hintPart = it.hint
+          ? `<div class="step-actions"><button type="button" class="btn btn-sm btn-hint" data-toggle-panel="hint-${it.id}">💡 看思考提示</button></div><div class="hint-panel" id="hint-${it.id}">${nl2br(it.hint)}</div>`
+          : "";
+        secBody += `
+          <div class="item-card ${st ? "status-" + st : ""}" data-item-card="${it.id}">
+            <div class="item-content"><span class="item-label">${escHtml(it.label)}</span>${prefix}${renderSegments(it.segments)}</div>
+            ${hintPart}
+            ${cardFooterHtml(it.id, true)}
+          </div>
+        `;
+      }
+    } else if (sec.type === "sentence_appreciation") {
+      for (const it of sec.items) {
+        const st = state.progress[it.id] || "";
+        if (state.onlyReview && st !== "review") continue;
+        visibleCards++;
+        let hasBlanks = false;
+        const blocksHtml = it.blocks.map((blk, bi) => {
+          if (blk.kind === "cloze") {
+            hasBlanks = true;
+            const pre = blk.prefix ? `<strong>${escHtml(blk.prefix)}</strong>` : "";
+            return `<div class="item-content" style="margin-top:8px">${pre}${renderSegments(blk.segments)}</div>`;
+          } else {
+            const pid = `${it.id}-sub-${bi}`;
+            return `
+              <div style="margin-top:10px">
+                <div style="font-weight:600">${escHtml(blk.label)}</div>
+                <div class="step-actions">
+                  <button type="button" class="btn btn-sm btn-ans" data-toggle-panel="ans-${pid}">👁️ 看参考答案</button>
+                </div>
+                <div class="answer-panel" id="ans-${pid}">${renderAnswerParts(blk.answer_parts)}</div>
+              </div>
+            `;
+          }
+        }).join("");
+
+        const hintPart = it.hint
+          ? `<div class="step-actions"><button type="button" class="btn btn-sm btn-hint" data-toggle-panel="hint-${it.id}">💡 看思考提示</button></div><div class="hint-panel" id="hint-${it.id}">${nl2br(it.hint)}</div>`
+          : "";
+
+        secBody += `
+          <div class="item-card ${st ? "status-" + st : ""}" data-item-card="${it.id}">
+            <div class="quote-banner"><span class="item-label">${escHtml(it.label)}</span>${formatQuote(it.quote)}</div>
+            ${hintPart}
+            ${blocksHtml}
+            ${cardFooterHtml(it.id, hasBlanks)}
+          </div>
+        `;
+      }
+    } else if (sec.type === "qa_list") {
+      for (const it of sec.items) {
+        const st = state.progress[it.id] || "";
+        if (state.onlyReview && st !== "review") continue;
+        visibleCards++;
+        const tag = it.source_tag ? `<span class="source-pill">${escHtml(it.source_tag)}</span>` : "";
+        const quote = it.quote ? `<div class="quote-banner">${formatQuote(it.quote)}</div>` : "";
+        secBody += `
+          <div class="item-card ${st ? "status-" + st : ""}" data-item-card="${it.id}">
+            <div class="qa-question"><span class="item-label">${escHtml(it.label)}</span>${escHtml(it.question)}${tag}</div>
+            ${quote}
+            <div class="step-actions">
+              ${it.hint ? `<button type="button" class="btn btn-sm btn-hint" data-toggle-panel="hint-${it.id}">💡 看思考提示</button>` : ""}
+              <button type="button" class="btn btn-sm btn-ans" data-toggle-panel="ans-${it.id}">👁️ 看参考答案</button>
+            </div>
+            ${it.hint ? `<div class="hint-panel" id="hint-${it.id}">${nl2br(it.hint)}</div>` : ""}
+            <div class="answer-panel" id="ans-${it.id}">${renderAnswerParts(it.answer_parts)}</div>
+            ${cardFooterHtml(it.id, false)}
+          </div>
+        `;
+      }
+    } else if (sec.type === "poetry_study") {
+      for (const poem of sec.poems) {
+        const st = state.progress[poem.id] || "";
+        if (state.onlyReview && st !== "review") continue;
+        visibleCards++;
+        const fullPoem = poem.poem_lines
+          ? `<div class="poem-full">${poem.poem_lines.map(escHtml).join("<br>")}</div>`
+          : "";
+        const coupletsHtml = poem.couplets.map(cpl => {
+          const q = cpl.quote ? `<div class="couplet-title">${escHtml(cpl.quote)}</div>` : "";
+          const subs = cpl.items.map(sub => {
+            if (sub.kind === "cloze") {
+              return `<div class="item-content" style="margin-top:6px"><strong>${escHtml(sub.label)}</strong>${renderSegments(sub.segments)}</div>`;
+            } else {
+              return `
+                <div style="margin-top:8px">
+                  <strong>${escHtml(sub.label)}</strong>
+                  <span class="step-actions" style="display:inline-flex;margin-top:0;margin-left:6px">
+                    ${sub.hint ? `<button type="button" class="btn btn-sm btn-hint" data-toggle-panel="hint-${sub.id}">💡 看提示</button>` : ""}
+                    <button type="button" class="btn btn-sm btn-ans" data-toggle-panel="ans-${sub.id}">👁️ 看译文/赏析</button>
+                  </span>
+                  ${sub.hint ? `<div class="hint-panel" id="hint-${sub.id}">${nl2br(sub.hint)}</div>` : ""}
+                  <div class="answer-panel" id="ans-${sub.id}">${renderAnswerParts(sub.answer_parts)}</div>
+                </div>
+              `;
+            }
+          }).join("");
+          return q + subs;
+        }).join("");
+
+        secBody += `
+          <div class="item-card ${st ? "status-" + st : ""}" data-item-card="${poem.id}">
+            <h3 style="margin:0 0 8px;color:var(--primary-dark);font-size:17px">${escHtml(poem.title)}</h3>
+            ${fullPoem}
+            <div class="item-content">${renderSegments(poem.meta_segments)}</div>
+            ${coupletsHtml}
+            ${cardFooterHtml(poem.id, true)}
+          </div>
+        `;
+      }
+    } else if (sec.type === "table_cloze") {
+      for (const it of sec.items) {
+        const st = state.progress[it.id] || "";
+        if (state.onlyReview && st !== "review") continue;
+        visibleCards++;
+        const capHtml = it.caption ? `<div class="qa-question">${escHtml(it.caption)}</div>` : "";
+        const hintPart = it.hint
+          ? `<div class="step-actions"><button type="button" class="btn btn-sm btn-hint" data-toggle-panel="hint-${it.id}">💡 看思考提示</button></div><div class="hint-panel" id="hint-${it.id}">${nl2br(it.hint)}</div>`
+          : "";
+        const ths = it.headers.map(h => `<th>${escHtml(h)}</th>`).join("");
+        const rowsHtml = it.rows.map(row => `<tr>${row.map(cell => `<td>${renderSegments(cell)}</td>`).join("")}</tr>`).join("");
+        const hasBlanks = it.rows.some(row => row.some(cell => cell.some(seg => seg && seg.blank)));
+        secBody += `
+          <div class="item-card ${st ? "status-" + st : ""}" data-item-card="${it.id}">
+            ${capHtml}
+            ${hintPart}
+            <div class="table-scroll">
+              <table class="cloze-table">
+                <thead><tr>${ths}</tr></thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+            ${cardFooterHtml(it.id, hasBlanks)}
+          </div>
+        `;
+      }
+    } else if (sec.type === "writing_practice") {
+      for (const it of sec.items) {
+        const st = state.progress[it.id] || "";
+        if (state.onlyReview && st !== "review") continue;
+        visibleCards++;
+        const hintLabel = it.hint_btn_label || "💡 看写作思路提示";
+        const sampleLabel = it.sample_btn_label || "👁️ 展开参考范文";
+        secBody += `
+          <div class="item-card ${st ? "status-" + st : ""}" data-item-card="${it.id}">
+            <div class="qa-question">${escHtml(it.prompt)}</div>
+            <div class="step-actions">
+              <button type="button" class="btn btn-sm btn-hint" data-toggle-panel="hint-${it.id}">${escHtml(hintLabel)}</button>
+              <button type="button" class="btn btn-sm btn-ans" data-toggle-panel="ans-${it.id}">${escHtml(sampleLabel)}</button>
+            </div>
+            <div class="hint-panel" id="hint-${it.id}">${nl2br(it.hint)}</div>
+            <div class="answer-panel" id="ans-${it.id}">${nl2br(it.sample)}</div>
+            ${cardFooterHtml(it.id, false)}
+          </div>
+        `;
+      }
+    }
+
+    if (secBody) {
+      html += `
+        <section class="section-wrap">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">${escHtml(sec.title)}</h2>
+              ${sec.subtitle ? `<div class="section-sub">${escHtml(sec.subtitle)}</div>` : ""}
+            </div>
+          </div>
+          ${secBody}
+        </section>
+      `;
+    }
+  }
+
+  if (state.onlyReview && visibleCards === 0) {
+    html += `
+      <div class="empty-state">
+        <p style="font-size:16px;margin:0 0 8px">本课目前没有标记为「需重练」的知识点 🎉</p>
+        <button type="button" class="btn btn-primary" id="btnShowAllItems">显示本课全部内容</button>
+      </div>
+    `;
+  }
+
+  html += `<div class="source-footer">${escHtml(currentUnit.source_note)}</div>`;
+  app.innerHTML = html;
+  bindEvents(lesson);
+}
+
+function setBlankRevealed(btn, revealed) {
+  btn.classList.toggle("revealed", revealed);
+  btn.setAttribute("aria-pressed", revealed ? "true" : "false");
+}
+
+function updateProgressUI(lesson) {
+  const trackIds = collectTrackableIds(lesson);
+  const masteredCount = trackIds.filter(id => state.progress[id] === "mastered").length;
+  const reviewCount = trackIds.filter(id => state.progress[id] === "review").length;
+  const pct = trackIds.length ? Math.round((masteredCount / trackIds.length) * 100) : 0;
+  const infoEl = document.getElementById("progressInfo");
+  if (infoEl) {
+    infoEl.innerHTML = `本课进度：已掌握 <strong>${masteredCount} / ${trackIds.length}</strong>（${pct}%）　·　需重练 <strong style="color:var(--red)">${reviewCount}</strong>`;
+  }
+  const fillEl = document.getElementById("progressBarFill");
+  if (fillEl) fillEl.style.width = `${pct}%`;
+}
+
+function syncVocabUI(lesson, showAll) {
+  state.vocabShowAll[lesson.id] = !!showAll;
+  const app = document.getElementById("app");
+  app.querySelectorAll('[data-vocab-card="1"]').forEach(card => {
+    card.classList.toggle("revealed", !!showAll);
+    const wEl = card.querySelector(".vocab-word");
+    wEl.classList.toggle("hidden-word", !showAll);
+    wEl.textContent = showAll ? wEl.dataset.word : "点击看词";
+  });
+  const btnVocab = document.getElementById("btnToggleVocab");
+  if (btnVocab) {
+    btnVocab.classList.toggle("btn-ans", !showAll);
+    btnVocab.textContent = showAll ? "切换为：看拼音默写" : "切换为：显示全部词语";
+  }
+}
+
+function bindEvents(lesson) {
+  const app = document.getElementById("app");
+
+  // Individual blanks
+  app.querySelectorAll('[data-blank="1"]').forEach(btn => {
+    btn.onclick = () => setBlankRevealed(btn, !btn.classList.contains("revealed"));
+  });
+
+  // Toggle hint/answer panels
+  app.querySelectorAll("[data-toggle-panel]").forEach(btn => {
+    btn.onclick = () => {
+      const panel = document.getElementById(btn.dataset.togglePanel);
+      if (panel) panel.classList.toggle("open");
+    };
+  });
+
+  // Per-card blank toggle
+  app.querySelectorAll('[data-card-toggle="1"]').forEach(btn => {
+    btn.onclick = () => {
+      const card = btn.closest(".item-card");
+      const blanks = Array.from(card.querySelectorAll('[data-blank="1"]'));
+      const anyHidden = blanks.some(b => !b.classList.contains("revealed"));
+      blanks.forEach(b => setBlankRevealed(b, anyHidden));
+    };
+  });
+
+  // Vocab card click
+  app.querySelectorAll('[data-vocab-card="1"]').forEach(card => {
+    const toggle = () => {
+      const isRev = card.classList.toggle("revealed");
+      const wEl = card.querySelector(".vocab-word");
+      wEl.classList.toggle("hidden-word", !isRev);
+      wEl.textContent = isRev ? wEl.dataset.word : "点击看词";
+      const allCards = Array.from(app.querySelectorAll('[data-vocab-card="1"]'));
+      const allRevealed = allCards.length > 0 && allCards.every(c => c.classList.contains("revealed"));
+      state.vocabShowAll[lesson.id] = allRevealed;
+      const btnVocab = document.getElementById("btnToggleVocab");
+      if (btnVocab) {
+        btnVocab.classList.toggle("btn-ans", !allRevealed);
+        btnVocab.textContent = allRevealed ? "切换为：看拼音默写" : "切换为：显示全部词语";
+      }
+    };
+    card.onclick = toggle;
+    card.onkeydown = e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    };
+  });
+
+  // Vocab global switch (in-place, preserves revealed blanks & panels)
+  const btnVocab = document.getElementById("btnToggleVocab");
+  if (btnVocab) {
+    btnVocab.onclick = () => {
+      syncVocabUI(lesson, !state.vocabShowAll[lesson.id]);
+    };
+  }
+
+  // Mastery status buttons (in-place when not filtering, preserves revealed blanks & panels)
+  app.querySelectorAll("[data-mark-id]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.markId;
+      const val = btn.dataset.markVal;
+      if (state.progress[id] === val) {
+        delete state.progress[id];
+      } else {
+        state.progress[id] = val;
+      }
+      saveProgress();
+      const st = state.progress[id] || "";
+      if (state.onlyReview && st !== "review") {
+        renderApp();
+        return;
+      }
+      const card = btn.closest(".item-card");
+      if (card) {
+        card.classList.remove("status-mastered", "status-review");
+        if (st) card.classList.add("status-" + st);
+        card.querySelectorAll("[data-mark-id]").forEach(b => {
+          b.classList.toggle("active-mastered", st === "mastered" && b.dataset.markVal === "mastered");
+          b.classList.toggle("active-review", st === "review" && b.dataset.markVal === "review");
+        });
+      }
+      updateProgressUI(lesson);
+    };
+  });
+
+  // Reveal all / Hide all
+  const btnRevealAll = document.getElementById("btnRevealAll");
+  if (btnRevealAll) {
+    btnRevealAll.onclick = () => {
+      app.querySelectorAll('[data-blank="1"]').forEach(b => setBlankRevealed(b, true));
+      app.querySelectorAll(".answer-panel").forEach(p => p.classList.add("open"));
+      syncVocabUI(lesson, true);
+    };
+  }
+
+  const btnHideAll = document.getElementById("btnHideAll");
+  if (btnHideAll) {
+    btnHideAll.onclick = () => {
+      app.querySelectorAll('[data-blank="1"]').forEach(b => setBlankRevealed(b, false));
+      app.querySelectorAll(".answer-panel, .hint-panel").forEach(p => p.classList.remove("open"));
+      syncVocabUI(lesson, false);
+    };
+  }
+
+  // Filter review only
+  const btnOnlyReview = document.getElementById("btnOnlyReview");
+  if (btnOnlyReview) {
+    btnOnlyReview.onclick = () => {
+      state.onlyReview = !state.onlyReview;
+      renderApp();
+    };
+  }
+
+  const btnShowAllItems = document.getElementById("btnShowAllItems");
+  if (btnShowAllItems) {
+    btnShowAllItems.onclick = () => {
+      state.onlyReview = false;
+      renderApp();
+    };
+  }
+
+  // Reset lesson progress
+  const btnReset = document.getElementById("btnResetLesson");
+  if (btnReset) {
+    btnReset.onclick = () => {
+      const ids = collectTrackableIds(lesson);
+      ids.forEach(id => delete state.progress[id]);
+      saveProgress();
+      state.onlyReview = false;
+      renderApp();
+    };
+  }
+}
+
+function renderAll() {
+  renderUnitSelect();
+  renderLessonTabs();
+  renderApp();
+}
+
+renderAll();
+</script>
+</body>
+</html>
